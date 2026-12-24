@@ -1,0 +1,74 @@
+/* SHIUF · Manual de marca — generated from tokens.json */
+/* La fuente no se copia acá: está en shiuf-web/orbita/archivo.woff2. Ponela al lado de este archivo o cambiá la ruta. */
+:root, [data-theme="dia"] {
+  --cal: #e7e1d7;
+  --cal2: #f3efe8;
+  --ink: #14131c;
+  --mut: #55515c;
+  --nieve: #f7f5f2;
+  --azul: #1c45e4;
+  --aqua: #1a8fa3;
+  --indigo: #2d2fb8;
+  --violeta: #6a2fa6;
+  --tinta-a: #5b5c69;
+  --tinta-b: #262630;
+  --tinta-c: #14141b;
+  --tinta-d: #050508;
+  --celeste-a: #8fd0ff;
+  --celeste-b: #2286d8;
+  --celeste-c: #1566b0;
+  --celeste-d: #0a4380;
+  --violeta-a: #9f86ff;
+  --violeta-b: #5b3ad8;
+  --violeta-c: #3f22a6;
+  --violeta-d: #26106e;
+  --agua-a: #46b6c9;
+  --agua-b: #0f7688;
+  --agua-c: #0b5c6c;
+  --agua-d: #053c48;
+  --azul-a: #4d86ff;
+  --azul-b: #2350ee;
+  --azul-c: #1130bd;
+  --azul-d: #0b1f86;
+  --tormenta-1: #424c57;
+  --tormenta-2: #68747c;
+  --tormenta-3: #9aa3a5;
+  --dia-1: #86a8d4;
+  --dia-2: #cbd0dc;
+  --dia-3: #fbd2a0;
+  --atardecer-1: #7f86c4;
+  --atardecer-2: #d6a0b8;
+  --atardecer-3: #ff9f74;
+  --noche-1: #0d1a4e;
+  --noche-2: #26397f;
+  --noche-3: #6f74bd;
+  --orbita-1: #01020a;
+  --orbita-2: #030818;
+  --orbita-3: #0a1a48;
+  --sombra-ficha: inset 0 1.5px 0 #ffffff, 0 0 0 1px rgba(40,36,50,0.09), 0 16px 22px -16px rgba(40,36,60,0.5);
+  --sombra-vidrio: inset 0 1.5px 0.5px rgba(255,255,255,0.95), inset 0 0 0 1px rgba(255,255,255,0.5), 0 16px 30px -18px rgba(30,34,80,0.5);
+  --sombra-vidrio-noche: inset 0 1px 0 rgba(255,255,255,0.42), inset 0 0 0 1px rgba(255,255,255,0.16), 0 18px 34px -20px rgba(6,8,30,0.7);
+}
+:root {
+  --esp-1: 8px;
+  --esp-2: 14px;
+  --esp-3: 22px;
+  --esp-4: 34px;
+  --esp-5: 64px;
+  --esp-6: 130px;
+  --margen-redes: 80px;
+  --radio-campo: 17px;
+  --radio-ficha: 22px;
+  --radio-panel: 40px;
+  --radio-pastilla: 99px;
+  --font-archivo: Archivo, Helvetica, Arial, sans-serif;
+}
+@font-face { font-family: "Archivo"; src: url("archivo.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; font-stretch: 62% 125%; }
+.titulo-1 { font-family: var(--font-archivo); font-size: 104px; line-height: 0.98; font-weight: 560; letter-spacing: -0.042em; }
+.titulo-2 { font-family: var(--font-archivo); font-size: 76px; line-height: 0.98; font-weight: 560; letter-spacing: -0.042em; }
+.titulo-3 { font-family: var(--font-archivo); font-size: 40px; line-height: 1; font-weight: 560; letter-spacing: -0.04em; }
+.titulo-4 { font-family: var(--font-archivo); font-size: 28px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em; }
+.bajada { font-family: var(--font-archivo); font-size: 20px; line-height: 1.42; font-weight: 400; letter-spacing: 0em; }
+.cuerpo { font-family: var(--font-archivo); font-size: 17px; line-height: 1.5; font-weight: 400; letter-spacing: 0em; }
+.boton { font-family: var(--font-archivo); font-size: 17px; line-height: 1; font-weight: 600; letter-spacing: -0.01em; }
+.nota { font-family: var(--font-archivo); font-size: 15px; line-height: 1.45; font-weight: 400; letter-spacing: 0em; }

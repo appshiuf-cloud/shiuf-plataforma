@@ -1,0 +1,10 @@
+import type { ModuloId } from "./tipos.ts";
+import type { NombreIcono } from "./diseno/icono.tsx";
+
+/** Lo que cada módulo le cuenta a la base para aparecer en el menú. */
+export type Modulo = {
+  id: ModuloId;
+  nombre: string;
+  resumen: string;
+  menu: { texto: string; ruta: string; icono: NombreIcono }[];
+};

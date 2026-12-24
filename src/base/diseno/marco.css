@@ -1,0 +1,26 @@
+.marco { display: grid; grid-template-columns: 262px minmax(0, 1fr); min-height: 100dvh; }
+.marco > main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 34px clamp(18px, 3vw, 44px) 60px; }
+.lateral { position: sticky; top: 0; display: flex; flex-direction: column; gap: 14px; height: 100dvh; padding: 18px 14px; background: var(--cal2); box-shadow: 1px 0 0 var(--linea); }
+.lateral nav { flex: 1; display: grid; align-content: start; gap: 13px; overflow-y: auto; }
+.lateral h2 { padding: 0 12px 5px; font-size: 14px; font-weight: 560; color: var(--mut); }
+.lateral nav a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 14px; font-weight: 520; }
+.lateral nav a:hover { background: rgb(20 19 28 / 0.05); }
+.lateral nav a[aria-current] { font-weight: 600; background: var(--cal); box-shadow: inset 0 0 0 1px var(--linea); }
+@media (min-width: 901px) { .lateral nav a { min-height: 38px; } }
+.lateral nav a:focus-visible { outline-offset: -3px; }
+.empresa-actual { position: relative; display: flex; align-items: center; min-height: 58px; padding: 0 10px; border-radius: 18px; box-shadow: inset 0 0 0 1px var(--linea); background: var(--cal); }
+.empresa-actual select { position: absolute; inset: 0; height: 100%; padding: 0 36px 0 60px; border-radius: 18px; background: none; box-shadow: none; font-weight: 600; cursor: pointer; }
+.empresa-actual > .icono { margin-left: auto; color: var(--mut); }
+.lateral-pie { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 0 12px; border-top: 1px solid var(--linea); }
+.barra-celu, .velo { display: none; }
+
+@media (max-width: 900px) {
+  .marco { display: block; }
+  .marco > main { padding: 24px 18px 118px; }
+  .lateral { position: fixed; z-index: 30; inset: 0 auto 0 0; width: min(310px, 86vw); padding-bottom: 96px; visibility: hidden; translate: -100% 0; transition: translate 0.45s var(--curva), visibility 0.45s; }
+  .lateral.abierto { visibility: visible; translate: 0 0; }
+  .velo { display: block; position: fixed; z-index: 20; inset: 0; width: 100%; background: rgb(20 19 28 / 0.45); }
+  .barra-celu { position: fixed; z-index: 40; inset: auto 12px max(12px, env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px; border-radius: 24px; background: var(--cal2); box-shadow: var(--sombra-ficha), 0 18px 30px -10px rgb(40 36 60 / 0.5); }
+  .barra-celu :is(a, button) { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; border-radius: 18px; font-size: 13px; font-weight: 540; color: var(--mut); }
+  .barra-celu [aria-current], .barra-celu [aria-expanded="true"] { color: var(--ink); background: var(--cal); font-weight: 600; }
+}

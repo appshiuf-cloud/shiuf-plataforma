@@ -1,0 +1,69 @@
+/* Cielos, cristal y vidrio: solo en el ingreso y el inicio */
+.c-dia { background: linear-gradient(180deg, var(--dia-1), var(--dia-2) 46%, var(--dia-3)); }
+.c-atardecer { background: linear-gradient(180deg, var(--atardecer-1), var(--atardecer-2) 46%, var(--atardecer-3)); }
+.c-noche { background: linear-gradient(180deg, var(--noche-1), var(--noche-2) 50%, var(--noche-3)); }
+.osc { color: var(--nieve); }
+.estrellas { position: absolute; inset: 0; background: radial-gradient(1.4px 1.4px at 20px 34px, #fff, transparent), radial-gradient(1px 1px at 96px 118px, #c9d6ff, transparent), radial-gradient(1.2px 1.2px at 170px 62px, #ffffffb0, transparent), radial-gradient(1px 1px at 214px 176px, #ffffff90, transparent); background-size: 240px 230px; mask: linear-gradient(#000, transparent 80%); }
+.cristal { display: inline-block; padding: 0.08em 0.06em 0.2em 0; margin: -0.08em -0.06em -0.2em 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, rgb(200 225 255 / 0.42) 16%, rgb(200 225 255 / 0.1) 40%, transparent 50%, rgb(110 215 255 / 0.5) 84%), linear-gradient(100deg, #0c8aa3 0, #1b49dd 30%, #5a25b8 58%, #1b49dd 82%, #0c8aa3); filter: drop-shadow(0 0.012em 0 #1a2c9c) drop-shadow(0 0.09em 0.07em rgb(24 26 90 / 0.34)); }
+.osc .cristal { background-image: linear-gradient(180deg, #fff 14%, rgb(255 255 255 / 0.3) 42%, transparent 54%, rgb(235 250 255 / 0.8) 86%), linear-gradient(100deg, #43cfe0 0, #6b95ff 30%, #a57dff 58%, #6b95ff 82%, #43cfe0); filter: drop-shadow(0 0.012em 0 #3a57c8) drop-shadow(0 0.09em 0.1em rgb(2 5 24 / 0.6)); }
+.cohete { position: absolute; aspect-ratio: 740 / 1329; background: url("/marca/isotipo-cristal.webp") center / 100% 100% no-repeat; }
+.cohete img { position: absolute; left: 26.5%; top: 59.5%; width: 47%; filter: brightness(0) invert(1) drop-shadow(0 0 14px rgb(130 150 255 / 0.8)); }
+.vidrio { color: var(--ink); background: rgb(255 255 255 / 0.62); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: var(--sombra-vidrio); }
+.osc .vidrio { color: #fff; background: rgb(48 62 128 / 0.66); box-shadow: var(--sombra-vidrio-noche); }
+.osc .vidrio small { color: #dbe2f7; }
+
+.cielo { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 350px; margin-bottom: 22px; padding: clamp(22px, 3vw, 38px); border-radius: 32px; }
+.cielo h1 { max-width: 12ch; font-size: clamp(40px, 5vw, 64px); line-height: 0.98; font-weight: 560; font-stretch: 104%; letter-spacing: -0.042em; }
+.cielo-texto { display: grid; justify-items: start; gap: 26px; }
+.cielo .cohete { z-index: -1; right: 7%; top: 22px; width: auto; height: 118%; rotate: 9deg; animation: flotar 7s ease-in-out infinite alternate; }
+.cielo .vidrio { display: flex; flex-wrap: wrap; gap: 12px 40px; width: fit-content; padding: 15px 22px; border-radius: 22px; }
+.cielo dt { font-size: 15px; }
+.cielo dd { font-size: 24px; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+@keyframes flotar { to { translate: 0 -14px; rotate: 7deg; } }
+
+.ingreso { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; padding: clamp(24px, 6vw, 84px); }
+.ingreso main { display: grid; align-content: space-between; gap: 40px; min-height: calc(100dvh - 2 * clamp(24px, 6vw, 84px)); max-width: 700px; }
+.ingreso h1 { font-size: clamp(42px, 6.4vw, 88px); line-height: 0.98; font-weight: 560; font-stretch: 104%; letter-spacing: -0.042em; }
+.ingreso form { display: grid; gap: 20px; justify-items: start; width: min(100%, 440px); padding: 24px; border-radius: 28px; }
+.ingreso .campo { width: 100%; }
+.ingreso input { color: var(--ink); }
+.ingreso .cohete { z-index: -1; right: 9%; top: 10%; width: auto; height: 84%; rotate: 11deg; animation: flotar 8s ease-in-out infinite alternate; }
+@media (max-width: 760px) {
+  .cielo { min-height: 420px; }
+  .cielo .cohete { right: -34px; top: 34%; height: 62%; }
+  .cielo .vidrio { width: 100%; }
+  .ingreso .cohete { right: -26px; top: 47%; height: 36%; }
+}
+
+/* Equipo y ajustes */
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.roles dt { font-weight: 600; }
+.roles dd { color: var(--mut); }
+.tabla + .ficha { margin-top: 22px; }
+.muestra-tienda { display: grid; gap: 34px; padding: 18px; border-radius: 17px; background: var(--cal); box-shadow: inset 0 0 0 1px var(--linea); }
+.muestra-tienda > div { display: flex; align-items: center; gap: 11px; }
+.muestra-tienda p { font-size: 30px; font-weight: 560; letter-spacing: -0.042em; }
+.muestra-tienda + p { margin-top: 12px; text-align: center; overflow-wrap: anywhere; }
+@media (min-width: 1080px) { .pegada { position: sticky; top: 34px; } }
+
+/* Precios */
+.vigilados li { padding: 13px 0; }
+.vigilados li + li { border-top: 1px solid var(--linea); }
+.vigilados li > div:first-child { display: flex; justify-content: space-between; gap: 14px; }
+.regla { position: relative; height: 34px; margin: 5px 7px; }
+.regla::before { content: ""; position: absolute; inset: 14px -7px auto; height: 6px; border-radius: 9px; background: rgb(20 19 28 / 0.12); }
+.regla-abajo { position: absolute; top: 14px; left: -7px; height: 6px; border-radius: 9px 0 0 9px; background: rgb(163 39 26 / 0.3); }
+.regla-minimo { position: absolute; top: 4px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 3px; background: var(--ink); }
+.punto { position: absolute; top: 9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #6f6a76; border: 2.5px solid var(--cal2); }
+.punto.mal { border-radius: 4px; rotate: 45deg; background: var(--mal); }
+.tarjetas .regla { margin-block: 14px 8px; }
+.grafico-precio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 26px 44px; align-items: center; margin-top: 24px; }
+.cifra { font-size: 46px; line-height: 1; font-weight: 560; font-stretch: 104%; letter-spacing: -0.042em; }
+.grafico-precio .datos { margin-top: 20px; }
+.linea { width: 100%; overflow: visible; }
+.linea-precio { fill: none; stroke: var(--azul); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.linea-minimo { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 6; }
+.linea circle { fill: var(--azul); stroke: var(--cal2); stroke-width: 3; }
+.linea circle.mal { fill: var(--mal); }
+.grafico-precio figcaption { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--mut); }
+.leyenda-minimo::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; border-top: 2px dashed var(--ink); vertical-align: middle; }
