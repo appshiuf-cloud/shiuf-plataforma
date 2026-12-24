@@ -1,6 +1,6 @@
 # Plataforma SHIUF
 
-Paso 1: la visual de la plataforma, SHIUF Mayorista y SHIUF Precios, con datos de ejemplo.
+Paso 1: la visual de la plataforma, SHIUF Mayorista y SHIUF Precios, con las funciones andando sobre datos de ejemplo que se guardan en el navegador.
 
 ```bash
 npm install

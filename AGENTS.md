@@ -1,15 +1,15 @@
 # Plataforma SHIUF: guía para agentes
 
 Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada producto es un módulo: SHIUF Mayorista, SHIUF Precios.
-**Hoy es el paso 1: solo la visual, con datos inventados en memoria.** No hay base, ni sesión real, ni envíos.
+**Hoy es el paso 1: la visual con las funciones andando sobre datos inventados**, que se guardan solo en ese navegador (`base/almacen.ts`). No hay base, ni sesión real, ni envíos: las conexiones, las facturas y los avisos son simulados y la pantalla lo dice.
 
 ## Mapa
 
 | Carpeta | Qué hay |
 |---|---|
-| `src/base/` | Lo común: tipos, permisos, formatos, sesión y diseño (`diseno/`). No conoce a los módulos |
+| `src/base/` | Lo común: tipos, permisos, formatos, idioma, tema, guardado, sesión y diseño (`diseno/`). No conoce a los módulos |
 | `src/modulos/<id>/` | Un módulo: `modulo.ts` (nombre y menú), `tipos`, `logica` + prueba, `ejemplo` (datos), `estado` y `pantallas/` |
-| `src/armado/` | Une todo: lista de módulos, proveedores, menú e inicio |
+| `src/armado/` | Une todo: lista de módulos, proveedores, menú, inicio, búsqueda y el diccionario en inglés |
 | `src/app/` | Rutas de una línea. Sin lógica |
 | `vista/` | Arma la app en un HTML para recorrerla sin publicar: `npm run vista` |
 
@@ -19,8 +19,8 @@ Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada produ
 2. **Lo que cambia entre empresas es configuración** (`Empresa` en `base/tipos.ts`), nunca un `if` por cliente.
 3. Las reglas de negocio van en `logica.ts`, sin React y con prueba. Las pantallas solo muestran.
 4. Enlaces con `Enlace`, nunca `next/link` (lo frena el lint). Links, polling e imágenes: bajo consumo en Vercel.
-5. Marca: manda `shiuf-brain/02-Agencia/marca/`. Cielo, cristal y vidrio solo en ingreso e inicio. En la tienda manda `--marca`.
-6. Textos en rioplatense, frases cortas, sin jerga ni signos de exclamación.
+5. Marca: manda `shiuf-brain/02-Agencia/marca/`. Los colores salen de `diseno/tema.css`, siempre con su par claro y oscuro (`light-dark()`); nada de colores sueltos en las pantallas. Violeta es vender, celeste es precios, agua es la cuenta y azul es la acción principal. En la tienda manda `--marca`. Fede pidió vidrio y modo oscuro en el panel (24/12/2026).
+6. Textos en rioplatense, frases cortas, sin jerga ni signos de exclamación. Van siempre por `t("…")` (`useTexto`): el español es la clave y el inglés se suma en `armado/ingles.ts`. Una prueba avisa si falta alguno.
 7. Los datos de ejemplo son inventados. Nunca datos de clientes reales, secretos ni claves.
 8. Nada a `main` ni a producción sin el OK de Fede. Todo por rama y PR.
 

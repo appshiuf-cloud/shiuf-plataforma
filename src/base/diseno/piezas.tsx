@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
+import { useTexto } from "../idioma.tsx";
 import { Enlace } from "./enlace.tsx";
 import { Icono, type NombreIcono } from "./icono.tsx";
 
@@ -13,7 +14,7 @@ export function Boton({
   children,
   className = "",
   ...props
-}: { tipo?: "principal" | "suave"; icono?: NombreIcono } & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: { tipo?: "principal" | "suave" | "peligro"; icono?: NombreIcono } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" {...props} className={`boton ${tipo} ${className}`}>
       {tipo === "principal" ? <Estrella /> : icono && <Icono nombre={icono} tamano={18} />}
@@ -29,7 +30,7 @@ export function BotonEnlace({
   children,
 }: {
   href: string;
-  tipo?: "principal" | "suave";
+  tipo?: "principal" | "suave" | "peligro";
   icono?: NombreIcono;
   children: ReactNode;
 }) {
@@ -147,25 +148,27 @@ export function Llave({ etiqueta, detalle, prendida, alCambiar }: { etiqueta: st
 
 export type Columna<F> = {
   titulo: string;
+  /** Reemplaza al título en el encabezado, por ejemplo con una casilla. */
+  cabeza?: ReactNode;
   celda: (fila: F) => ReactNode;
   /** En celu, la tabla pasa a renglones: "titulo" encabeza y "oculta" no se muestra. */
   movil?: "titulo" | "oculta";
   numero?: boolean;
 };
 
-export function Tabla<F>({ columnas, filas, clave, nombre }: { columnas: Columna<F>[]; filas: F[]; clave: (fila: F) => string; nombre: string }) {
+export function Tabla<F>({ columnas, filas, clave, nombre, elegidas }: { columnas: Columna<F>[]; filas: F[]; clave: (fila: F) => string; nombre: string; elegidas?: string[] }) {
   return (
     <table className="tabla" aria-label={nombre}>
       <thead>
         <tr>
           {columnas.map((c) => (
-            <th key={c.titulo} scope="col" className={c.numero ? "num" : undefined}>{c.titulo}</th>
+            <th key={c.titulo} scope="col" className={c.numero ? "num" : undefined}>{c.cabeza ?? c.titulo}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {filas.map((fila) => (
-          <tr key={clave(fila)}>
+          <tr key={clave(fila)} data-elegida={elegidas?.includes(clave(fila)) || undefined}>
             {columnas.map((c) => (
               <td key={c.titulo} data-titulo={c.titulo} className={[c.numero && "num", c.movil && `m-${c.movil}`].filter(Boolean).join(" ") || undefined}>
                 {c.celda(fila)}
@@ -188,20 +191,21 @@ export function Vacio({ titulo, children, accion }: { titulo: string; children: 
   );
 }
 
-export function Dialogo({ titulo, alCerrar, children }: { titulo: string; alCerrar: () => void; children: ReactNode }) {
+export function Dialogo({ titulo, alCerrar, ancho, children }: { titulo: string; alCerrar: () => void; ancho?: boolean; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const { t } = useTexto();
   useEffect(() => {
     const dialogo = ref.current;
     dialogo?.showModal();
     return () => dialogo?.close();
   }, []);
   return (
-    <dialog ref={ref} className="dialogo" aria-labelledby={id} onCancel={(e) => { e.preventDefault(); alCerrar(); }} onClick={(e) => { if (e.target === ref.current) alCerrar(); }}>
+    <dialog ref={ref} className={`dialogo ${ancho ? "ancho" : ""}`} aria-labelledby={id} onCancel={(e) => { e.preventDefault(); alCerrar(); }} onClick={(e) => { if (e.target === ref.current) alCerrar(); }}>
       <div>
         <div className="ficha-titulo">
           <h2 id={id}>{titulo}</h2>
-          <button type="button" className="redondo" onClick={alCerrar} aria-label="Cerrar"><Icono nombre="cerrar" /></button>
+          <button type="button" className="redondo" onClick={alCerrar} aria-label={t("Cerrar")}><Icono nombre="cerrar" /></button>
         </div>
         {children}
       </div>
@@ -215,5 +219,17 @@ export function Inicial({ nombre, color }: { nombre: string; color?: string }) {
     <span className="inicial" style={color ? ({ "--marca": color } as CSSProperties) : undefined} aria-hidden="true">
       {palabra.charAt(0).toUpperCase()}
     </span>
+  );
+}
+
+export type Pestania = { id: string; texto: string };
+
+export function Pestanias({ nombre, lista, valor, alCambiar }: { nombre: string; lista: Pestania[]; valor: string; alCambiar: (id: string) => void }) {
+  return (
+    <div className="pestanias" role="tablist" aria-label={nombre}>
+      {lista.map((p) => (
+        <button key={p.id} type="button" role="tab" aria-selected={p.id === valor} onClick={() => alCambiar(p.id)}>{p.texto}</button>
+      ))}
+    </div>
   );
 }

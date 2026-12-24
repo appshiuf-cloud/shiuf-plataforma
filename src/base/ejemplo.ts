@@ -1,5 +1,8 @@
 import type { Empresa, Persona } from "./tipos.ts";
 
+/** Con esto arranca cualquier empresa nueva. */
+export const COMUN = { dolar: 1500, ivaIncluido: false, mail: "", telefono: "", conexiones: {} } satisfies Partial<Empresa>;
+
 /** Datos de ejemplo del paso 1. Las empresas y las personas son inventadas. */
 export const EMPRESAS: Empresa[] = [
   {
@@ -8,11 +11,17 @@ export const EMPRESAS: Empresa[] = [
     color: "#0f6b5c",
     direccion: "anden",
     modulos: ["mayorista", "precios"],
-    moneda: "ARS",
     compraMinima: 150000,
     entregas: ["Reparto propio", "Retiro en depósito"],
     pagos: ["Transferencia", "Efectivo"],
     toleranciaPrecio: 2,
+    ...COMUN,
+    mail: "ventas@ejemplo.com",
+    telefono: "11 5555 0101",
+    conexiones: {
+      wix: { stockManda: "shiuf", envia: ["Precio", "Stock", "Fotos"], ultima: "Hoy, 9:20" },
+      andreani: { stockManda: "shiuf", envia: ["Dirección del cliente", "Peso y medidas"], ultima: "Ayer, 18:10" },
+    },
   },
   {
     id: "ombu",
@@ -20,11 +29,11 @@ export const EMPRESAS: Empresa[] = [
     color: "#a8321f",
     direccion: "ombu",
     modulos: ["mayorista"],
-    moneda: "ARS",
     compraMinima: 80000,
     entregas: ["Retiro en local"],
     pagos: ["Transferencia"],
     toleranciaPrecio: 0,
+    ...COMUN,
   },
 ];
 

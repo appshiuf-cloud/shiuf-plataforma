@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Proveedores } from "@/armado/proveedores.tsx";
+import { TEMA_AL_CARGAR } from "@/base/tema-inicial.ts";
 import "@/base/diseno/estilos.css";
 
 export const metadata: Metadata = {
@@ -10,12 +11,13 @@ export const metadata: Metadata = {
   icons: { icon: "/marca/estrella.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#e7e1d7" };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#c3d3ec" }, { media: "(prefers-color-scheme: dark)", color: "#070d2a" }] };
 
 export default function Raiz({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-AR">
+    <html lang="es-AR" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: TEMA_AL_CARGAR }} />
         <Proveedores>{children}</Proveedores>
       </body>
     </html>

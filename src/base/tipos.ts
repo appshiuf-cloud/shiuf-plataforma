@@ -11,13 +11,21 @@ export type Empresa = {
   /** Subdominio: andén.shiuf.io se guarda como "anden". */
   direccion: string;
   modulos: ModuloId[];
-  moneda: Moneda;
   /** Compra mínima del pedido mayorista. 0 = sin mínimo. */
   compraMinima: number;
   entregas: string[];
   pagos: string[];
   /** Cuánto puede bajar un precio publicado antes de avisar, en %. */
   toleranciaPrecio: number;
+  /** Pesos por dólar para los productos con precio en dólares. */
+  dolar: number;
+  ivaIncluido: boolean;
+  mail: string;
+  telefono: string;
+  /** Conexiones prendidas y su configuración, por id del catálogo de conexiones. */
+  conexiones: Record<string, Conexion>;
 };
+
+export type Conexion = { stockManda: "shiuf" | "afuera"; envia: string[]; ultima: string };
 
 export type Persona = { id: string; empresaId: string; nombre: string; mail: string; rol: Rol };

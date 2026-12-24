@@ -1,0 +1,55 @@
+/* Día y noche. Cada color se escribe una vez con sus dos valores: light-dark(día, noche). */
+:root {
+  color-scheme: light dark;
+  --cal: light-dark(#eceaf0, #0f1846);
+  --cal2: light-dark(#fbfaf9, #1a2660);
+  --ink: light-dark(#14131c, #f7f5f2);
+  --mut: light-dark(#45424f, #c3cae8);
+  --linea: light-dark(rgb(30 34 80 / 0.13), rgb(255 255 255 / 0.14));
+  --suave: light-dark(rgb(30 34 80 / 0.07), rgb(255 255 255 / 0.09));
+  --acento: light-dark(#1c45e4, #a3bcff);
+  --mal: light-dark(#a3271a, #ffa091);
+  --bien: light-dark(#17603a, #82e2ae);
+  --espera: light-dark(#7a4a00, #ffd083);
+  --serie: light-dark(#2350ee, #7fa0ff);
+  --serie-2: light-dark(#a7b0cf, #56639f);
+  --curva: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Vidrio: panel sobre el cielo de la app. Solo lo que flota desenfoca de verdad. */
+  --vidrio: light-dark(rgb(255 255 255 / 0.68), rgb(40 53 122 / 0.52));
+  --vidrio-flota: light-dark(rgb(255 255 255 / 0.6), rgb(20 29 80 / 0.66));
+  --vidrio-denso: light-dark(#f7f6f9, #1b2766);
+  --brillo: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.3));
+  --canto: light-dark(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.13));
+  --sombra-ficha: inset 0 1.5px 0.5px var(--brillo), inset 0 0 0 1px var(--canto), 0 18px 34px -24px light-dark(rgb(30 34 90 / 0.5), rgb(2 4 22 / 0.9));
+  --sombra-flota: inset 0 1.5px 0.5px var(--brillo), inset 0 0 0 1px var(--canto), 0 30px 60px -22px light-dark(rgb(30 34 90 / 0.55), rgb(2 4 22 / 1));
+  --campo: light-dark(rgb(255 255 255 / 0.82), rgb(9 15 50 / 0.55));
+  --hundido: inset 0 2px 4px light-dark(rgb(30 34 80 / 0.16), rgb(2 4 22 / 0.55)), inset 0 0 0 1px light-dark(rgb(30 34 80 / 0.17), rgb(255 255 255 / 0.17));
+}
+[data-tema="claro"] { color-scheme: light; }
+[data-tema="oscuro"] { color-scheme: dark; }
+
+/* El cielo de la app: fijo, atrás de todo. */
+body::before, body::after { content: ""; position: fixed; z-index: -2; inset: 0; pointer-events: none; }
+body::before {
+  background:
+    radial-gradient(52vmax 42vmax at 88% -8%, light-dark(rgb(143 208 255 / 0.75), rgb(91 58 216 / 0.5)), transparent 70%),
+    radial-gradient(46vmax 40vmax at 4% 104%, light-dark(rgb(159 134 255 / 0.3), rgb(15 118 136 / 0.42)), transparent 70%),
+    linear-gradient(180deg, light-dark(#c3d3ec, #070d2a), light-dark(#e2e4ee, #141f57) 48%, light-dark(#f7e9d6, #2d3479));
+}
+body::after {
+  z-index: -1;
+  --e: light-dark(transparent, rgb(255 255 255 / 0.75));
+  background: radial-gradient(1.3px 1.3px at 40px 54px, var(--e), transparent), radial-gradient(1px 1px at 156px 188px, var(--e), transparent), radial-gradient(1.1px 1.1px at 290px 92px, var(--e), transparent), radial-gradient(1px 1px at 344px 276px, var(--e), transparent);
+  background-size: 390px 370px;
+  mask: linear-gradient(#000, transparent 85%);
+}
+
+/* Esmalte: brillo arriba, color lleno, reflejo abajo. Una familia por servicio. */
+.azul { --a: var(--azul-a); --b: var(--azul-b); --c: var(--azul-c); --d: var(--azul-d); }
+.violeta { --a: var(--violeta-a); --b: var(--violeta-b); --c: var(--violeta-c); --d: var(--violeta-d); }
+.agua { --a: var(--agua-a); --b: var(--agua-b); --c: var(--agua-c); --d: var(--agua-d); }
+.celeste { --a: var(--celeste-a); --b: var(--celeste-b); --c: var(--celeste-c); --d: var(--celeste-d); }
+.tinta { --a: #7d809a; --b: #3c3e55; --c: #262839; --d: #14151f; }
+.esmalte { display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 11px; color: #fff; background: radial-gradient(90% 70% at 50% 118%, color-mix(in srgb, var(--a) 75%, transparent), transparent 70%), linear-gradient(180deg, var(--a), var(--b) 42%, var(--c)); box-shadow: inset 0 1.5px 0.5px rgb(255 255 255 / 0.65), inset 0 0 0 1px rgb(255 255 255 / 0.16), 0 5px 9px -4px color-mix(in srgb, var(--d) 75%, transparent); }
+.esmalte.grande { width: 50px; height: 50px; border-radius: 16px; }

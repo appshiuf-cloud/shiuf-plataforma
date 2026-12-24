@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { crearAlmacen } from "@/base/almacen.ts";
 import { useSesion } from "@/base/sesion.tsx";
 import { PRODUCTOS, PUBLICACIONES, VENDEDORES } from "./ejemplo.ts";
 import { alertasDe, type Alerta } from "./logica.ts";
@@ -16,12 +17,13 @@ type Precios = {
   cambiarMinimo: (productoId: string, minimo: number) => void;
 };
 
+const almacen = { productos: crearAlmacen("vigilados", PRODUCTOS), publicaciones: crearAlmacen("publicaciones", PUBLICACIONES) };
 const Contexto = createContext<Precios | null>(null);
 
 export function ProveedorPrecios({ children }: { children: ReactNode }) {
   const { empresa } = useSesion();
-  const [productos, setProductos] = useState(PRODUCTOS);
-  const [publicaciones, setPublicaciones] = useState(PUBLICACIONES);
+  const [productos, setProductos] = almacen.productos.useValor();
+  const [publicaciones, setPublicaciones] = almacen.publicaciones.useValor();
 
   const valor = useMemo<Precios>(() => {
     const propios = productos.filter((p) => p.empresaId === empresa.id);
@@ -36,7 +38,7 @@ export function ProveedorPrecios({ children }: { children: ReactNode }) {
       marcarAvisadas: (ids, avisada) => setPublicaciones((lista) => lista.map((p) => (ids.includes(p.id) ? { ...p, avisada } : p))),
       cambiarMinimo: (id, minimo) => setProductos((lista) => lista.map((p) => (p.id === id ? { ...p, minimo } : p))),
     };
-  }, [productos, publicaciones, empresa.id, empresa.toleranciaPrecio]);
+  }, [productos, publicaciones, empresa.id, empresa.toleranciaPrecio, setProductos, setPublicaciones]);
 
   return <Contexto value={valor}>{children}</Contexto>;
 }

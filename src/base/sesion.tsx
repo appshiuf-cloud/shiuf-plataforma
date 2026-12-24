@@ -1,6 +1,7 @@
 "use client";
 
-import { createContext, useContext, useMemo, useState, type ReactNode } from "react";
+import { createContext, useContext, useMemo, type ReactNode } from "react";
+import { crearAlmacen } from "./almacen.ts";
 import { EMPRESAS, PERSONAS } from "./ejemplo.ts";
 import type { Empresa, Persona, Rol } from "./tipos.ts";
 
@@ -17,11 +18,16 @@ type Sesion = {
 
 const Contexto = createContext<Sesion | null>(null);
 
-/** En el paso 1 todo vive en memoria: al recargar vuelve a los datos de ejemplo. */
+const almacen = {
+  empresas: crearAlmacen("empresas", EMPRESAS),
+  personas: crearAlmacen("personas", PERSONAS),
+  actual: crearAlmacen("empresa-actual", EMPRESAS[0].id),
+};
+
 export function ProveedorSesion({ children }: { children: ReactNode }) {
-  const [empresas, setEmpresas] = useState(EMPRESAS);
-  const [personas, setPersonas] = useState(PERSONAS);
-  const [actual, setActual] = useState(EMPRESAS[0].id);
+  const [empresas, setEmpresas] = almacen.empresas.useValor();
+  const [personas, setPersonas] = almacen.personas.useValor();
+  const [actual, setActual] = almacen.actual.useValor();
 
   const valor = useMemo<Sesion>(() => {
     const empresa = empresas.find((e) => e.id === actual) ?? empresas[0];
@@ -36,7 +42,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       cambiarRol: (id, rol) => setPersonas((lista) => lista.map((p) => (p.id === id ? { ...p, rol } : p))),
       invitar: (persona) => setPersonas((lista) => [...lista, persona]),
     };
-  }, [empresas, personas, actual]);
+  }, [empresas, personas, actual, setEmpresas, setPersonas, setActual]);
 
   return <Contexto value={valor}>{children}</Contexto>;
 }

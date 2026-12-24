@@ -1,16 +1,13 @@
-/* Cielos, cristal y vidrio: solo en el ingreso y el inicio */
-.c-dia { background: linear-gradient(180deg, var(--dia-1), var(--dia-2) 46%, var(--dia-3)); }
-.c-atardecer { background: linear-gradient(180deg, var(--atardecer-1), var(--atardecer-2) 46%, var(--atardecer-3)); }
+/* Cielos con cohete: ingreso e inicio */
+.c-dia { background: linear-gradient(180deg, light-dark(var(--dia-1), #0a1240), light-dark(var(--dia-2), #26397f) 46%, light-dark(var(--dia-3), #6f74bd)); }
+.c-atardecer { background: linear-gradient(180deg, light-dark(var(--atardecer-1), #0a1240), light-dark(var(--atardecer-2), #3b3a86) 46%, light-dark(var(--atardecer-3), #a4699f)); }
 .c-noche { background: linear-gradient(180deg, var(--noche-1), var(--noche-2) 50%, var(--noche-3)); }
-.osc { color: var(--nieve); }
+.osc { color-scheme: dark; color: var(--nieve); }
 .estrellas { position: absolute; inset: 0; background: radial-gradient(1.4px 1.4px at 20px 34px, #fff, transparent), radial-gradient(1px 1px at 96px 118px, #c9d6ff, transparent), radial-gradient(1.2px 1.2px at 170px 62px, #ffffffb0, transparent), radial-gradient(1px 1px at 214px 176px, #ffffff90, transparent); background-size: 240px 230px; mask: linear-gradient(#000, transparent 80%); }
-.cristal { display: inline-block; padding: 0.08em 0.06em 0.2em 0; margin: -0.08em -0.06em -0.2em 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, rgb(200 225 255 / 0.42) 16%, rgb(200 225 255 / 0.1) 40%, transparent 50%, rgb(110 215 255 / 0.5) 84%), linear-gradient(100deg, #0c8aa3 0, #1b49dd 30%, #5a25b8 58%, #1b49dd 82%, #0c8aa3); filter: drop-shadow(0 0.012em 0 #1a2c9c) drop-shadow(0 0.09em 0.07em rgb(24 26 90 / 0.34)); }
-.osc .cristal { background-image: linear-gradient(180deg, #fff 14%, rgb(255 255 255 / 0.3) 42%, transparent 54%, rgb(235 250 255 / 0.8) 86%), linear-gradient(100deg, #43cfe0 0, #6b95ff 30%, #a57dff 58%, #6b95ff 82%, #43cfe0); filter: drop-shadow(0 0.012em 0 #3a57c8) drop-shadow(0 0.09em 0.1em rgb(2 5 24 / 0.6)); }
+.cristal { display: inline-block; padding: 0.08em 0.06em 0.2em 0; margin: -0.08em -0.06em -0.2em 0; color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, light-dark(rgb(200 225 255 / 0.42), #fff) 14%, light-dark(rgb(200 225 255 / 0.1), rgb(255 255 255 / 0.3)) 41%, transparent 52%, light-dark(rgb(110 215 255 / 0.5), rgb(235 250 255 / 0.8)) 85%), linear-gradient(100deg, light-dark(#0c8aa3, #43cfe0) 0, light-dark(#1b49dd, #6b95ff) 30%, light-dark(#5a25b8, #a57dff) 58%, light-dark(#1b49dd, #6b95ff) 82%, light-dark(#0c8aa3, #43cfe0)); filter: drop-shadow(0 0.012em 0 light-dark(#1a2c9c, #3a57c8)) drop-shadow(0 0.09em 0.08em light-dark(rgb(24 26 90 / 0.34), rgb(2 5 24 / 0.6))); }
 .cohete { position: absolute; aspect-ratio: 740 / 1329; background: url("/marca/isotipo-cristal.webp") center / 100% 100% no-repeat; }
 .cohete img { position: absolute; left: 26.5%; top: 59.5%; width: 47%; filter: brightness(0) invert(1) drop-shadow(0 0 14px rgb(130 150 255 / 0.8)); }
-.vidrio { color: var(--ink); background: rgb(255 255 255 / 0.62); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: var(--sombra-vidrio); }
-.osc .vidrio { color: #fff; background: rgb(48 62 128 / 0.66); box-shadow: var(--sombra-vidrio-noche); }
-.osc .vidrio small { color: #dbe2f7; }
+.vidrio { color: var(--ink); background: var(--vidrio-flota); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); box-shadow: var(--sombra-flota); }
 
 .cielo { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-height: 350px; margin-bottom: 22px; padding: clamp(22px, 3vw, 38px); border-radius: 32px; }
 .cielo h1 { max-width: 12ch; font-size: clamp(40px, 5vw, 64px); line-height: 0.98; font-weight: 560; font-stretch: 104%; letter-spacing: -0.042em; }
@@ -26,7 +23,6 @@
 .ingreso h1 { font-size: clamp(42px, 6.4vw, 88px); line-height: 0.98; font-weight: 560; font-stretch: 104%; letter-spacing: -0.042em; }
 .ingreso form { display: grid; gap: 20px; justify-items: start; width: min(100%, 440px); padding: 24px; border-radius: 28px; }
 .ingreso .campo { width: 100%; }
-.ingreso input { color: var(--ink); }
 .ingreso .cohete { z-index: -1; right: 9%; top: 10%; width: auto; height: 84%; rotate: 11deg; animation: flotar 8s ease-in-out infinite alternate; }
 @media (max-width: 760px) {
   .cielo { min-height: 420px; }
@@ -40,7 +36,7 @@
 .roles dt { font-weight: 600; }
 .roles dd { color: var(--mut); }
 .tabla + .ficha { margin-top: 22px; }
-.muestra-tienda { display: grid; gap: 34px; padding: 18px; border-radius: 17px; background: var(--cal); box-shadow: inset 0 0 0 1px var(--linea); }
+.muestra-tienda { display: grid; gap: 34px; padding: 18px; border-radius: 17px; background: var(--cal2); box-shadow: inset 0 0 0 1px var(--linea); }
 .muestra-tienda > div { display: flex; align-items: center; gap: 11px; }
 .muestra-tienda p { font-size: 30px; font-weight: 560; letter-spacing: -0.042em; }
 .muestra-tienda + p { margin-top: 12px; text-align: center; overflow-wrap: anywhere; }
@@ -51,19 +47,21 @@
 .vigilados li + li { border-top: 1px solid var(--linea); }
 .vigilados li > div:first-child { display: flex; justify-content: space-between; gap: 14px; }
 .regla { position: relative; height: 34px; margin: 5px 7px; }
-.regla::before { content: ""; position: absolute; inset: 14px -7px auto; height: 6px; border-radius: 9px; background: rgb(20 19 28 / 0.12); }
-.regla-abajo { position: absolute; top: 14px; left: -7px; height: 6px; border-radius: 9px 0 0 9px; background: rgb(163 39 26 / 0.3); }
+.regla::before { content: ""; position: absolute; inset: 14px -7px auto; height: 6px; border-radius: 9px; background: var(--linea); }
+.regla-abajo { position: absolute; top: 14px; left: -7px; height: 6px; border-radius: 9px 0 0 9px; background: color-mix(in srgb, var(--mal) 35%, transparent); }
 .regla-minimo { position: absolute; top: 4px; width: 3px; height: 26px; margin-left: -1.5px; border-radius: 3px; background: var(--ink); }
-.punto { position: absolute; top: 9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #6f6a76; border: 2.5px solid var(--cal2); }
+.punto { position: absolute; top: 9px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: light-dark(#5e6586, #aab4e2); border: 2.5px solid var(--cal2); }
 .punto.mal { border-radius: 4px; rotate: 45deg; background: var(--mal); }
 .tarjetas .regla { margin-block: 14px 8px; }
 .grafico-precio { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 26px 44px; align-items: center; margin-top: 24px; }
 .cifra { font-size: 46px; line-height: 1; font-weight: 560; font-stretch: 104%; letter-spacing: -0.042em; }
 .grafico-precio .datos { margin-top: 20px; }
 .linea { width: 100%; overflow: visible; }
-.linea-precio { fill: none; stroke: var(--azul); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.linea-precio { fill: none; stroke: var(--serie); stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
 .linea-minimo { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 6; }
-.linea circle { fill: var(--azul); stroke: var(--cal2); stroke-width: 3; }
+.linea circle { fill: var(--serie); stroke: var(--cal2); stroke-width: 3; }
 .linea circle.mal { fill: var(--mal); }
 .grafico-precio figcaption { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--mut); }
 .leyenda-minimo::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; border-top: 2px dashed var(--ink); vertical-align: middle; }
+.ingreso-arriba { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.linea-fondo { fill: light-dark(rgb(35 80 238 / 0.09), rgb(127 160 255 / 0.13)); }

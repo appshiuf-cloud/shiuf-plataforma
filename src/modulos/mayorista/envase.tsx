@@ -1,4 +1,5 @@
-import type { Envase } from "./tipos.ts";
+import { Foto } from "@/base/diseno/foto.tsx";
+import type { Envase, Producto } from "./tipos.ts";
 
 /** Dibujos para productos sin foto. Cuando haya fotos, se usan solo como respaldo. */
 const FORMAS: Record<Envase, { cuerpo: string; tapa?: string; etiqueta: [number, number, number, number] }> = {
@@ -23,4 +24,9 @@ export function DibujoEnvase({ envase, tinte }: { envase: Envase; tinte: string 
       <path d="M22 24v26" stroke="#fff" strokeWidth="2.500" strokeLinecap="round" opacity=".28" />
     </svg>
   );
+}
+
+/** La portada del producto, o su dibujo si todavía no tiene foto. */
+export function FotoProducto({ producto, className }: { producto: Pick<Producto, "fotos" | "envase" | "tinte">; className?: string }) {
+  return <Foto src={producto.fotos[0]} className={className} respaldo={<DibujoEnvase envase={producto.envase} tinte={producto.tinte} />} />;
 }

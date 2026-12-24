@@ -27,9 +27,9 @@ test("subir la tolerancia nunca suma alertas", () => {
 });
 
 test("el texto de la diferencia se lee solo", () => {
-  assert.equal(textoDiferencia(-12.4), "12 % menos");
-  assert.equal(textoDiferencia(3), "3 % más");
-  assert.equal(textoDiferencia(0), "Igual");
+  assert.equal(textoDiferencia(-12.4, (x, d) => x.replace("{n}", String(d?.n))), "12 % menos");
+  assert.equal(textoDiferencia(3, (x, d) => x.replace("{n}", String(d?.n))), "3 % más");
+  assert.equal(textoDiferencia(0, (x, d) => x.replace("{n}", String(d?.n))), "Igual");
 });
 
 test("cada publicación apunta a un producto y un vendedor que existen, y termina en su precio de hoy", () => {

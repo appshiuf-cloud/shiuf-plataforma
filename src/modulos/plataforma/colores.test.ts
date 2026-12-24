@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { puede } from "../../base/permisos.ts";
-import { direccionDe, plata } from "../../base/formato.ts";
+import { direccionDe, comoPlata as plata } from "../../base/formato.ts";
 import { COLORES } from "./colores.ts";
 
 function luminancia(hex: string) {

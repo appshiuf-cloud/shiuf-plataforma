@@ -1,13 +1,16 @@
 // Arma la app entera en un solo HTML navegable, para recorrerla sin publicarla.
-import { readFileSync, mkdirSync, writeFileSync, readdirSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { build } from "esbuild";
 
 const raiz = resolve(import.meta.dirname, "..");
 const TIPOS = { ".svg": "image/svg+xml", ".webp": "image/webp" };
-const marca = readdirSync(`${raiz}/public/marca`)
+const datosDe = (carpeta) => readdirSync(`${raiz}/public/${carpeta}`)
   .filter((n) => TIPOS[extname(n)])
-  .map((n) => [`/marca/${n}`, `data:${TIPOS[extname(n)]};base64,${readFileSync(`${raiz}/public/marca/${n}`).toString("base64")}`]);
+  .map((n) => [`/${carpeta}/${n}`, `data:${TIPOS[extname(n)]};base64,${readFileSync(`${raiz}/public/${carpeta}/${n}`).toString("base64")}`]);
+const marca = datosDe("marca");
+// Las fotos van en una tabla aparte: las rutas quedan cortas en los datos guardados.
+const productos = existsSync(`${raiz}/public/productos`) ? Object.fromEntries(datosDe("productos")) : {};
 const conImagenes = (texto) => marca.reduce((t, [ruta, dato]) => t.replaceAll(ruta, dato), texto);
 
 const { outputFiles } = await build({
@@ -20,7 +23,7 @@ const { outputFiles } = await build({
   jsx: "automatic",
   target: "es2022",
   define: { "process.env.NODE_ENV": '"production"' },
-  alias: { "@": `${raiz}/src`, "next/link": `${raiz}/vista/link.tsx`, "next/navigation": `${raiz}/vista/navegacion.ts` },
+  alias: { "@": `${raiz}/src`, "next/link": `${raiz}/vista/link.tsx`, "next/navigation": `${raiz}/vista/navegacion.ts`, "react/jsx-runtime": `${raiz}/vista/jsx.ts` },
   loader: { ".woff2": "dataurl" },
   external: ["/marca/*"],
 });
@@ -38,6 +41,7 @@ writeFileSync(`${raiz}/vista/salida/index.html`, `<!DOCTYPE html>
 </head>
 <body>
 <div id="app"></div>
+<script>window.FOTOS=${JSON.stringify(productos)}</script>
 <script>${de(".js").replaceAll("</script", "<\\/script")}</script>
 </body>
 </html>

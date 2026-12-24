@@ -1,3 +1,4 @@
+import type { Traducir } from "../../base/idioma.tsx";
 import type { ProductoVigilado, Publicacion } from "./tipos.ts";
 
 /** Diferencia con el precio mínimo, en %. Negativa = está por debajo. */
@@ -23,8 +24,8 @@ export function alertasDe(publicaciones: Publicacion[], productos: ProductoVigil
 }
 
 /** "12 % menos", "3 % más", "Igual". */
-export function textoDiferencia(d: number): string {
+export function textoDiferencia(d: number, t: Traducir): string {
   const redondeada = Math.round(Math.abs(d));
-  if (redondeada === 0) return d < 0 ? "Menos de 1 % abajo" : "Igual";
-  return `${redondeada} % ${d < 0 ? "menos" : "más"}`;
+  if (redondeada === 0) return d < 0 ? t("Menos de 1 % abajo") : t("Igual");
+  return d < 0 ? t("{n} % menos", { n: redondeada }) : t("{n} % más", { n: redondeada });
 }
