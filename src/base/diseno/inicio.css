@@ -1,10 +1,4 @@
-/* Inicio: el cielo ocupa toda la pantalla y los paneles son de vidrio. Se ve pasar el cohete por atrás. */
-.cielo-fondo { position: absolute; z-index: -1; inset: 0 0 auto; height: 1060px; overflow: hidden; -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
-.cielo-fondo .cohete { right: 4.5%; top: 26px; height: 800px; rotate: 11deg; animation: despegar 1.5s var(--curva) backwards; }
-/* La estrella ya está en el menú y en el botón: acá quedaría tapada. */
-.cielo-fondo .cohete img { display: none; }
-@keyframes despegar { from { opacity: 0; translate: -70px 260px; rotate: 24deg; } }
-
+/* Inicio: el título sobre el cielo y los paneles de vidrio */
 .cielo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); align-items: center; gap: 34px; min-height: 356px; margin-bottom: 26px; }
 .cielo h1 { max-width: 11ch; font-size: clamp(42px, 5.4vw, 72px); line-height: 0.97; font-weight: 600; font-stretch: 104%; letter-spacing: -0.045em; }
 .cielo-texto { display: grid; justify-items: start; gap: 28px; }
@@ -22,16 +16,16 @@
 /* La luz que sigue al puntero */
 .tablero :is(.ficha, .cielo .vidrio) { position: relative; }
 @media (hover: hover) and (pointer: fine) {
-  .tablero :is(.ficha, .cielo .vidrio)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(260px circle at var(--luz-x, 50%) var(--luz-y, 0), light-dark(rgb(255 255 255 / 0.5), rgb(150 175 255 / 0.2)), transparent 70%); transition: opacity 0.4s var(--curva); }
+  .tablero :is(.ficha, .cielo .vidrio)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(260px circle at var(--luz-x, 50%) var(--luz-y, 0), light-dark(rgb(255 255 255 / 0.5), rgb(226 236 244 / 0.2)), transparent 70%); transition: opacity 0.4s var(--curva); }
   .tablero :is(.ficha, .cielo .vidrio):hover::after { opacity: 1; }
 }
 
-/* Renglones como pastillas: el primero, que es lo que sigue, va en blanco */
-.pastillas { display: grid; gap: 4px; margin: 0 -12px -10px; }
+/* Renglones como las pastillas de porcelana de la web: el primero, que es lo que sigue, lleva el aro */
+.pastillas { display: grid; gap: 9px; margin: 0 -8px -6px; }
 .pastillas.enlaces li + li { border: 0; }
-.pastillas a { position: relative; z-index: 1; min-height: 66px; padding: 9px 18px 9px 12px; border-radius: 99px; transition: background 0.3s var(--curva), box-shadow 0.3s var(--curva); }
-.pastillas a:hover, .pastillas li:first-child a { background: light-dark(#fffdfa, rgb(120 142 235 / 0.28)); box-shadow: 0 12px 22px -18px rgb(20 20 70 / 0.7); }
-.pastillas:has(li:not(:first-child) a:hover) li:first-child a { background: none; box-shadow: none; }
+.pastillas a { position: relative; z-index: 1; min-height: 64px; padding: 7px 20px 7px 8px; border-radius: 99px; background: var(--perla); box-shadow: var(--perla-canto); transition: transform 0.35s var(--curva), box-shadow 0.35s var(--curva); }
+.pastillas a:active { transform: scale(0.98); }
+.pastillas:not(.sin-aro) li:first-child a { box-shadow: var(--perla-canto), 0 0 0 3px var(--acento); }
 .pastillas a > .icono { transition: translate 0.4s var(--curva); }
 .pastillas a:hover > .icono { translate: 4px 0; color: var(--ink); }
 .pastillas :is(.signo, .foto) { width: 48px; height: 48px; border-radius: 50%; }
@@ -49,7 +43,7 @@
 .vidriera .foto { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
 .vidriera img { transition: scale 0.8s var(--curva); }
 .vidriera a:hover img { scale: 1.06; }
-.vidriera a::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, light-dark(rgb(255 253 250 / 0.82), rgb(14 21 57 / 0.84)) 70%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask: linear-gradient(transparent, #000 58%); mask: linear-gradient(transparent, #000 58%); }
+.vidriera a::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, light-dark(rgb(255 253 250 / 0.82), rgb(30 37 44 / 0.84)) 70%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask: linear-gradient(transparent, #000 58%); mask: linear-gradient(transparent, #000 58%); }
 .vidriera a > span:last-child { position: absolute; z-index: 1; inset: auto 10px 10px 14px; display: flex; justify-content: space-between; align-items: end; gap: 8px; font-size: 15px; line-height: 1.15; }
 .vidriera .num { flex: none; min-width: 34px; padding: 7px 9px; border-radius: 99px; text-align: center; line-height: 1; color: #fff; background: #14131c; }
 .vidriera li:first-child a > span:last-child { inset: auto 14px 14px 20px; font-size: 21px; letter-spacing: -0.02em; }
@@ -73,7 +67,6 @@
   .cielo dl > div:nth-child(n) { display: grid; align-content: space-between; gap: 8px; translate: none; padding: 16px 18px; }
 }
 @media (max-width: 760px) {
-  .cielo-fondo .cohete { right: -58px; top: 150px; height: 560px; }
   .cielo { gap: 30px; min-height: 0; padding-top: 14px; }
   .cielo h1 { font-size: 46px; }
   .cielo dl { grid-template-columns: 1fr 1fr; gap: 10px; }

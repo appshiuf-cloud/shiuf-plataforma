@@ -3,29 +3,29 @@
  * Cuando Fede elija, lo elegido queda en INICIAL, y se borran el probador y las opciones que sobran.
  */
 export const GRUPOS = {
-  fondo: { nombre: "Fondo", opciones: { crema: "Crema", cielo: "Crema con cielo", amanecer: "Amanecer", perla: "Perla" } },
-  menu: { nombre: "Menú", opciones: { bandejas: "Bandejas", noche: "Noche", riel: "Riel", capsula: "Cápsula", orbita: "Órbita" } },
+  fondo: { nombre: "Fondo", opciones: { dia: "Cielo de la web", atardecer: "Atardecer", crema: "Crema" } },
+  menu: { nombre: "Menú", opciones: { capsula: "Cápsula", panel: "Al costado", riel: "Riel" } },
   boton: { nombre: "Botones", opciones: { esmalte: "Esmalte", plano: "Plano", cristal: "Cristal", perla: "Perla" } },
-  tono: { nombre: "Color de los botones", opciones: { tinta: "Negro", azul: "Azul", violeta: "Violeta", agua: "Agua", celeste: "Celeste" } },
-  ficha: { nombre: "Fichas", opciones: { relieve: "Relieve", papel: "Papel", cristal: "Cristal", cielo: "Con cielo" } },
-  campo: { nombre: "Búsqueda y filtros", opciones: { hundido: "Hundidos", plano: "Planos", cristal: "Cristal" } },
+  tono: { nombre: "Color de los botones", opciones: { tinta: "Negro", violeta: "Violeta", azul: "Azul", agua: "Agua", celeste: "Celeste" } },
+  ficha: { nombre: "Fichas", opciones: { cristal: "Cristal", porcelana: "Porcelana", papel: "Papel" } },
+  campo: { nombre: "Búsqueda y filtros", opciones: { hundido: "Hundidos", cristal: "Cristal" } },
   etiqueta: { nombre: "Etiquetas", opciones: { cristal: "Cristal", esmalte: "Esmalte", punto: "Solo punto" } },
-  grafico: { nombre: "Gráficos", opciones: { cristal: "Cristal", azul: "Azul", violeta: "Violeta", agua: "Agua" } },
+  grafico: { nombre: "Gráficos", opciones: { tinta: "Tinta", violeta: "Violeta", cristal: "Cristal" } },
 } as const;
 
 type Grupos = typeof GRUPOS;
 export type Grupo = keyof Grupos;
 export type Eleccion = { [G in Grupo]: keyof Grupos[G]["opciones"] };
 
-/** Crema con los botones y la búsqueda de la primera versión. */
-export const INICIAL: Eleccion = { fondo: "crema", menu: "bandejas", boton: "esmalte", tono: "tinta", ficha: "relieve", campo: "hundido", etiqueta: "cristal", grafico: "cristal" };
+/** El formato de shiuf-web/mayorista: cielo, cápsula de vidrio, campos hundidos y el botón negro que eligió Fede. */
+export const INICIAL: Eleccion = { fondo: "dia", menu: "capsula", boton: "esmalte", tono: "tinta", ficha: "cristal", campo: "hundido", etiqueta: "cristal", grafico: "tinta" };
 
 export const COMBINACIONES: { nombre: string; eleccion: Eleccion }[] = [
-  { nombre: "Primera versión", eleccion: INICIAL },
-  { nombre: "Crema y noche", eleccion: { ...INICIAL, menu: "noche", ficha: "papel" } },
-  { nombre: "Todo cristal", eleccion: { fondo: "amanecer", menu: "capsula", boton: "cristal", tono: "azul", ficha: "cristal", campo: "cristal", etiqueta: "cristal", grafico: "cristal" } },
-  { nombre: "Violeta", eleccion: { fondo: "perla", menu: "riel", boton: "esmalte", tono: "violeta", ficha: "cielo", campo: "hundido", etiqueta: "cristal", grafico: "violeta" } },
-  { nombre: "La anterior", eleccion: { fondo: "cielo", menu: "orbita", boton: "plano", tono: "tinta", ficha: "papel", campo: "plano", etiqueta: "punto", grafico: "azul" } },
+  { nombre: "Como la web", eleccion: INICIAL },
+  { nombre: "Con botón violeta", eleccion: { ...INICIAL, tono: "violeta" } },
+  { nombre: "Menú al costado", eleccion: { ...INICIAL, menu: "panel" } },
+  { nombre: "Atardecer", eleccion: { ...INICIAL, fondo: "atardecer", grafico: "violeta" } },
+  { nombre: "Crema", eleccion: { ...INICIAL, fondo: "crema", ficha: "porcelana" } },
 ];
 
 export const GRUPOS_EN_ORDEN = Object.keys(GRUPOS) as Grupo[];

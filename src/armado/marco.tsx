@@ -14,6 +14,7 @@ import { usePrecios } from "@/modulos/precios/estado.tsx";
 import { Busqueda } from "./busqueda.tsx";
 import { MODULOS, modulosDe } from "./modulos.ts";
 import { Orbita } from "./orbita.tsx";
+import { Paisaje } from "./paisaje.tsx";
 
 type Item = { texto: string; ruta: string; icono: NombreIcono; color: Color };
 
@@ -65,6 +66,7 @@ export function Marco({ children }: { children: ReactNode }) {
 
   return (
     <div className="marco">
+      <Paisaje />
       <a href="#contenido" className="saltar">{t("Ir al contenido")}</a>
       <div className={`lateral ${menu ? "abierto" : ""}`}>
         <label className="empresa-actual">

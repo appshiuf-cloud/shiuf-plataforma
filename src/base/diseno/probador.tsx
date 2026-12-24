@@ -4,9 +4,10 @@ import { useEffect, useState } from "react";
 import { crearAlmacen } from "../almacen.ts";
 import { useTexto } from "../idioma.tsx";
 import { COMBINACIONES, GRUPOS, GRUPOS_EN_ORDEN, INICIAL, completar, type Eleccion, type Grupo } from "../variantes.ts";
+import { Apariencia } from "./apariencia.tsx";
 import { Icono } from "./icono.tsx";
 
-const almacen = crearAlmacen<Partial<Eleccion>>("variantes", INICIAL);
+const almacen = crearAlmacen<Partial<Eleccion>>("variantes-2", INICIAL);
 
 /** Aplica las variantes elegidas a toda la app, también en el ingreso y la tienda. */
 export function Variantes() {
@@ -54,6 +55,7 @@ export function Probador() {
         <button type="button" className="redondo" aria-label={t("Cerrar")} autoFocus onClick={() => setAbierto(false)}><Icono nombre="cerrar" /></button>
       </header>
       <div className="probador-cuerpo">
+        <Apariencia />
         <fieldset>
           <legend>{t("Combinaciones listas")}</legend>
           <div className="probador-listas">

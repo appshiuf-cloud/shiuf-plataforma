@@ -1,24 +1,13 @@
-/* Cielos con cohete: ingreso e inicio */
-.c-dia { background: linear-gradient(180deg, light-dark(var(--dia-1), #0a1240), light-dark(var(--dia-2), #26397f) 46%, light-dark(var(--dia-3), #6f74bd)); }
-.c-atardecer { background: linear-gradient(180deg, light-dark(var(--atardecer-1), #0a1240), light-dark(var(--atardecer-2), #3b3a86) 46%, light-dark(var(--atardecer-3), #a4699f)); }
-.c-noche { background: linear-gradient(180deg, var(--noche-1), var(--noche-2) 50%, var(--noche-3)); }
 .osc { color-scheme: dark; color: var(--nieve); }
-.estrellas { position: absolute; inset: 0; background: radial-gradient(1.4px 1.4px at 20px 34px, #fff, transparent), radial-gradient(1px 1px at 96px 118px, #c9d6ff, transparent), radial-gradient(1.2px 1.2px at 170px 62px, #ffffffb0, transparent), radial-gradient(1px 1px at 214px 176px, #ffffff90, transparent); background-size: 240px 230px; mask: linear-gradient(#000, transparent 80%); }
-.cristal { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(100deg, light-dark(#0b6576, #7fe0ee), light-dark(#1c45e4, #a9c0ff) 45%, light-dark(#5b3ad8, #cdbdff)); padding-bottom: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.cohete { position: absolute; aspect-ratio: 740 / 1329; background: url("/marca/isotipo-cristal.webp") center / 100% 100% no-repeat; }
-.cohete img { position: absolute; left: 26.5%; top: 59.5%; width: 47%; filter: brightness(0) invert(1) drop-shadow(0 0 14px rgb(130 150 255 / 0.8)); }
+/* Título de cristal de la marca: va solo en la frase clave */
+.cristal { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, light-dark(rgb(200 225 255 / 0.42), #fff) 16%, light-dark(rgb(200 225 255 / 0.1), rgb(255 255 255 / 0.3)) 40%, transparent 52%, light-dark(rgb(110 215 255 / 0.5), rgb(235 250 255 / 0.8)) 86%), linear-gradient(100deg, light-dark(#3f22a6, #6b95ff), light-dark(#5a25b8, #a57dff) 45%, light-dark(#1b49dd, #6b95ff)); background-size: 100% 1.02em, auto; padding-bottom: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; filter: drop-shadow(0 0.014em 0 light-dark(#1a2c9c, #3a57c8)) drop-shadow(0 0.014em 0 light-dark(#14207a, #24358f)) drop-shadow(0 0.08em 0.07em light-dark(rgb(24 26 90 / 0.34), rgb(2 5 24 / 0.6))); }
 
-@keyframes flotar { to { translate: 0 -14px; rotate: 7deg; } }
 
-.ingreso { position: relative; isolation: isolate; overflow: hidden; min-height: 100dvh; padding: clamp(24px, 6vw, 84px); }
+.ingreso { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, rgb(16 22 30 / 0.5), transparent 60%), url("/cielo/terraza.webp") 50% 60% / cover, #1c2633; min-height: 100dvh; padding: clamp(24px, 6vw, 84px); }
 .ingreso main { display: grid; align-content: space-between; gap: 40px; min-height: calc(100dvh - 2 * clamp(24px, 6vw, 84px)); max-width: 700px; }
 .ingreso h1 { font-size: clamp(42px, 6.4vw, 88px); line-height: 0.98; font-weight: 600; font-stretch: 104%; letter-spacing: -0.042em; }
 .ingreso form { display: grid; gap: 20px; justify-items: start; width: min(100%, 440px); padding: 24px; border-radius: var(--radio-panel); }
 .ingreso .campo { width: 100%; }
-.ingreso .cohete { z-index: -1; right: 9%; top: 10%; width: auto; height: 84%; rotate: 11deg; animation: flotar 8s ease-in-out infinite alternate; }
-@media (max-width: 760px) {
-  .ingreso .cohete { right: -26px; top: 47%; height: 36%; }
-}
 
 .ingreso-arriba { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
 
@@ -56,3 +45,4 @@
 .linea circle.mal { fill: var(--mal); }
 .grafico-precio figcaption { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--mut); }
 .leyenda-minimo::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; border-top: 2px dashed var(--ink); vertical-align: middle; }
+@media (max-width: 760px) { .ingreso { background-image: linear-gradient(180deg, rgb(16 22 30 / 0.5), transparent 60%), url("/cielo/terraza-m.webp"); } }

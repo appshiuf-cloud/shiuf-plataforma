@@ -5,9 +5,10 @@
 .boton.peligro { color: var(--mal); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mal) 35%, transparent); }
 .boton.peligro:hover:not(:disabled) { box-shadow: inset 0 0 0 1px var(--mal); }
 /* El botón de SHIUF, con la estrella en su disco. Al pasar, la estrella gira. Material y color: variantes.css */
-.boton.principal { padding-left: 7px; color: var(--b-tinta); background: var(--b-fondo); box-shadow: var(--b-anillo), var(--b-sombra); }
+.boton.principal { position: relative; isolation: isolate; padding-left: 7px; color: var(--b-tinta); background: var(--b-fondo); box-shadow: var(--b-anillo), var(--b-sombra); }
+.boton.principal::before { content: ""; position: absolute; z-index: -1; inset: 2px 9px auto; height: 45%; border-radius: 99px; background: linear-gradient(180deg, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.05)); opacity: var(--b-brillo); }
 .boton .estrella { flex: none; display: grid; place-items: center; width: 33px; height: 33px; margin-right: 2px; border-radius: 50%; background: var(--b-disco); box-shadow: var(--b-disco-sombra); }
-.boton .estrella::after, .nave i::after { content: ""; width: 20px; height: 20px; background: url("/marca/estrella.svg") center / contain no-repeat; filter: var(--b-estrella); transition: rotate 0.6s var(--curva); }
+.boton .estrella::after, .nave i::after { content: ""; width: 23px; height: 23px; background: url("/marca/estrella.webp") center / contain no-repeat; filter: var(--b-estrella); transition: rotate 0.6s var(--curva); }
 .boton.principal:hover:not(:disabled) { filter: brightness(1.12); }
 .boton.principal:hover:not(:disabled) .estrella::after { rotate: 180deg; }
 .boton:disabled { opacity: 0.38; }
@@ -103,7 +104,7 @@ input[role="switch"]:checked::after { translate: 18px 0; }
 .fila-link { font-weight: 640; letter-spacing: -0.01em; }
 .tabla tbody tr { position: relative; }
 .tabla tbody tr:hover td { background: var(--suave); }
-.tabla tbody tr[data-elegida] td { background: light-dark(rgb(28 69 228 / 0.06), rgb(143 168 255 / 0.12)); }
+.tabla tbody tr[data-elegida] td { background: light-dark(rgb(28 69 228 / 0.06), rgb(214 204 255 / 0.12)); }
 .fila-link:hover { color: var(--acento); }
 .con-dibujo, .con-marca { display: flex; align-items: center; gap: 13px; }
 @media (max-width: 860px) {

@@ -5,7 +5,7 @@ import { COMBINACIONES, GRUPOS, GRUPOS_EN_ORDEN, INICIAL, completar } from "./va
 
 test("lo guardado que ya no existe vuelve a lo inicial", () => {
   assert.deepEqual(completar({}), INICIAL);
-  assert.deepEqual(completar({ menu: "noche", boton: "inventado" }), { ...INICIAL, menu: "noche" });
+  assert.deepEqual(completar({ menu: "riel", boton: "inventado" }), { ...INICIAL, menu: "riel" });
 });
 
 test("cada combinación usa opciones que existen y ninguna se repite", () => {
@@ -16,7 +16,7 @@ test("cada combinación usa opciones que existen y ninguna se repite", () => {
 test("cada opción tiene su dibujo", () => {
   const css = readFileSync(`${import.meta.dirname}/diseno/variantes.css`, "utf8");
   for (const grupo of GRUPOS_EN_ORDEN) for (const opcion of Object.keys(GRUPOS[grupo].opciones)) {
-    if (grupo === "menu" && opcion === "orbita") continue; // Es la forma base, en marco.css.
+    if (grupo === "menu" && opcion === "panel") continue; // Es la forma base, en marco.css.
     assert.ok(css.includes(`[data-${grupo}="${opcion}"]`), `${grupo} ${opcion}`);
   }
 });

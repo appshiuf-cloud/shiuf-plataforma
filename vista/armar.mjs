@@ -8,7 +8,7 @@ const TIPOS = { ".svg": "image/svg+xml", ".webp": "image/webp" };
 const datosDe = (carpeta) => readdirSync(`${raiz}/public/${carpeta}`)
   .filter((n) => TIPOS[extname(n)])
   .map((n) => [`/${carpeta}/${n}`, `data:${TIPOS[extname(n)]};base64,${readFileSync(`${raiz}/public/${carpeta}/${n}`).toString("base64")}`]);
-const marca = datosDe("marca");
+const marca = [...datosDe("marca"), ...datosDe("cielo")];
 // Las fotos van en una tabla aparte: las rutas quedan cortas en los datos guardados.
 const productos = Object.fromEntries(datosDe("productos"));
 
@@ -26,7 +26,7 @@ const { outputFiles } = await build({
   define: { "process.env.NODE_ENV": '"production"' },
   alias: { "@": `${raiz}/src`, "next/link": `${raiz}/vista/link.tsx`, "next/navigation": `${raiz}/vista/navegacion.ts`, "react/jsx-runtime": `${raiz}/vista/jsx.ts` },
   loader: { ".woff2": "dataurl" },
-  external: ["/marca/*"],
+  external: ["/marca/*", "/cielo/*"],
 });
 const de = (ext) => conImagenes(outputFiles.find((a) => a.path.endsWith(ext)).text);
 

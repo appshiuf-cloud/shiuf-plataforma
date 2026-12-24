@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Apariencia } from "@/base/diseno/apariencia.tsx";
-import { Cohete } from "@/base/diseno/cohete.tsx";
 import { Boton, Campo } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 
@@ -13,9 +12,7 @@ export function Ingresar() {
   const [mail, setMail] = useState("");
   const [paso, setPaso] = useState<"mail" | "codigo">("mail");
   return (
-    <div className="ingreso c-noche osc">
-      <span className="estrellas" aria-hidden="true" />
-      <Cohete />
+    <div className="ingreso osc">
       <main>
         <div className="ingreso-arriba"><img src="/marca/shiuf-blanco.svg" alt="SHIUF" width={118} height={38} /><Apariencia /></div>
         <h1>{t("Cerraste el local.")} <span className="cristal">{t("Los pedidos siguen entrando.")}</span></h1>

@@ -1,8 +1,7 @@
 "use client";
 
-import { useSyncExternalStore, type PointerEvent } from "react";
+import { type PointerEvent } from "react";
 import { Barras } from "@/base/diseno/barras.tsx";
-import { Cohete } from "@/base/diseno/cohete.tsx";
 import { Contador } from "@/base/diseno/contador.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
 import { Signo, Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
@@ -15,8 +14,6 @@ import { VENTAS_SEMANA } from "@/modulos/mayorista/ejemplo.ts";
 import { deudaDe, masPedidos, quedaPoco, totalDe } from "@/modulos/mayorista/logica.ts";
 import { usePrecios } from "@/modulos/precios/estado.tsx";
 
-const sinCambios = () => () => {};
-
 /** La luz del vidrio sigue al puntero. Va por CSS: no vuelve a dibujar la pantalla. */
 function moverLuz(e: PointerEvent<HTMLElement>) {
   if (e.pointerType !== "mouse") return;
@@ -27,14 +24,10 @@ function moverLuz(e: PointerEvent<HTMLElement>) {
   vidrio.style.setProperty("--luz-y", `${e.clientY - caja.top}px`);
 }
 
-/** De día o al atardecer. En modo oscuro siempre es de noche. */
-const useAtardecer = () => useSyncExternalStore(sinCambios, () => new Date().getHours(), () => 12) >= 17;
-
 type Tarea = { id: string; titulo: string; detalle: string; ruta: string; icono: NombreIcono; color: Color };
 
 export function Inicio() {
   const { t, plata, cuantos, momento, numero } = useTexto();
-  const atardecer = useAtardecer();
   const { empresa } = useSesion();
   const { pedidos, productos, clientes } = useMayorista();
   const { alertas } = usePrecios();
@@ -62,10 +55,6 @@ export function Inicio() {
 
   return (
     <div className="tablero" onPointerMove={moverLuz}>
-      <div className={`cielo-fondo ${atardecer ? "c-atardecer" : "c-dia"}`} aria-hidden="true">
-        <span className="estrellas" />
-        <Cohete />
-      </div>
       <section className="cielo">
         <div className="cielo-texto">
           <h1>
@@ -131,7 +120,7 @@ export function Inicio() {
         )}
         {reponer.length > 0 && (
           <Ficha titulo={t("Para reponer")}>
-            <ul className="enlaces pastillas">
+            <ul className="enlaces pastillas sin-aro">
               {reponer.slice(0, 5).map((p) => (
                 <li key={p.id}>
                   <Enlace href={`/mayorista/productos/${p.id}`}>

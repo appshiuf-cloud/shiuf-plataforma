@@ -1,14 +1,10 @@
 /* Variantes para elegir mirando (base/variantes.ts). Cada opción cambia solo variables, así las muestras chicas del probador
    se dibujan con las mismas reglas que la pantalla. El primero de cada grupo es el inicial. */
 
-/* ---- Fondo ---- */
-:root, [data-fondo="crema"] { --cal: light-dark(#e7e1d7, #0e1539); --cal2: light-dark(#f8f5ef, #182152); --cielo: none; }
-[data-fondo="cielo"] { --cal: light-dark(#eee9e0, #0e1539); --cal2: light-dark(#fffdfa, #182152); --cielo: linear-gradient(180deg, light-dark(rgb(150 196 250 / 0.5), rgb(62 84 190 / 0.42)), transparent 52%); }
-[data-fondo="amanecer"] { --cal: light-dark(#ece6dc, #0e1539); --cal2: light-dark(#fffdfa, #182152); --cielo: radial-gradient(46% 52% at 92% 4%, light-dark(rgb(255 190 130 / 0.6), rgb(132 88 214 / 0.42)), transparent), radial-gradient(50% 56% at 38% 0, light-dark(rgb(130 176 246 / 0.55), rgb(48 92 220 / 0.42)), transparent), radial-gradient(48% 50% at 74% 100%, light-dark(rgb(176 150 240 / 0.42), rgb(26 143 163 / 0.34)), transparent); }
-[data-fondo="perla"] { --cal: light-dark(#edf0f6, #0b1030); --cal2: light-dark(#ffffff, #161d49); --cielo: linear-gradient(200deg, light-dark(rgb(196 206 240 / 0.7), rgb(90 70 190 / 0.34)), transparent 64%); }
-body::before { position: fixed; height: 100%; background: var(--cielo); }
-/* En el inicio, el crema va entero: el cohete vuela sobre papel con apenas un reflejo del amanecer. De noche sigue el cielo. */
-:root:is([data-fondo="crema"], [data-fondo="perla"]) .cielo-fondo { background: radial-gradient(38% 46% at 84% 30%, light-dark(rgb(251 200 150 / 0.62), transparent), transparent), radial-gradient(40% 48% at 58% 4%, light-dark(rgb(134 168 212 / 0.5), transparent), transparent), linear-gradient(180deg, light-dark(var(--cal), #0a1240), light-dark(var(--cal), #26397f) 60%, light-dark(var(--cal), #4b55a6)); }
+/* ---- Fondo: lo dibuja paisaje.css ---- */
+:root, [data-fondo="dia"] { --cal: light-dark(#e7e1d7, #39434d); --cal2: light-dark(#fbf9f5, #333d46); --cielo: linear-gradient(180deg, light-dark(#86a8d4, #38424c), light-dark(#cbd0dc, #4d5862) 55%, light-dark(#fbd2a0, #6b767d)); }
+[data-fondo="atardecer"] { --cal: light-dark(#e7e1d7, #1b2430); --cal2: light-dark(#fbf9f5, #2c3540); --cielo: linear-gradient(180deg, light-dark(#a3a9d0, #1a2430), light-dark(#dcb9c4, #38424f) 55%, light-dark(#ffb48c, #7d6660)); }
+[data-fondo="crema"] { --cal: light-dark(#e7e1d7, #2b343c); --cal2: light-dark(#fbf9f5, #39434d); --cielo: var(--cal); }
 
 /* ---- Color de los botones: los esmaltes de la marca ---- */
 :root, [data-tono="tinta"] { --ta: #5b5c69; --tb: #262630; --tc: #14141b; --td: #050508; --lz: 170 180 210; --so: 10 10 24; }
@@ -20,75 +16,75 @@ body::before { position: fixed; height: 100%; background: var(--cielo); }
 /* ---- Botones ---- */
 :root, [data-boton="esmalte"] {
   --b-tinta: #fff;
-  --b-fondo: linear-gradient(180deg, rgb(255 255 255 / 0.2), transparent 46%), radial-gradient(70% 60% at 50% 112%, rgb(var(--lz) / 0.8), transparent 70%), linear-gradient(180deg, var(--ta), var(--tb) 34%, var(--tc) 68%, var(--td));
-  --b-anillo: 0 0 0 4px light-dark(rgb(255 255 255 / 0.46), rgb(200 212 255 / 0.14)), 0 0 0 5px light-dark(rgb(20 19 28 / 0.14), rgb(200 212 255 / 0.22));
-  --b-sombra: inset 0 1.5px 0.5px rgb(255 255 255 / 0.6), inset 0 -1.5px 1.5px rgb(var(--lz) / 0.5), inset 0 0 0 1px rgb(var(--so) / 0.5), 0 14px 20px -10px rgb(var(--so) / 0.55);
+  --b-brillo: 0.9;
+  --b-fondo: radial-gradient(70% 60% at 50% 112%, rgb(var(--lz) / 0.9), transparent 70%), linear-gradient(180deg, var(--ta), var(--tb) 34%, var(--tc) 68%, var(--td));
+  --b-anillo: 0 0 0 4px light-dark(rgb(255 255 255 / 0.46), rgb(228 236 242 / 0.14)), 0 0 0 5px light-dark(rgb(20 19 28 / 0.14), rgb(228 236 242 / 0.22));
+  --b-sombra: inset 0 1.5px 0.5px rgb(255 255 255 / 0.75), inset 0 -1.5px 1.5px rgb(var(--lz) / 0.75), inset 0 -10px 16px -8px rgb(var(--lz) / 0.6), inset 0 0 0 1px rgb(var(--so) / 0.5), 0 14px 20px -10px rgb(var(--so) / 0.55);
   --b-disco: radial-gradient(circle at 50% 120%, #dfeaff, #fff 60%);
   --b-disco-sombra: inset 0 2px 4px rgb(10 20 90 / 0.35), 0 1px 0 rgb(255 255 255 / 0.3);
   --b-estrella: none;
-  --b-suave: linear-gradient(180deg, light-dark(#fffefb, #36438f), light-dark(#efece6, #26317a) 55%, light-dark(#dcd7ce, #1c2560));
-  --b-suave-sombra: inset 0 1.5px 0.5px light-dark(#fff, rgb(210 222 255 / 0.4)), 0 0 0 1px light-dark(rgb(20 19 28 / 0.13), rgb(200 212 255 / 0.22)), 0 8px 12px -8px light-dark(rgb(60 48 30 / 0.5), rgb(2 4 22 / 0.9));
+  --b-suave: linear-gradient(180deg, light-dark(#fffefb, #65717c), light-dark(#efece6, #4a5560) 55%, light-dark(#dcd7ce, #333d46));
+  --b-suave-sombra: inset 0 1.5px 0.5px light-dark(#fff, rgb(238 244 248 / 0.4)), 0 0 0 1px light-dark(rgb(20 19 28 / 0.13), rgb(228 236 242 / 0.22)), 0 8px 12px -8px light-dark(rgb(60 48 30 / 0.5), rgb(8 11 14 / 0.9));
 }
 [data-boton="plano"] {
+  --b-brillo: 0;
   --b-tinta: #fff; --b-fondo: var(--tc);
-  --b-anillo: 0 0 0 1px light-dark(transparent, rgb(200 212 255 / 0.34)); --b-sombra: 0 12px 20px -12px rgb(16 14 40 / 0.7);
+  --b-anillo: 0 0 0 1px light-dark(transparent, rgb(228 236 242 / 0.34)); --b-sombra: 0 12px 20px -12px rgb(16 14 40 / 0.7);
   --b-disco: #fff; --b-disco-sombra: none; --b-estrella: none;
-  --b-suave: var(--campo-plano); --b-suave-sombra: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.28), rgb(200 212 255 / 0.32));
+  --b-suave: var(--campo-plano); --b-suave-sombra: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.28), rgb(228 236 242 / 0.32));
 }
 [data-boton="cristal"] {
+  --b-brillo: 0;
   --b-tinta: #fff;
   --b-fondo: linear-gradient(180deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.05) 48%, transparent 52%), radial-gradient(90% 90% at 50% 130%, rgb(var(--lz) / 0.55), transparent 70%), color-mix(in srgb, var(--tc) 86%, transparent);
   --b-anillo: 0 0 0 1px rgb(var(--so) / 0.35);
   --b-sombra: inset 0 1.5px 0.5px rgb(255 255 255 / 0.75), inset 0 0 0 1px rgb(255 255 255 / 0.24), inset 0 -8px 14px -8px rgb(var(--lz) / 0.7), 0 18px 26px -14px rgb(var(--so) / 0.6);
   --b-disco: linear-gradient(180deg, #fff, rgb(255 255 255 / 0.84)); --b-disco-sombra: inset 0 0 0 1px #fff, 0 4px 8px -3px rgb(var(--so) / 0.6); --b-estrella: none;
-  --b-suave: var(--cristal); --b-suave-sombra: var(--canto), 0 0 0 1px var(--linea), 0 12px 18px -14px light-dark(rgb(30 34 90 / 0.6), rgb(2 4 22 / 0.9));
+  --b-suave: var(--cristal); --b-suave-sombra: var(--canto), 0 0 0 1px var(--linea), 0 12px 18px -14px light-dark(rgb(30 34 90 / 0.6), rgb(8 11 14 / 0.9));
 }
 [data-boton="perla"] {
+  --b-brillo: 0;
   --b-tinta: #14131c;
   --b-fondo: linear-gradient(180deg, #fff, #eef0f7 52%, #c9cfe2);
   --b-anillo: 0 0 0 1px light-dark(rgb(20 19 28 / 0.14), transparent), 0 0 0 4px light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.14));
   --b-sombra: inset 0 1.5px 0.5px #fff, inset 0 -7px 10px -7px rgb(60 80 160 / 0.45), 0 14px 20px -10px rgb(30 34 80 / 0.55);
   --b-disco: linear-gradient(180deg, var(--ta), var(--tb) 40%, var(--tc)); --b-disco-sombra: inset 0 1.5px 1px rgb(255 255 255 / 0.55), 0 3px 6px -2px rgb(var(--so) / 0.6); --b-estrella: brightness(0) invert(1);
-  --b-suave: var(--campo-plano); --b-suave-sombra: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.28), rgb(200 212 255 / 0.32));
+  --b-suave: var(--campo-plano); --b-suave-sombra: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.28), rgb(228 236 242 / 0.32));
 }
-:root { --campo-plano: light-dark(#ffffff, #101842); }
+:root { --campo-plano: light-dark(#ffffff, #262e36); }
 
 /* ---- Fichas ---- */
-:root, [data-ficha="relieve"] { --papel: linear-gradient(180deg, var(--cal2), color-mix(in srgb, var(--cal2), var(--cal) 35%)); --borde: inset 0 1.5px 0 light-dark(#fff, rgb(210 222 255 / 0.26)), 0 0 0 1px light-dark(rgb(40 36 50 / 0.09), rgb(200 212 255 / 0.14)), 0 18px 24px -17px light-dark(rgb(40 36 60 / 0.5), rgb(2 4 22 / 0.9)); --f-blur: none; }
-[data-ficha="papel"] { --papel: var(--cal2); --borde: 0 0 0 1px var(--linea), 0 14px 28px -24px light-dark(rgb(40 36 80 / 0.55), rgb(2 4 22 / 0.9)); --f-blur: none; }
-[data-ficha="cristal"] { --papel: radial-gradient(70% 90% at 100% 0, light-dark(rgb(150 190 255 / 0.34), rgb(120 100 240 / 0.3)), transparent), radial-gradient(60% 80% at 0 100%, light-dark(rgb(255 205 160 / 0.32), rgb(40 150 190 / 0.2)), transparent), linear-gradient(165deg, light-dark(rgb(255 255 255 / 0.78), rgb(74 96 190 / 0.42)), light-dark(rgb(255 252 246 / 0.56), rgb(20 29 84 / 0.55))); --borde: var(--canto), 0 0 0 1px light-dark(rgb(40 36 60 / 0.08), transparent), 0 26px 40px -26px light-dark(rgb(30 34 90 / 0.5), rgb(2 4 22 / 1)); --f-blur: var(--desenfoque); }
-[data-ficha="cielo"] { --papel: linear-gradient(180deg, light-dark(#cfdcf6, #2f3f97), light-dark(#ece9f4, #202b6c) 74px, var(--cal2) 170px) no-repeat, var(--cal2); --borde: inset 0 1.5px 0 light-dark(rgb(255 255 255 / 0.9), rgb(210 222 255 / 0.3)), 0 0 0 1px light-dark(rgb(40 50 110 / 0.12), rgb(200 212 255 / 0.14)), 0 18px 26px -18px light-dark(rgb(40 44 110 / 0.5), rgb(2 4 22 / 0.9)); --f-blur: none; }
-.ficha { -webkit-backdrop-filter: var(--f-blur); backdrop-filter: var(--f-blur); }
+/* Cristal: deja pasar el cielo, así que cada ficha se tiñe según lo que tiene atrás y cambia al bajar. */
+:root, [data-ficha="cristal"] { --papel: linear-gradient(180deg, light-dark(rgb(255 255 255 / 0.66), rgb(34 42 50 / 0.5)), light-dark(rgb(255 255 255 / 0.48), rgb(30 37 44 / 0.42))); --borde: inset 0 1.5px 0.5px light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.36)), inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.13)), 0 22px 34px -22px light-dark(rgb(40 40 80 / 0.5), rgb(6 9 12 / 0.75)); --f-blur: blur(26px) saturate(1.5); }
+[data-ficha="porcelana"] { --papel: linear-gradient(180deg, light-dark(#fffefc, #48535d), light-dark(#f3efe8, #38424b)); --borde: inset 0 1.5px 0 light-dark(#fff, rgb(238 244 248 / 0.26)), 0 0 0 1px light-dark(rgb(40 36 50 / 0.09), rgb(228 236 242 / 0.12)), 0 22px 30px -20px light-dark(rgb(40 40 80 / 0.55), rgb(6 9 12 / 0.8)); --f-blur: none; }
+[data-ficha="papel"] { --papel: var(--cal2); --borde: 0 0 0 1px var(--linea); --f-blur: none; }
+.ficha, .tabla, .cifras > *, .carrito, .repetir { -webkit-backdrop-filter: var(--f-blur); backdrop-filter: var(--f-blur); }
+@media (max-width: 860px) { .tabla { -webkit-backdrop-filter: none; backdrop-filter: none; } }
 
 /* ---- Búsqueda, campos y filtros ---- */
 :root, [data-campo="hundido"] {
-  --radio-campo: 17px; --campo: light-dark(#fbf9f4, #0c1235);
-  --borde-campo: inset 0 2px 4px light-dark(rgb(60 48 30 / 0.2), rgb(0 2 18 / 0.7)), inset 0 0 0 1px light-dark(rgb(60 48 30 / 0.2), rgb(200 212 255 / 0.2)), 0 1px 0 light-dark(#fff, rgb(200 212 255 / 0.16));
-  --fi-fondo: transparent; --fi-sombra: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.2), rgb(200 212 255 / 0.24));
-  --fi-tinta: var(--b-tinta); --fi-elegido: var(--b-fondo); --fi-elegido-sombra: var(--b-sombra);
-}
-[data-campo="plano"] {
-  --radio-campo: 13px; --campo: var(--campo-plano); --borde-campo: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.28), rgb(200 212 255 / 0.32));
-  --fi-fondo: transparent; --fi-sombra: inset 0 0 0 1px var(--linea); --fi-tinta: var(--cal2); --fi-elegido: var(--ink); --fi-elegido-sombra: none;
+  --radio-campo: 17px; --campo: light-dark(#fbf9f5, rgb(14 19 24 / 0.42));
+  --borde-campo: inset 0 2px 4px light-dark(rgb(60 48 30 / 0.2), rgb(6 9 12 / 0.7)), inset 0 0 0 1px light-dark(rgb(60 48 30 / 0.2), rgb(228 236 242 / 0.2)), 0 1px 0 light-dark(#fff, rgb(228 236 242 / 0.16));
+  --fi-fondo: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1)); --fi-sombra: inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.22)), 0 6px 12px -8px light-dark(rgb(40 40 80 / 0.5), rgb(6 9 12 / 0.7));
+  --fi-tinta: light-dark(#fff, #14131c); --fi-elegido: light-dark(#14131c, #f7f5f2); --fi-elegido-sombra: 0 10px 14px -9px rgb(20 20 40 / 0.6);
 }
 [data-campo="cristal"] {
-  --radio-campo: 23px; --campo: light-dark(rgb(255 255 255 / 0.62), rgb(90 112 210 / 0.26));
-  --borde-campo: var(--canto), 0 0 0 1px light-dark(rgb(40 36 60 / 0.2), rgb(200 212 255 / 0.18)), 0 12px 18px -16px light-dark(rgb(30 34 90 / 0.6), rgb(2 4 22 / 0.9));
-  --fi-fondo: light-dark(rgb(255 255 255 / 0.5), rgb(90 112 210 / 0.22)); --fi-sombra: var(--canto), 0 0 0 1px var(--linea);
-  --fi-tinta: var(--b-tinta); --fi-elegido: var(--b-fondo); --fi-elegido-sombra: var(--b-sombra);
+  --radio-campo: 23px; --campo: light-dark(rgb(255 255 255 / 0.62), rgb(150 164 176 / 0.26));
+  --borde-campo: var(--canto), 0 0 0 1px light-dark(rgb(40 36 60 / 0.2), rgb(228 236 242 / 0.18)), 0 12px 18px -16px light-dark(rgb(30 34 90 / 0.6), rgb(8 11 14 / 0.9));
+  --fi-fondo: light-dark(rgb(255 255 255 / 0.5), rgb(150 164 176 / 0.22)); --fi-sombra: var(--canto), 0 0 0 1px var(--linea);
+  --fi-tinta: light-dark(#fff, #14131c); --fi-elegido: light-dark(#14131c, #f7f5f2); --fi-elegido-sombra: 0 10px 14px -9px rgb(20 20 40 / 0.6);
 }
 .buscador input:not([type="checkbox"], [type="radio"], [type="range"]) { border-radius: 99px; }
 
 /* ---- Etiquetas: "Pendiente", "15 % menos" ---- */
-:root, [data-etiqueta="cristal"] { --e-aire: 5px 12px 5px 10px; --e-letra: 100%; --e-contraste: #fff; --e-arriba: 7%; --e-abajo: 25%; --e-base: light-dark(rgb(255 255 255 / 0.82), rgb(34 46 120 / 0.7)); --e-luz: light-dark(#fff, rgb(255 255 255 / 0.32)); --e-filo: 26%; --e-halo: 60%; }
-[data-etiqueta="esmalte"] { --e-aire: 5px 13px 5px 11px; --e-letra: 0%; --e-contraste: light-dark(#fff, #0e1539); --e-arriba: 76%; --e-abajo: 100%; --e-base: light-dark(#fff, #fff); --e-luz: rgb(255 255 255 / 0.5); --e-filo: 0%; --e-halo: 70%; }
+:root, [data-etiqueta="cristal"] { --e-aire: 5px 12px 5px 10px; --e-letra: 100%; --e-contraste: #fff; --e-arriba: 7%; --e-abajo: 25%; --e-base: light-dark(rgb(255 255 255 / 0.82), rgb(24 30 36 / 0.7)); --e-luz: light-dark(#fff, rgb(255 255 255 / 0.32)); --e-filo: 26%; --e-halo: 60%; }
+[data-etiqueta="esmalte"] { --e-aire: 5px 13px 5px 11px; --e-letra: 0%; --e-contraste: light-dark(#fff, #2b343c); --e-arriba: 76%; --e-abajo: 100%; --e-base: light-dark(#fff, #fff); --e-luz: rgb(255 255 255 / 0.5); --e-filo: 0%; --e-halo: 70%; }
 [data-etiqueta="punto"] { --e-aire: 0; --e-letra: 100%; --e-contraste: #fff; --e-arriba: 0%; --e-abajo: 0%; --e-base: transparent; --e-luz: transparent; --e-filo: 0%; --e-halo: 0%; }
 
 /* ---- Gráficos: degradé de la marca, con canto de luz ---- */
-:root, [data-grafico="cristal"] { --g1: light-dark(#1aa7bf, #7fe6f2); --g2: light-dark(#1c45e4, #86a5ff); --g3: light-dark(#6a2fc4, #c3a6ff); }
-[data-grafico="azul"] { --g1: light-dark(#6fa0ff, #c3d3ff); --g2: light-dark(#1c45e4, #86a5ff); --g3: light-dark(#0b1f86, #5a7df0); }
+:root, [data-grafico="tinta"] { --g1: light-dark(#6a6878, #ffffff); --g2: light-dark(#262530, #e3e7ea); --g3: light-dark(#0c0c12, #a9b3ba); }
 [data-grafico="violeta"] { --g1: light-dark(#ab93ff, #ddd0ff); --g2: light-dark(#5b3ad8, #b39bff); --g3: light-dark(#2f1587, #8a6bf2); }
-[data-grafico="agua"] { --g1: light-dark(#4fc0d2, #b6f3fa); --g2: light-dark(#0f7688, #6ad3e4); --g3: light-dark(#064653, #2fa3b8); }
+[data-grafico="cristal"] { --g1: light-dark(#1aa7bf, #8fe3ee); --g2: light-dark(#1c45e4, #9db4ff); --g3: light-dark(#6a2fc4, #c3a6ff); }
 :root, [data-grafico] {
   --serie: var(--g2);
   --barra: linear-gradient(90deg, rgb(255 255 255 / 0.3), transparent 45%), linear-gradient(180deg, var(--g1), var(--g2) 52%, var(--g3));
@@ -96,48 +92,23 @@ body::before { position: fixed; height: 100%; background: var(--cielo); }
   --barra-2: linear-gradient(180deg, color-mix(in srgb, var(--g1) 34%, var(--vaso)), color-mix(in srgb, var(--g3) 24%, var(--vaso)));
   --barra-2-canto: inset 0 1.5px 0.5px light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.3)), inset 0 0 0 1px color-mix(in srgb, var(--g2) 26%, transparent);
 }
-:root { --vaso: light-dark(#f4f1ec, #1c2660); --vaso-canto: inset 0 2px 4px light-dark(rgb(40 40 90 / 0.24), rgb(0 2 18 / 0.6)), inset 0 0 0 1px light-dark(rgb(40 40 90 / 0.1), rgb(200 212 255 / 0.14)), 0 1px 0 light-dark(#fff, rgb(200 212 255 / 0.14)); }
+:root { --perla: linear-gradient(180deg, light-dark(#fff, rgb(255 255 255 / 0.24)), light-dark(#f0ede8, rgb(255 255 255 / 0.1))); --perla-canto: inset 0 1.5px 0.5px light-dark(#fff, rgb(255 255 255 / 0.4)), inset 0 -7px 10px -8px light-dark(rgb(90 80 60 / 0.3), transparent), 0 0 0 1px light-dark(rgb(20 19 28 / 0.1), rgb(255 255 255 / 0.1)), 0 10px 14px -9px light-dark(rgb(40 40 80 / 0.5), rgb(6 9 12 / 0.8)); --vaso: light-dark(rgb(255 255 255 / 0.6), rgb(20 26 32 / 0.5)); --vaso-canto: inset 0 2px 4px light-dark(rgb(40 40 90 / 0.24), rgb(6 9 12 / 0.6)), inset 0 0 0 1px light-dark(rgb(40 40 90 / 0.1), rgb(228 236 242 / 0.14)), 0 1px 0 light-dark(#fff, rgb(228 236 242 / 0.14)); }
 .regla-pie { display: grid; gap: 9px; margin-top: 12px; }
 
 /* ---- Menú ---- */
-/* Sin curva: los renglones van derechos y la estrella baja en línea recta. */
-:root:not([data-menu="orbita"]) .orbita :is(a, h2) { translate: none; margin-right: 0; }
-:root:not([data-menu="orbita"]) .orbita > svg { display: none; }
-:where(:root:not([data-menu="orbita"])) .nave { right: 0; translate: 0 var(--nave-y, 0); }
-
-/* Bandejas: cada módulo en su bandeja, sin panel que las encierre */
-[data-menu="bandejas"] .orbita { gap: 9px; }
-[data-menu="bandejas"] .orbita > :is(ul, div) { padding: 6px; border-radius: 27px; background: var(--papel); box-shadow: var(--borde); }
-[data-menu="bandejas"] .orbita h2 { padding: 7px 12px 5px; }
-[data-menu="bandejas"] .orbita .del-servicio { background: none; box-shadow: none; }
-[data-menu="bandejas"] .nave { left: 6px; right: 6px; }
-@media (min-width: 1141px) {
-  [data-menu="bandejas"] .lateral { padding: 4px 6px; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  [data-menu="bandejas"] .lateral nav { margin: 0 -10px; padding: 8px 10px 26px; }
-}
-
-/* Noche: el cielo de SHIUF en el costado, con el cohete abajo y el actual en perla */
-[data-menu="noche"] .lateral { color-scheme: dark; color: #f7f5f2; isolation: isolate; overflow: hidden; background: radial-gradient(1.4px 1.4px at 20px 34px, #fff, transparent) 0 0 / 240px 230px, radial-gradient(1px 1px at 96px 118px, #c9d6ff, transparent) 0 0 / 240px 230px, radial-gradient(1.2px 1.2px at 170px 62px, #ffffffb0, transparent) 0 0 / 240px 230px, radial-gradient(80% 34% at 60% 100%, rgb(132 110 226 / 0.75), transparent), linear-gradient(180deg, #070b26, #101c55 46%, #2a3a8c); box-shadow: inset 0 1.5px 0 rgb(210 222 255 / 0.4), inset 0 0 0 1px rgb(200 212 255 / 0.14), 0 26px 44px -22px rgb(8 10 50 / 0.8); }
-[data-menu="noche"] .lateral::after { content: ""; position: absolute; z-index: -1; right: -34px; bottom: -40px; width: 190px; aspect-ratio: 740 / 1329; rotate: 14deg; opacity: 0.5; background: url("/marca/isotipo-cristal.webp") center / contain no-repeat; }
-[data-menu="noche"] .orbita .del-servicio { background: rgb(200 212 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22); }
-[data-menu="noche"] .nave { right: 4px; background: linear-gradient(180deg, #fff, #eef0f7 52%, #c9cfe2); box-shadow: inset 0 1.5px 0.5px #fff, inset 0 -7px 10px -7px rgb(60 80 160 / 0.45), 0 14px 22px -10px rgb(0 0 10 / 0.8); }
-[data-menu="noche"] .nave i { background: #fff; box-shadow: inset 0 1px 3px rgb(10 20 90 / 0.3); }
-[data-menu="noche"] .nave i::after { filter: none; }
-[data-menu="noche"] .orbita a[aria-current] { color: #14131c; }
-[data-menu="noche"] .lateral :is(.abrir-busqueda) { background: rgb(200 212 255 / 0.12); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(200 212 255 / 0.14); }
-
+/* El panel al costado es la forma base, en marco.css. */
 @media (min-width: 1141px) {
   /* Riel: solo íconos; se abre arriba de la pantalla al acercarse, sin mover el contenido */
   [data-menu="riel"] .marco { grid-template-columns: 100px minmax(0, 1fr); }
-  [data-menu="riel"] .lateral { width: 70px; overflow: hidden; background: var(--papel); box-shadow: var(--borde); transition: width 0.55s var(--curva), box-shadow 0.55s var(--curva); }
-  [data-menu="riel"] .lateral:is(:hover, :focus-within) { width: 282px; box-shadow: var(--borde), var(--sombra-flota); }
+  [data-menu="riel"] .lateral { width: 70px; overflow: hidden; box-shadow: var(--borde); transition: width 0.55s var(--curva), box-shadow 0.55s var(--curva); }
+  [data-menu="riel"] .lateral:is(:hover, :focus-within) { width: 282px; background: var(--cal2); box-shadow: var(--borde), var(--sombra-flota); }
   [data-menu="riel"] .lateral > * { flex-shrink: 0; width: 258px; }
   [data-menu="riel"] .lateral nav { flex-shrink: 1; }
   [data-menu="riel"] .orbita .del-servicio { background: none; box-shadow: none; }
   [data-menu="riel"] .nave { right: calc(100% - 42px); transition: translate 0.7s var(--curva), right 0.55s var(--curva), opacity 0.3s; }
   [data-menu="riel"] .orbita a { padding-left: 4px; }
   [data-menu="riel"] .orbita h2 { margin: 6px 0; padding: 0 4px; height: 20px; }
-  [data-menu="riel"] .orbita h2, [data-menu="riel"] .orbita a > span, [data-menu="riel"] :is(.abrir-busqueda kbd, .empresa-actual > .icono, .lateral-pie, .apariencia) { transition: opacity 0.3s var(--curva); }
+  [data-menu="riel"] .orbita h2, [data-menu="riel"] .orbita a > span, [data-menu="riel"] :is(.abrir-busqueda kbd, .empresa-actual > .icono, .lateral-pie, .lateral .apariencia) { transition: opacity 0.3s var(--curva); }
   [data-menu="riel"] .empresa-actual { padding-left: 5px; }
   [data-menu="riel"] .lateral:is(:hover, :focus-within) .nave { right: 0; }
   [data-menu="riel"] .lateral:not(:hover, :focus-within) :is(.orbita a > span:not(.cuenta-nueva), .empresa-actual select, .empresa-actual > .icono, .abrir-busqueda kbd, .lateral-pie, .apariencia) { opacity: 0; }
@@ -147,17 +118,17 @@ body::before { position: fixed; height: 100%; background: var(--cielo); }
 
   /* Cápsula: el menú arriba, como en la web; cada módulo abre su bandeja */
   [data-menu="capsula"] .marco { display: block; padding-top: 14px; }
-  [data-menu="capsula"] .lateral { z-index: 20; top: 14px; flex-direction: row; align-items: center; gap: 8px; width: min(1200px, calc(100% - 36px)); height: 66px; margin: 0 auto; padding: 0 10px; border-radius: 99px; }
-  [data-menu="capsula"] .marco > main { padding-top: 40px; }
+  [data-menu="capsula"] .lateral { z-index: 20; top: 24px; flex-direction: row; align-items: center; gap: 8px; width: min(1200px, calc(100% - 36px)); height: 66px; margin: 0 auto; padding: 0 10px; border-radius: 99px; }
+  [data-menu="capsula"] .marco > main { padding-top: 50px; }
   [data-menu="capsula"] .empresa-actual { flex: 0 1 214px; border-radius: 99px; }
   [data-menu="capsula"] .lateral nav { overflow: visible; padding: 0; -webkit-mask: none; mask: none; }
   [data-menu="capsula"] .orbita { display: flex; justify-content: center; gap: 2px; }
-  [data-menu="capsula"] :is(.nave, .apariencia, .lateral-pie > span, .abrir-busqueda kbd) { display: none; }
+  [data-menu="capsula"] :is(.nave, .lateral .apariencia, .lateral-pie small, .abrir-busqueda kbd) { display: none; }
   [data-menu="capsula"] .orbita > div { position: relative; }
   [data-menu="capsula"] .orbita > ul a, [data-menu="capsula"] .orbita h2 { display: flex; align-items: center; height: 44px; padding: 0 15px; border-radius: 99px; font-size: 15.5px; font-weight: 560; color: var(--ink); white-space: nowrap; cursor: default; }
   [data-menu="capsula"] .orbita > ul .del-servicio { display: none; }
   [data-menu="capsula"] .orbita > div:is(:hover, :focus-within) h2, [data-menu="capsula"] .orbita > ul a:hover { background: var(--suave); }
-  [data-menu="capsula"] .orbita > ul a[aria-current], [data-menu="capsula"] .orbita > div:has([aria-current]) h2 { color: var(--b-tinta); background: var(--b-fondo); box-shadow: var(--b-sombra); }
+  [data-menu="capsula"] .orbita > ul a[aria-current], [data-menu="capsula"] .orbita > div:has([aria-current]) h2 { color: light-dark(#fff, #14131c); background: light-dark(#14131c, #f7f5f2); box-shadow: 0 10px 14px -9px rgb(20 20 40 / 0.6); }
   [data-menu="capsula"] .orbita > div::after { content: ""; position: absolute; inset: 100% 0 auto; height: 14px; }
   [data-menu="capsula"] .orbita > div ul { position: absolute; top: calc(100% + 12px); left: 50%; width: 250px; padding: 8px; border-radius: 28px; background: var(--cal2); box-shadow: var(--canto), var(--sombra-flota); translate: -50% -8px; opacity: 0; pointer-events: none; transition: opacity 0.25s var(--curva), translate 0.45s var(--curva); }
   [data-menu="capsula"] .orbita > div:is(:hover, :focus-within) ul { translate: -50% 0; opacity: 1; pointer-events: auto; }
@@ -167,7 +138,8 @@ body::before { position: fixed; height: 100%; background: var(--cielo); }
   [data-menu="capsula"] .orbita a[aria-current] .del-servicio { opacity: 1; }
   [data-menu="capsula"] .abrir-busqueda { flex: none; width: 44px; gap: 30px; height: 44px; padding: 0 13px; overflow: hidden; color: transparent; }
   [data-menu="capsula"] .abrir-busqueda .icono { color: var(--ink); }
-  [data-menu="capsula"] .lateral-pie { padding: 0; border: 0; }
+  [data-menu="capsula"] .lateral-pie { display: contents; }
+  [data-menu="capsula"] .lateral-pie > span { order: -1; padding: 0 12px 0 14px; }
 }
 
 /* ---- Probador ---- */
@@ -185,9 +157,8 @@ body::before { position: fixed; height: 100%; background: var(--cielo); }
 .probador [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--ink); font-weight: 640; }
 .probador-resumen { display: grid; gap: 4px; padding: 14px 16px; border-radius: 18px; font-size: 14px; background: var(--suave); }
 .probador-resumen span { user-select: all; }
-.mini { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 48px; overflow: hidden; border-radius: 11px; background: light-dark(#e7e1d7, #0e1539); }
-.mini-fondo { background: var(--cielo), var(--cal); box-shadow: inset 0 0 0 1px var(--linea); }
-.mini-fondo[data-fondo="crema"] { background: var(--cal); }
+.mini { position: relative; display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 48px; overflow: hidden; border-radius: 11px; background: linear-gradient(180deg, light-dark(#a9bfdc, #434e58), light-dark(#e6cdb6, #5d6870)); }
+.mini-fondo { background: var(--cielo); box-shadow: inset 0 0 0 1px var(--linea); }
 .mini .boton { min-height: 32px; padding: 0 18px 0 4px; }
 .mini .estrella { width: 24px; height: 24px; margin: 0; }
 .mini .estrella::after { width: 15px; height: 15px; }
@@ -203,16 +174,9 @@ body::before { position: fixed; height: 100%; background: var(--cielo); }
 .mini-menu { justify-content: start; flex-direction: column; align-items: start; gap: 3px; padding: 8px 0 0 10px; }
 .mini-menu i { width: 26px; height: 6px; border-radius: 9px; background: var(--cal2); box-shadow: 0 0 0 1px var(--linea); }
 .mini-menu i:nth-child(2) { background: #14131c; }
-.mini-menu.noche::before { content: ""; position: absolute; inset: 4px auto 4px 5px; width: 36px; border-radius: 8px; background: linear-gradient(#070b26, #2a3a8c); }
-.mini-menu.noche i { position: relative; background: rgb(200 212 255 / 0.35); box-shadow: none; }
-.mini-menu.noche i:nth-child(2) { background: #fff; }
 .mini-menu.riel i { width: 7px; height: 7px; }
 .mini-menu.capsula { flex-direction: row; justify-content: center; align-items: start; padding: 9px 0 0; }
 .mini-menu.capsula i { width: 13px; }
-.mini-menu.orbita i:nth-child(2) { translate: 5px 0; }
-.mini-menu.orbita i:nth-child(3) { translate: 5px 0; }
-/* Con lugar de sobra, la pantalla se corre para verla entera mientras se prueba. */
-@media (min-width: 1600px) { .marco:has(.probador) { padding-right: 392px; } }
 @media (max-width: 1140px) {
   .abrir-probador { right: 14px; bottom: 108px; width: 48px; padding: 0; justify-content: center; }
   .abrir-probador span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
