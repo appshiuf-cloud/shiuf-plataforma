@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { COMBINACIONES, GRUPOS } from "../base/variantes.ts";
 import { ROLES } from "../base/permisos.ts";
 import { ALERTAS_SEMANA, PUBLICACIONES } from "../modulos/precios/ejemplo.ts";
 import { precios } from "../modulos/precios/modulo.ts";
@@ -36,6 +37,7 @@ const enDatos = [
   ...[...PEDIDOS, ...MOVIMIENTOS].map((x) => x.cuando.split(", ")[0]), "Recién",
   ...MOVIMIENTOS.map((m) => sinNumero(m.motivo)), ...PEDIDOS.flatMap((p) => p.historial.map((h) => h.texto)),
   ...["Cambio a mano", "Carga inicial", "Importación", "Cancelado {n}", "Pedido {n} editado", "Cambió lo pedido", "Ajuste con escáner", "Conteo con escáner", "Cargado desde el panel", "Marcado como pagado", "Marcado sin cobrar", "Factura de muestra"],
+  ...Object.values(GRUPOS).flatMap((g) => [g.nombre, ...Object.values(g.opciones)]), ...COMBINACIONES.map((c) => c.nombre),
   ...VENTAS_SEMANA.map((d) => d.dia), ...ALERTAS_SEMANA.map((d) => d.dia), ...PUBLICACIONES.flatMap((p) => [p.cuotas, p.desde]),
 ];
 const todos = [...new Set([...enPantallas, ...enDatos])];

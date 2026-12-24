@@ -16,12 +16,12 @@
 .orbita a:hover:not([aria-current]) .del-servicio { color: light-dark(#fff, #0e1539); background: var(--s); scale: 1.1; }
 .orbita a:hover:not([aria-current]) > span:not([class]) { translate: 5px 0; }
 /* La letra se aclara recién cuando la nave llega. */
-.orbita a[aria-current] { color: #fff; font-weight: 640; transition: color 0.2s 0.2s; }
+.orbita a[aria-current] { color: var(--b-tinta); font-weight: 640; transition: color 0.2s 0.2s; }
 .orbita a[aria-current] .del-servicio { opacity: 0; }
 .orbita a:focus-visible { outline-offset: -3px; }
-.nave { position: absolute; top: 0; left: 0; right: 16px; height: 46px; padding: 5px; border-radius: 99px; background: #14131c; box-shadow: 0 0 0 1px light-dark(transparent, rgb(200 212 255 / 0.34)), 0 14px 22px -12px rgb(16 14 40 / 0.75); translate: var(--nave-x, 0) var(--nave-y, 0); transition: translate 0.7s var(--curva), opacity 0.3s; opacity: 0; }
+.nave { position: absolute; top: 0; left: 0; right: 16px; height: 46px; padding: 5px; border-radius: 99px; background: var(--b-fondo); box-shadow: var(--b-sombra); translate: var(--nave-x, 0) var(--nave-y, 0); transition: translate 0.7s var(--curva), opacity 0.3s; opacity: 0; }
 [data-nave="si"] > .nave { opacity: 1; }
-.nave i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; }
+.nave i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--b-disco); box-shadow: var(--b-disco-sombra); }
 .nave i::after { width: 23px; height: 23px; }
 .cuenta-nueva { margin-left: auto; min-width: 26px; padding: 3px 8px; border-radius: 99px; text-align: center; font-size: 14px; font-weight: 660; color: #fff; background: #1c45e4; font-variant-numeric: tabular-nums; }
 @media (min-width: 1141px) {
@@ -49,10 +49,10 @@
   .barra-celu :is(a, button) { position: relative; display: grid; justify-items: center; align-content: end; gap: 3px; min-height: 56px; padding-bottom: 4px; font-size: 13px; font-weight: 560; color: var(--mut); }
   .barra-celu i { display: grid; place-items: center; height: 30px; transition: translate 0.5s var(--curva), color 0.3s; }
   /* El disco negro salta del vidrio y viaja de un acceso al otro */
-  .barra-celu::before { content: ""; position: absolute; top: -13px; left: calc(6px + (100% - 12px) / var(--cuantos) * (var(--lugar) + 0.5) - 25px); width: 50px; height: 50px; border-radius: 50%; background: #14131c; box-shadow: 0 0 0 4px light-dark(#fffdfa, #202b66), 0 14px 20px -8px rgb(16 14 40 / 0.6); transition: left 0.6s var(--curva), scale 0.4s var(--curva); }
+  .barra-celu::before { content: ""; position: absolute; top: -13px; left: calc(6px + (100% - 12px) / var(--cuantos) * (var(--lugar) + 0.5) - 25px); width: 50px; height: 50px; border-radius: 50%; background: var(--b-fondo); box-shadow: 0 0 0 4px light-dark(#fffdfa, #202b66), var(--b-sombra); transition: left 0.6s var(--curva), scale 0.4s var(--curva); }
   .barra-celu[data-nave="no"]::before { scale: 0; }
   .barra-celu [aria-current], .barra-celu [aria-expanded="true"] { color: var(--ink); font-weight: 660; }
-  .barra-celu :is([aria-current], [aria-expanded="true"]) i { translate: 0 -13px; color: #fff; }
+  .barra-celu :is([aria-current], [aria-expanded="true"]) i { translate: 0 -13px; color: var(--b-tinta); }
   /* Con el menú abierto manda el menú: los demás accesos vuelven a su lugar */
   .barra-celu:has([aria-expanded="true"]) [aria-current] { color: var(--mut); font-weight: 560; }
   .barra-celu:has([aria-expanded="true"]) [aria-current] i { translate: 0 0; color: inherit; }

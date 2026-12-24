@@ -64,7 +64,7 @@ export function Alertas() {
             },
             { titulo: t("Publica a"), numero: true, celda: (a) => <b>{plata(a.precio)}</b> },
             { titulo: t("Tu mínimo"), numero: true, celda: (a) => plata(a.producto.minimo) },
-            { titulo: t("Diferencia"), numero: true, celda: (a) => <span className="mal-texto">{textoDiferencia(a.diferencia, t)}</span> },
+            { titulo: t("Diferencia"), numero: true, celda: (a) => <Estado tono="mal" flecha="baja">{textoDiferencia(a.diferencia, t)}</Estado> },
             { titulo: t("Cuotas"), movil: "oculta", celda: (a) => t(a.cuotas) },
             { titulo: t("Desde"), celda: (a) => momento(a.desde) },
             { titulo: t("Aviso"), celda: (a) => (a.avisada ? <Estado tono="curso">{t("Avisado")}</Estado> : <Estado tono="espera">{t("Pendiente")}</Estado>) },

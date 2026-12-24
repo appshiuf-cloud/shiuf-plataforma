@@ -27,7 +27,7 @@ export function Vendedores() {
           { titulo: t("Vendedor"), movil: "titulo", celda: (v) => <span><Enlace href={`/precios/vendedores/${v.id}`} className="fila-link">{v.nombre}</Enlace><small>{v.localidad}</small></span> },
           { titulo: t("Publica"), celda: (v) => cuantos(v.publica, "producto", "productos") },
           { titulo: t("Situación"), celda: (v) => (v.abajo.length ? <Estado tono="mal">{t("{n} por debajo", { n: v.abajo.length })}</Estado> : <Estado tono="bien">{t("Respeta el precio")}</Estado>) },
-          { titulo: t("Su precio más bajo"), numero: true, celda: (v) => (v.abajo[0] ? <span className="mal-texto">{textoDiferencia(v.abajo[0].diferencia, t)}</span> : <span className="suave">Al día</span>) },
+          { titulo: t("Su precio más bajo"), numero: true, celda: (v) => (v.abajo[0] ? <Estado tono="mal" flecha="baja">{textoDiferencia(v.abajo[0].diferencia, t)}</Estado> : <span className="suave">Al día</span>) },
         ]}
       />
     </>
@@ -64,7 +64,7 @@ export function DetalleVendedor({ id }: { id: string }) {
         <div className="grafico-precio">
           <div>
             <p className="cifra">{plata(ultimo)}</p>
-            <p>{ultimo < minimo ? <span className="mal-texto">{t("{diferencia} que tu mínimo", { diferencia: textoDiferencia(diferencia(ultimo, minimo), t) })}</span> : t("Dentro de tu precio")}</p>
+            <p>{ultimo < minimo ? <Estado tono="mal" flecha="baja">{t("{diferencia} que tu mínimo", { diferencia: textoDiferencia(diferencia(ultimo, minimo), t) })}</Estado> : t("Dentro de tu precio")}</p>
             <dl className="datos">
               <dt>{t("Tu mínimo")}</dt><dd>{plata(minimo)}</dd>
               <dt>{t("Hace siete días")}</dt><dd>{plata(primero)}</dd>

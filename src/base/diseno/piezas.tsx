@@ -88,8 +88,8 @@ export function Ficha({ titulo, accion, children, className = "" }: { titulo?: s
   );
 }
 
-export function Estado({ tono, children }: { tono: Tono; children: ReactNode }) {
-  return <span className={`estado ${tono}`}>{children}</span>;
+export function Estado({ tono, flecha, children }: { tono: Tono; flecha?: "sube" | "baja"; children: ReactNode }) {
+  return <span className={`estado ${tono}`} data-flecha={flecha}>{children}</span>;
 }
 
 export function Filtros<T extends string>({

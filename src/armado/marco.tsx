@@ -6,6 +6,7 @@ import { Apariencia } from "@/base/diseno/apariencia.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
 import { Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
 import { BotonEnlace, Inicial, Vacio } from "@/base/diseno/piezas.tsx";
+import { Probador } from "@/base/diseno/probador.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
 import { useMayorista } from "@/modulos/mayorista/estado.tsx";
@@ -115,6 +116,7 @@ export function Marco({ children }: { children: ReactNode }) {
         ))}
         <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}><i><Icono nombre="menu" tamano={22} /></i>{t("Menú")}</button>
       </nav>
+      <Probador />
       {buscando && <Busqueda alCerrar={() => setBuscando(false)} />}
     </div>
   );

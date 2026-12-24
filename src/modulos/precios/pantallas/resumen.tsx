@@ -2,7 +2,7 @@
 
 import { Enlace } from "@/base/diseno/enlace.tsx";
 import { Barras } from "@/base/diseno/barras.tsx";
-import { BotonEnlace, Encabezado, Ficha, Vacio } from "@/base/diseno/piezas.tsx";
+import { BotonEnlace, Encabezado, Estado, Ficha, Vacio } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { ALERTAS_SEMANA } from "../ejemplo.ts";
 import { usePrecios } from "../estado.tsx";
@@ -49,7 +49,7 @@ export function Resumen() {
                   <li key={a.id}>
                     <Enlace href={`/precios/vendedores/${a.vendedorId}`}>
                       <span><b>{vendedorDe(a.vendedorId)?.nombre}</b><small>{a.producto.nombre}</small></span>
-                      <span className="mal-texto">{textoDiferencia(a.diferencia, t)}</span>
+                      <Estado tono="mal" flecha="baja">{textoDiferencia(a.diferencia, t)}</Estado>
                     </Enlace>
                   </li>
                 ))}

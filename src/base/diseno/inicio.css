@@ -16,7 +16,7 @@
 .cielo dt { font-size: 15px; font-weight: 580; }
 .cielo dd { font-size: 27px; line-height: 1; font-weight: 660; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 
-.tablero .ficha { border-radius: 30px; background: var(--cristal); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); box-shadow: var(--canto), var(--sombra-flota); }
+.tablero .ficha { border-radius: 30px; }
 .tablero small { color: light-dark(#403c4a, #ccd3f0); }
 
 /* La luz que sigue al puntero */

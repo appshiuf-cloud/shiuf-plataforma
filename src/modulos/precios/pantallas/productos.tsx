@@ -1,6 +1,6 @@
 "use client";
 
-import { Encabezado, Ficha } from "@/base/diseno/piezas.tsx";
+import { Encabezado, Estado, Ficha } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { CampoNumero } from "@/base/diseno/numero.tsx";
 import { useSesion } from "@/base/sesion.tsx";
@@ -28,10 +28,10 @@ export function PreciosMinimos() {
             <Ficha key={p.id} titulo={p.nombre}>
               <CampoNumero etiqueta={t("Precio mínimo")} signo="$" valor={p.minimo} alCambiar={(n) => cambiarMinimo(p.id, n)} />
               <Regla minimo={p.minimo} precios={suyas.map((x) => ({ precio: x.precio, abajo: enAlerta.has(x.id), quien: vendedorDe(x.vendedorId)?.nombre ?? x.id }))} />
-              <p className="suave">
-                {abajo ? <span className="mal-texto">{t("{n} por debajo.", { n: cuantos(abajo, "publicación", "publicaciones") })}</span> : t("Nadie por debajo.")}{" "}
-                {t("Son {total} en total y la más barata está a {precio}.", { total: suyas.length, precio: plata(Math.min(...suyas.map((x) => x.precio))) })}
-              </p>
+              <div className="regla-pie">
+                {abajo ? <Estado tono="mal" flecha="baja">{t("{n} por debajo", { n: cuantos(abajo, "publicación", "publicaciones") })}</Estado> : <Estado tono="bien">{t("Nadie por debajo")}</Estado>}
+                <p className="suave">{t("Son {total} en total y la más barata está a {precio}.", { total: suyas.length, precio: plata(Math.min(...suyas.map((x) => x.precio))) })}</p>
+              </div>
             </Ficha>
           );
         })}

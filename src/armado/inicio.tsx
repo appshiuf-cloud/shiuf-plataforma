@@ -6,7 +6,7 @@ import { Cohete } from "@/base/diseno/cohete.tsx";
 import { Contador } from "@/base/diseno/contador.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
 import { Signo, Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
-import { BotonEnlace, Ficha, Vacio } from "@/base/diseno/piezas.tsx";
+import { BotonEnlace, Estado, Ficha, Vacio } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
 import { FotoProducto } from "@/modulos/mayorista/portada.tsx";
@@ -108,7 +108,7 @@ export function Inicio() {
         </Ficha>
         {conVentas && (
           <Ficha titulo={t("Ventas de la semana")} accion={<small>{t("En miles de pesos")}</small>}>
-            <p className="cifra-chica"><b><Contador valor={semana * 1000} formato={plata} /></b> <span className="sube">{t("{n} % más que la anterior", { n: Math.round((semana / anterior - 1) * 100) })}</span></p>
+            <p className="cifra-chica"><b><Contador valor={semana * 1000} formato={plata} /></b> <Estado tono="bien" flecha="sube">{t("{n} % más que la anterior", { n: Math.round((semana / anterior - 1) * 100) })}</Estado></p>
             <Barras nombre={t("Ventas por día en miles de pesos, contra la semana anterior")} datos={VENTAS_SEMANA.map((d) => ({ etiqueta: t(d.dia), valor: d.monto, antes: d.antes, texto: numero(d.monto) }))} leyenda={[t("Esta semana"), t("La anterior")]} />
           </Ficha>
         )}
@@ -137,7 +137,7 @@ export function Inicio() {
                   <Enlace href={`/mayorista/productos/${p.id}`}>
                     <FotoProducto producto={p} />
                     <span><b>{p.nombre}</b><small>{p.presentacion}</small></span>
-                    <span className={p.stock ? "queda-poco" : "mal-texto"}>{p.stock ? t("Quedan {n}", { n: p.stock }) : t("Agotado")}</span>
+                    <Estado tono={p.stock ? "espera" : "mal"}>{p.stock ? t("Quedan {n}", { n: p.stock }) : t("Agotado")}</Estado>
                   </Enlace>
                 </li>
               ))}
