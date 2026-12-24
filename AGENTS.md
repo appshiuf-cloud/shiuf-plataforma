@@ -1,7 +1,7 @@
 # Plataforma SHIUF: guía para agentes
 
 Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada producto es un módulo: SHIUF Mayorista, SHIUF Precios.
-**Hoy es el paso 1: la visual con las funciones andando sobre datos inventados**, que se guardan solo en ese navegador (`base/almacen.ts`). No hay base, ni sesión real, ni envíos: las conexiones, las facturas y los avisos son simulados y la pantalla lo dice.
+**Hoy es el paso 1: la visual con las funciones andando sobre datos inventados**, que se guardan solo en ese navegador (`base/almacen.ts`). La base ya está escrita y probada en `datos/`, sin conectar todavía a las pantallas. No hay sesión real ni envíos: las conexiones, las facturas y los avisos son simulados y la pantalla lo dice.
 
 ## Mapa
 
@@ -11,6 +11,7 @@ Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada produ
 | `src/modulos/<id>/` | Un módulo: `modulo.ts` (nombre y menú), `tipos`, `logica` + prueba, `ejemplo` (datos), `estado` y `pantallas/` |
 | `src/armado/` | Une todo: lista de módulos, proveedores, menú, inicio, búsqueda y el diccionario en inglés |
 | `src/app/` | Rutas de una línea. Sin lógica |
+| `datos/` | La base Postgres (Supabase): tablas, permisos por empresa y funciones. Leer `datos/README.md` antes de tocarla |
 | `vista/` | Arma la app en un HTML para recorrerla sin publicar: `npm run vista` |
 
 ## Reglas
@@ -21,8 +22,9 @@ Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada produ
 4. Enlaces con `Enlace`, nunca `next/link` (lo frena el lint). Links, polling e imágenes: bajo consumo en Vercel.
 5. Diseño: el punto medio que pidió Fede (24/12/2026). La versión con brillo y relieve en todo le pareció de juguete; la que solo tenía papel y tinta, difícil de leer. Entonces: crema con el cielo de SHIUF arriba (de noche, azul), cohete de cristal en el inicio y el ingreso, y un color plano por servicio: violeta vende, celeste son precios, agua es la cuenta, azul es la acción. Colores planos: nada de degradados, brillos ni relieves en botones, íconos y fichas. El cristal va solo en lo que flota y en los cielos. Se lee de un vistazo: títulos y números firmes (600 o más) y texto secundario con buen contraste. Los colores salen de `diseno/tema.css` con su par claro y oscuro (`light-dark()`). En la tienda manda `--marca`. Manda la marca: `shiuf-brain/02-Agencia/marca/`.
 6. Textos en rioplatense, frases cortas, sin jerga ni signos de exclamación. Van siempre por `t("…")` (`useTexto`): el español es la clave y el inglés se suma en `armado/ingles.ts`. Una prueba avisa si falta alguno.
-7. Los datos de ejemplo son inventados. Nunca datos de clientes reales, secretos ni claves.
-8. Nada a `main` ni a producción sin el OK de Fede. Todo por rama y PR.
+7. Una regla que está en la pantalla y en la base (total, precio en dólares, alerta, roles) tiene una prueba que compara las dos. Si cambia una, cambia la otra.
+8. Los datos de ejemplo son inventados. Nunca datos de clientes reales, secretos ni claves.
+9. Nada a `main` ni a producción sin el OK de Fede. Todo por rama y PR.
 
 ## Sumar un módulo
 
