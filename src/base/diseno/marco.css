@@ -1,0 +1,58 @@
+.marco { position: relative; isolation: isolate; display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100dvh; }
+.marco > main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 44px clamp(18px, 3vw, 44px) 80px; }
+
+/* Panel de vidrio que flota sobre el cielo */
+.lateral { position: sticky; z-index: 5; top: 14px; display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 28px); margin: 14px 0 14px 14px; padding: 14px 12px 12px; border-radius: 30px; background: var(--cristal); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); box-shadow: var(--canto), var(--sombra-flota); }
+.lateral nav { flex: 1; overflow: hidden auto; scrollbar-width: none; -webkit-mask: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); mask: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); padding: 12px 0 24px; }
+
+/* La nave lleva la estrella hasta el renglón actual. La altura la pone orbita.tsx */
+.orbita { position: relative; display: grid; gap: 8px; }
+.orbita h2 { padding: 9px 0 3px 52px; font-size: 14px; font-weight: 600; color: var(--mut); }
+.orbita a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 8px 0 5px; border-radius: 99px; font-size: 16px; font-weight: 540; color: var(--ink); transition: color 0.12s; }
+.orbita .del-servicio { place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: none; transition: color 0.3s var(--curva), background 0.3s var(--curva), scale 0.45s var(--curva), opacity 0.2s var(--curva); }
+.orbita a > span:not([class]) { transition: translate 0.45s var(--curva); }
+.orbita a:hover:not([aria-current]) .del-servicio { background: var(--suave); }
+.orbita a:hover:not([aria-current]) > span:not([class]) { translate: 5px 0; }
+/* La letra se aclara recién cuando la nave llega. */
+.orbita a[aria-current] { color: var(--b-tinta); font-weight: 640; transition: color 0.2s 0.2s; }
+.orbita a[aria-current] .del-servicio { opacity: 0; }
+.orbita a:focus-visible { outline-offset: -3px; }
+.nave { position: absolute; top: 0; left: 0; right: 0; height: 46px; padding: 5px; border-radius: 99px; background: var(--b-fondo); box-shadow: var(--b-sombra); translate: 0 var(--nave-y, 0); transition: translate 0.7s var(--curva), opacity 0.3s; opacity: 0; }
+[data-nave="si"] > .nave { opacity: 1; }
+.nave i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--b-disco); box-shadow: var(--b-disco-sombra); }
+.nave i::after { width: 23px; height: 23px; }
+.cuenta-nueva { margin-left: auto; min-width: 26px; padding: 3px 8px; border-radius: 99px; text-align: center; font-size: 14px; font-weight: 660; color: light-dark(#fff, #14131c); background: light-dark(#14131c, #f7f5f2); font-variant-numeric: tabular-nums; }
+@media (min-width: 1141px) {
+  .orbita a, .nave { min-height: 0; height: 42px; }
+  .orbita .del-servicio, .nave i { width: 34px; height: 34px; }
+  .nave { padding: 4px; }
+  .orbita a { padding-left: 4px; }
+}
+.empresa-actual { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 8px; border-radius: 18px; }
+.empresa-actual:hover { background: var(--suave); }
+.empresa-actual select { position: absolute; inset: 0; height: 100%; padding: 0 36px 0 52px; border-radius: 10px; background: none; box-shadow: none; font-weight: 600; cursor: pointer; }
+.empresa-actual > .icono { margin-left: auto; color: var(--mut); }
+.lateral-pie { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 0 12px; border-top: 1px solid var(--linea); }
+.barra-celu, .velo { display: none; }
+.abrir-busqueda { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 14px; border-radius: 99px; font-size: 16px; color: var(--mut); background: var(--campo); box-shadow: var(--borde-campo); }
+.abrir-busqueda kbd { margin-left: auto; font: 480 13px var(--font-archivo); }
+
+@media (max-width: 1140px) {
+  .marco { display: block; }
+  .marco > main { padding: 24px 18px 118px; }
+  .lateral { position: fixed; z-index: 30; background: light-dark(rgb(250 246 240 / 0.9), rgb(48 58 67 / 0.92)); inset: 10px auto 10px 10px; height: auto; width: min(320px, 88vw); margin: 0; padding-bottom: 92px; visibility: hidden; translate: calc(-100% - 20px) 0; transition: translate 0.55s var(--curva), visibility 0.55s; }
+  .lateral.abierto { visibility: visible; translate: 0 0; }
+  .velo { display: block; position: fixed; z-index: 20; inset: 0; width: 100%; background: rgb(10 10 14 / 0.45); }
+  .barra-celu { position: fixed; z-index: 40; inset: auto 12px max(12px, env(safe-area-inset-bottom)); max-width: 560px; margin-inline: auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px; border-radius: 28px; background: var(--cristal); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); box-shadow: var(--canto), var(--sombra-flota); }
+  .barra-celu :is(a, button) { position: relative; display: grid; justify-items: center; align-content: end; gap: 3px; min-height: 56px; padding-bottom: 4px; font-size: 13px; font-weight: 560; color: var(--mut); }
+  .barra-celu i { display: grid; place-items: center; height: 30px; transition: translate 0.5s var(--curva), color 0.3s; }
+  /* El disco negro salta del vidrio y viaja de un acceso al otro */
+  .barra-celu::before { content: ""; position: absolute; top: -13px; left: calc(6px + (100% - 12px) / var(--cuantos) * (var(--lugar) + 0.5) - 25px); width: 50px; height: 50px; border-radius: 50%; background: var(--b-fondo); box-shadow: 0 0 0 4px light-dark(#fffdfa, #3f4a54), var(--b-sombra); transition: left 0.6s var(--curva), scale 0.4s var(--curva); }
+  .barra-celu[data-nave="no"]::before { scale: 0; }
+  .barra-celu [aria-current], .barra-celu [aria-expanded="true"] { color: var(--ink); font-weight: 660; }
+  .barra-celu :is([aria-current], [aria-expanded="true"]) i { translate: 0 -13px; color: var(--b-tinta); }
+  /* Con el menú abierto manda el menú: los demás accesos vuelven a su lugar */
+  .barra-celu:has([aria-expanded="true"]) [aria-current] { color: var(--mut); font-weight: 560; }
+  .barra-celu:has([aria-expanded="true"]) [aria-current] i { translate: 0 0; color: inherit; }
+}
+@media (hover: none) { .abrir-busqueda kbd { display: none; } }

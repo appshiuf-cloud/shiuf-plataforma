@@ -1,0 +1,57 @@
+/* El cielo de la web detrás de todo el panel. Está quieto y fijo: al bajar, el contenido y el cielo se corren
+   a distinta velocidad y el vidrio cambia de color. De noche es la tormenta, gris y sin azul. */
+.paisaje { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.paisaje > i { position: absolute; }
+.paisaje .aire { inset: 0 0 auto; height: 125%; background: var(--cielo); }
+.nube { background: center / contain no-repeat; animation: llegar 1.6s var(--curva) backwards; }
+@keyframes llegar { from { opacity: 0; transform: translateX(var(--viene, 90px)); } }
+.nube.uno { right: -5%; top: 7%; width: 40%; aspect-ratio: 460 / 239; }
+.nube.dos { right: 21%; bottom: -7%; width: 27%; aspect-ratio: 460 / 362; }
+.nube.tres { right: -10%; bottom: -6%; width: 38%; aspect-ratio: 460 / 257; }
+.nube.cuatro { --viene: -90px; left: -12%; top: 42%; width: 30%; aspect-ratio: 460 / 257; opacity: 0.8; }
+.de-dia.uno { background-image: url("/cielo/d4.webp"); }
+.de-dia.dos { background-image: url("/cielo/d1.webp"); }
+.de-dia:is(.tres, .cuatro) { background-image: url("/cielo/d6.webp"); }
+.de-noche.uno { background-image: url("/cielo/t5.webp"); }
+.de-noche.dos { background-image: url("/cielo/t3.webp"); }
+.de-noche.tres { background-image: url("/cielo/t4.webp"); }
+.de-noche.cuatro { background-image: url("/cielo/t5.webp"); }
+[data-fondo="atardecer"] .de-dia.uno { background-image: url("/cielo/o4.webp"); }
+[data-fondo="atardecer"] .de-dia.dos { background-image: url("/cielo/o5.webp"); }
+[data-fondo="atardecer"] .de-dia:is(.tres, .cuatro) { background-image: url("/cielo/o6.webp"); }
+[data-fondo="crema"] .paisaje > :not(.aire) { display: none; }
+/* Los techos del barrio, solo en el inicio: en las demás pantallas competirían con los datos. */
+.ciudad { inset: auto 0 0; height: 46vh; background: url("/cielo/ciudad-1.webp") 50% 0 / cover; -webkit-mask: linear-gradient(transparent 2%, #000 22%); mask: linear-gradient(transparent 2%, #000 22%); }
+.marco:not(:has(.tablero)) .ciudad { display: none; }
+@media (max-width: 760px) {
+  .ciudad { height: 34vh; background-image: url("/cielo/ciudad-1-m.webp"); }
+  .nube.uno { right: -20%; top: 22%; width: 84%; }
+  .nube.dos { right: 48%; width: 64%; }
+  .nube.tres { right: -26%; width: 90%; }
+  .nube.cuatro { display: none; }
+}
+
+/* Cada tema muestra lo suyo; lo que no se ve no se descarga. */
+.de-noche { display: none; }
+[data-tema="oscuro"] .de-noche { display: block; }
+[data-tema="oscuro"] .de-dia { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"], [data-tema="oscuro"]) .de-noche { display: block; }
+  :root:not([data-tema="claro"], [data-tema="oscuro"]) .de-dia { display: none; }
+}
+
+/* Al bajar, el aire y las nubes suben de a poco (donde el navegador lo permite, sin JavaScript). */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .paisaje .aire { animation: correr linear both; animation-timeline: scroll(root); --corre: -20%; }
+    .nube { animation: llegar 1.6s var(--curva) backwards, correr linear both; animation-timeline: auto, scroll(root); --corre: -46%; }
+    .nube:is(.dos, .cuatro) { --corre: -80%; }
+  }
+}
+@keyframes correr { to { translate: 0 var(--corre); } }
+
+/* El marco crema de la web, por encima de lo que se desliza */
+@media (min-width: 1141px) {
+  .paisaje { inset: 12px; border-radius: 40px; }
+  .filo { position: fixed; z-index: 30; inset: 12px; border-radius: 40px; box-shadow: 0 0 0 60px light-dark(var(--cal), transparent); pointer-events: none; }
+}

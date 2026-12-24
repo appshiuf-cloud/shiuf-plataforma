@@ -1,0 +1,77 @@
+/* Inicio: el título sobre el cielo y los paneles de vidrio */
+.cielo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(250px, 300px); align-items: center; gap: 34px; min-height: 356px; margin-bottom: 26px; }
+.cielo h1 { max-width: 11ch; font-size: clamp(42px, 5.4vw, 72px); line-height: 0.97; font-weight: 600; font-stretch: 104%; letter-spacing: -0.045em; }
+.cielo-texto { display: grid; justify-items: start; gap: 28px; }
+/* Tres placas corridas, como piezas en órbita */
+.cielo dl { display: grid; gap: 12px; }
+.cielo dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 19px 24px; border-radius: 26px; }
+.cielo dl > div:nth-child(1) { translate: -34px 0; }
+.cielo dl > div:nth-child(3) { translate: -18px 0; }
+.cielo dt { font-size: 15px; font-weight: 580; }
+.cielo dd { font-size: 27px; line-height: 1; font-weight: 660; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+
+.tablero .ficha { border-radius: 30px; }
+.tablero small { color: light-dark(#403c4a, #ccd3f0); }
+
+/* La luz que sigue al puntero */
+.tablero :is(.ficha, .cielo .vidrio) { position: relative; }
+@media (hover: hover) and (pointer: fine) {
+  .tablero :is(.ficha, .cielo .vidrio)::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(260px circle at var(--luz-x, 50%) var(--luz-y, 0), light-dark(rgb(255 255 255 / 0.5), rgb(226 236 244 / 0.2)), transparent 70%); transition: opacity 0.4s var(--curva); }
+  .tablero :is(.ficha, .cielo .vidrio):hover::after { opacity: 1; }
+}
+
+/* Renglones como las pastillas de porcelana de la web: el primero, que es lo que sigue, lleva el aro */
+.pastillas { display: grid; gap: 9px; margin: 0 -8px -6px; }
+.pastillas.enlaces li + li { border: 0; }
+.pastillas a { position: relative; z-index: 1; min-height: 64px; padding: 7px 20px 7px 8px; border-radius: 99px; background: var(--perla); box-shadow: var(--perla-canto); transition: transform 0.35s var(--curva), box-shadow 0.35s var(--curva); }
+.pastillas a:active { transform: scale(0.98); }
+.pastillas:not(.sin-aro) li:first-child a { box-shadow: var(--perla-canto), 0 0 0 3px var(--acento); }
+.pastillas a > .icono { transition: translate 0.4s var(--curva); }
+.pastillas a:hover > .icono { translate: 4px 0; color: var(--ink); }
+.pastillas :is(.signo, .foto) { width: 48px; height: 48px; border-radius: 50%; }
+
+/* Lo más pedido: fotos grandes con el pie que se va empañando */
+.tablero .ficha { container-type: inline-size; }
+.vidriera { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vidriera li:first-child, .vidriera li:last-child:nth-child(even) { grid-column: span 2; }
+.vidriera li:first-child a { min-height: 230px; }
+@container (min-width: 480px) {
+  .vidriera:has(li:nth-child(5)) { grid-template-columns: 2fr 1fr 1fr; }
+  .vidriera:has(li:nth-child(5)) li:first-child { grid-area: span 2 / auto; }
+}
+.vidriera a { position: relative; z-index: 1; display: block; height: 100%; min-height: 154px; overflow: hidden; border-radius: 22px; }
+.vidriera .foto { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.vidriera img { transition: scale 0.8s var(--curva); }
+.vidriera a:hover img { scale: 1.06; }
+.vidriera a::after { content: ""; position: absolute; inset: 42% 0 0; background: linear-gradient(transparent, light-dark(rgb(255 253 250 / 0.82), rgb(30 37 44 / 0.84)) 70%); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); -webkit-mask: linear-gradient(transparent, #000 58%); mask: linear-gradient(transparent, #000 58%); }
+.vidriera a > span:last-child { position: absolute; z-index: 1; inset: auto 10px 10px 14px; display: flex; justify-content: space-between; align-items: end; gap: 8px; font-size: 15px; line-height: 1.15; }
+.vidriera .num { flex: none; min-width: 34px; padding: 7px 9px; border-radius: 99px; text-align: center; line-height: 1; color: #fff; background: #14131c; }
+.vidriera li:first-child a > span:last-child { inset: auto 14px 14px 20px; font-size: 21px; letter-spacing: -0.02em; }
+
+/* Entradas: cada pieza llega enfocándose, una sola vez */
+.cielo-texto, .cielo dl > div, .tablero .ficha { animation: enfocar 0.8s var(--curva) backwards; animation-delay: calc(var(--n, 0) * 80ms); }
+.cielo dl > div:nth-child(1) { --n: 2; }
+.cielo dl > div:nth-child(2) { --n: 3; }
+.cielo dl > div:nth-child(3) { --n: 4; }
+.tablero .ficha:nth-child(1) { --n: 4; }
+.tablero .ficha:nth-child(2) { --n: 5; }
+.tablero .ficha:nth-child(n + 3) { --n: 6; }
+@keyframes enfocar { from { opacity: 0; filter: blur(12px); transform: translateY(22px); } }
+.tablero .barras i { transform-origin: bottom; animation: crecer 0.9s var(--curva) 0.55s backwards; }
+.tablero .barras li:nth-child(n + 4) i { animation-delay: 0.7s; }
+@keyframes crecer { from { transform: scaleY(0); } }
+
+@media (max-width: 1080px) {
+  .cielo { grid-template-columns: 1fr; }
+  .cielo dl { grid-template-columns: repeat(3, 1fr); }
+  .cielo dl > div:nth-child(n) { display: grid; align-content: space-between; gap: 8px; translate: none; padding: 16px 18px; }
+}
+@media (max-width: 760px) {
+  .cielo { gap: 30px; min-height: 0; padding-top: 14px; }
+  .cielo h1 { font-size: 46px; }
+  .cielo dl { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cielo dl > div:first-child { grid-column: span 2; }
+  .cielo dl > div:first-child dd { font-size: 38px; }
+  .tablero .ficha { padding: 22px 20px; border-radius: 26px; }
+  .pastillas a { border-radius: 26px; }
+}
