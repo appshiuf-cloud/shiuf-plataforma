@@ -9,7 +9,7 @@ import { Boton, BotonEnlace, Buscador, Campo, Dialogo, Estado, Filtros, Inicial,
 import { coincide } from "@/base/formato.ts";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
-import { FotoProducto } from "../envase.tsx";
+import { FotoProducto } from "../portada.tsx";
 import { useMayorista } from "../estado.tsx";
 import { CAMINO, ESTADOS, cantidadPosible, disponible, enLaLista, enPesos, faltaParaElMinimo, quedaPoco, totalDe, totales } from "../logica.ts";
 import type { Pedido, Producto } from "../tipos.ts";

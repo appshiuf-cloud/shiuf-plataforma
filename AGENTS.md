@@ -19,7 +19,7 @@ Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada produ
 2. **Lo que cambia entre empresas es configuración** (`Empresa` en `base/tipos.ts`), nunca un `if` por cliente.
 3. Las reglas de negocio van en `logica.ts`, sin React y con prueba. Las pantallas solo muestran.
 4. Enlaces con `Enlace`, nunca `next/link` (lo frena el lint). Links, polling e imágenes: bajo consumo en Vercel.
-5. Marca: manda `shiuf-brain/02-Agencia/marca/`. Los colores salen de `diseno/tema.css`, siempre con su par claro y oscuro (`light-dark()`); nada de colores sueltos en las pantallas. Violeta es vender, celeste es precios, agua es la cuenta y azul es la acción principal. En la tienda manda `--marca`. Fede pidió vidrio y modo oscuro en el panel (24/12/2026).
+5. Diseño: serio y sobrio (pedido de Fede, 24/12/2026; la versión con vidrio y esmaltes en todo le pareció de juguete). Papel cálido, tinta, líneas finas y títulos grandes; el azul es el único acento y el resto del color es para los estados. El color lo ponen las fotos. El vidrio va solo en lo que flota (menús, diálogos, barras) o sobre una foto. Nada de degradados, brillos ni íconos de colores. Los colores salen de `diseno/tema.css` con su par claro y oscuro (`light-dark()`). En la tienda manda `--marca`. Logo y letra: `shiuf-brain/02-Agencia/marca/`.
 6. Textos en rioplatense, frases cortas, sin jerga ni signos de exclamación. Van siempre por `t("…")` (`useTexto`): el español es la clave y el inglés se suma en `armado/ingles.ts`. Una prueba avisa si falta alguno.
 7. Los datos de ejemplo son inventados. Nunca datos de clientes reales, secretos ni claves.
 8. Nada a `main` ni a producción sin el OK de Fede. Todo por rama y PR.

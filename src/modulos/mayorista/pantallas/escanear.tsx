@@ -3,11 +3,11 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAviso } from "@/base/diseno/aviso.tsx";
-import { Esmalte } from "@/base/diseno/icono.tsx";
+import { Signo } from "@/base/diseno/icono.tsx";
 import { Boton, BotonEnlace, Encabezado, Estado, Ficha, Pestanias, Tabla, Vacio } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
-import { FotoProducto } from "../envase.tsx";
+import { FotoProducto } from "../portada.tsx";
 import { useMayorista } from "../estado.tsx";
 import { controlar, enPesos } from "../logica.ts";
 import { Lector } from "../lector.tsx";
@@ -152,7 +152,7 @@ function Preparar({ codigo }: { codigo?: string }) {
               <li key={r.productoId} data-listo={van >= r.cantidad || undefined}>
                 {producto && <FotoProducto producto={producto} />}
                 <span><b>{r.nombre}</b><i><i style={{ width: `${(van / r.cantidad) * 100}%` }} /></i></span>
-                {van >= r.cantidad ? <Esmalte nombre="listo" color="agua" /> : <b className="num">{t("{van} de {total}", { van, total: r.cantidad })}</b>}
+                {van >= r.cantidad ? <Signo nombre="listo" /> : <b className="num">{t("{van} de {total}", { van, total: r.cantidad })}</b>}
               </li>
             );
           })}

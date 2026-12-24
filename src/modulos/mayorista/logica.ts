@@ -98,7 +98,7 @@ export function masPedidos(pedidos: Pedido[], cuantos = 5): { productoId: string
 export const productoVacio = (empresaId: string): Producto => ({
   id: "", empresaId, nombre: "", sku: "", codigo: "", marca: "", rubro: "", presentacion: "", descripcion: "", fotos: [],
   precio: 0, moneda: "ARS", precioPublico: 0, costo: 0, stock: 0, avisoStock: 5, canales: ["mayorista"], destacado: false, nuevo: true,
-  peso: 0, largo: 0, ancho: 0, alto: 0, envase: "caja", tinte: "#6b7386",
+  peso: 0, largo: 0, ancho: 0, alto: 0,
 });
 
 export const clienteVacio = (empresaId: string): Cliente => ({

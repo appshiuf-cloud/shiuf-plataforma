@@ -4,13 +4,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAviso } from "@/base/diseno/aviso.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
-import { Esmalte, Icono } from "@/base/diseno/icono.tsx";
+import { Icono, Signo } from "@/base/diseno/icono.tsx";
 import { CampoNumero } from "@/base/diseno/numero.tsx";
 import { Boton, BotonEnlace, Buscador, Campo, Dialogo, Encabezado, Estado, Filtros, Llave, Tabla, Vacio } from "@/base/diseno/piezas.tsx";
 import { coincide } from "@/base/formato.ts";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
-import { FotoProducto } from "../envase.tsx";
+import { FotoProducto } from "../portada.tsx";
 import { useMayorista } from "../estado.tsx";
 import { ajustarPrecio, enPesos, leFalta, quedaPoco } from "../logica.ts";
 import type { Canal, Producto } from "../tipos.ts";
@@ -127,7 +127,7 @@ export function Productos() {
                 { titulo: t("Mayorista"), numero: true, celda: (p) => (p.precio ? <span><b>{plata(p.precio, p.moneda)}</b>{p.moneda === "USD" && <small>{plata(enPesos(p, empresa.dolar))}</small>}</span> : <Estado tono="espera">{t("Sin precio")}</Estado>) },
                 { titulo: t("Público"), numero: true, movil: "oculta", celda: (p) => (p.precioPublico ? plata(p.precioPublico) : <span className="suave">{t("Sin cargar")}</span>) },
                 { titulo: "Stock", numero: true, celda: (p) => (p.stock === null ? <span className="suave">{t("No se controla")}</span> : p.stock === 0 ? <Estado tono="mal">{t("Agotado")}</Estado> : quedaPoco(p) ? <Estado tono="espera">{t("Quedan {n}", { n: p.stock })}</Estado> : <b>{numero(p.stock)}</b>) },
-                { titulo: t("Se vende en"), celda: (p) => (p.canales.length ? <span className="canales">{CANALES.filter((c) => p.canales.includes(c.id)).map((c) => <span key={c.id} title={t(c.nombre)}><Esmalte nombre={c.icono} color={c.color} /><i className="oculto">{t(c.nombre)}</i></span>)}</span> : <span className="suave">{t("Oculto")}</span>) },
+                { titulo: t("Se vende en"), celda: (p) => (p.canales.length ? <span className="canales">{CANALES.filter((c) => p.canales.includes(c.id)).map((c) => <span key={c.id} title={t(c.nombre)}><Signo nombre={c.icono} tamano={15} /><i className="oculto">{t(c.nombre)}</i></span>)}</span> : <span className="suave">{t("Oculto")}</span>) },
                 {
                   titulo: t("Acciones"),
                   movil: "oculta",

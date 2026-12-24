@@ -1,29 +1,21 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
 import { Barras } from "@/base/diseno/barras.tsx";
-import { Cohete } from "@/base/diseno/cohete.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
-import { Esmalte, Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
+import { Icono, Signo, type NombreIcono } from "@/base/diseno/icono.tsx";
 import { BotonEnlace, Ficha, Vacio } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
-import { FotoProducto } from "@/modulos/mayorista/envase.tsx";
+import { FotoProducto } from "@/modulos/mayorista/portada.tsx";
 import { useMayorista } from "@/modulos/mayorista/estado.tsx";
 import { VENTAS_SEMANA } from "@/modulos/mayorista/ejemplo.ts";
 import { deudaDe, masPedidos, quedaPoco, totalDe } from "@/modulos/mayorista/logica.ts";
 import { usePrecios } from "@/modulos/precios/estado.tsx";
 
-const sinCambios = () => () => {};
-
-/** De día o al atardecer. En modo oscuro siempre es de noche. */
-const useAtardecer = () => useSyncExternalStore(sinCambios, () => new Date().getHours(), () => 12) >= 17;
-
-type Tarea = { id: string; titulo: string; detalle: string; ruta: string; icono: NombreIcono; color: Color };
+type Tarea = { id: string; titulo: string; detalle: string; ruta: string; icono: NombreIcono };
 
 export function Inicio() {
   const { t, plata, cuantos, momento, numero } = useTexto();
-  const atardecer = useAtardecer();
   const { empresa } = useSesion();
   const { pedidos, productos, clientes } = useMayorista();
   const { alertas } = usePrecios();
@@ -38,10 +30,10 @@ export function Inicio() {
   const clienteDe = (id: string) => clientes.find((c) => c.id === id)?.nombre ?? "";
 
   const tareas: Tarea[] = [
-    ...nuevos.map((p): Tarea => ({ id: p.codigo, titulo: t("Confirmar el pedido de {cliente}", { cliente: clienteDe(p.clienteId) }), detalle: `${momento(p.cuando)}. ${plata(totalDe(p))}`, ruta: `/mayorista/pedidos/${p.codigo}`, icono: "pedidos", color: "violeta" })),
-    ...paraPreparar.map((p): Tarea => ({ id: `prep-${p.codigo}`, titulo: t("Preparar el pedido de {cliente}", { cliente: clienteDe(p.clienteId) }), detalle: t("Con el escáner controlás que no falte nada"), ruta: `/mayorista/escanear/${p.codigo}`, icono: "escaner", color: "azul" })),
-    ...(sinAvisar.length ? [{ id: "alertas", titulo: t("Avisar por {n}", { n: cuantos(sinAvisar.length, "precio bajo", "precios bajos") }), detalle: t("Venden tus productos por debajo de tu mínimo"), ruta: "/precios/alertas", icono: "alertas", color: "celeste" } satisfies Tarea] : []),
-    ...esperan.map((c): Tarea => ({ id: c.id, titulo: t("Darle acceso a {cliente}", { cliente: c.nombre }), detalle: t("Pidió ver tu lista desde {lugar}", { lugar: c.localidad }), ruta: `/mayorista/clientes/${c.id}`, icono: "clientes", color: "agua" })),
+    ...nuevos.map((p): Tarea => ({ id: p.codigo, titulo: t("Confirmar el pedido de {cliente}", { cliente: clienteDe(p.clienteId) }), detalle: `${momento(p.cuando)}. ${plata(totalDe(p))}`, ruta: `/mayorista/pedidos/${p.codigo}`, icono: "pedidos" })),
+    ...paraPreparar.map((p): Tarea => ({ id: `prep-${p.codigo}`, titulo: t("Preparar el pedido de {cliente}", { cliente: clienteDe(p.clienteId) }), detalle: t("Con el escáner controlás que no falte nada"), ruta: `/mayorista/escanear/${p.codigo}`, icono: "escaner" })),
+    ...(sinAvisar.length ? [{ id: "alertas", titulo: t("Avisar por {n}", { n: cuantos(sinAvisar.length, "precio bajo", "precios bajos") }), detalle: t("Venden tus productos por debajo de tu mínimo"), ruta: "/precios/alertas", icono: "alertas" } satisfies Tarea] : []),
+    ...esperan.map((c): Tarea => ({ id: c.id, titulo: t("Darle acceso a {cliente}", { cliente: c.nombre }), detalle: t("Pidió ver tu lista desde {lugar}", { lugar: c.localidad }), ruta: `/mayorista/clientes/${c.id}`, icono: "clientes" })),
   ];
   const nuevaDelTodo = vende ? productos.length === 0 && pedidos.length === 0 : !vigila;
   const conVentas = empresa.id === "anden" && vende;
@@ -52,14 +44,13 @@ export function Inicio() {
 
   return (
     <>
-      <section className={`cielo ${atardecer ? "c-atardecer" : "c-dia"}`}>
-        <span className="estrellas" aria-hidden="true" />
-        <Cohete />
-        <div className="cielo-texto">
+      <section className="portada osc">
+        <img src="/fotos/deposito.webp" alt="" />
+        <div className="portada-texto">
           <h1>
-            {nuevaDelTodo ? <>{t("{empresa} ya tiene su lugar.", { empresa: empresa.nombre })} <span className="cristal">{t("Falta tu lista.")}</span></>
-              : nuevos.length ? <>{cuantos(nuevos.length, "pedido nuevo", "pedidos nuevos")}. <span className="cristal">{nuevos.length === 1 ? t("Listo para confirmar.") : t("Listos para confirmar.")}</span></>
-                : <>{t("Todo confirmado.")} <span className="cristal">{t("Seguí vendiendo.")}</span></>}
+            {nuevaDelTodo ? <>{t("{empresa} ya tiene su lugar.", { empresa: empresa.nombre })} <span>{t("Falta tu lista.")}</span></>
+              : nuevos.length ? <>{cuantos(nuevos.length, "pedido nuevo", "pedidos nuevos")}. <span>{nuevos.length === 1 ? t("Listo para confirmar.") : t("Listos para confirmar.")}</span></>
+                : <>{t("Todo confirmado.")} <span>{t("Seguí vendiendo.")}</span></>}
           </h1>
           <div className="acciones">
             {nuevaDelTodo ? <BotonEnlace href={vende ? "/mayorista/productos/nuevo" : "/ajustes"} tipo="principal">{vende ? t("Cargar mi primer producto") : t("Elegir mis módulos")}</BotonEnlace>
@@ -85,7 +76,7 @@ export function Inicio() {
               {tareas.map((x) => (
                 <li key={x.id}>
                   <Enlace href={x.ruta}>
-                    <Esmalte nombre={x.icono} color={x.color} />
+                    <Signo nombre={x.icono} />
                     <span><b>{x.titulo}</b><small>{x.detalle}</small></span>
                     <Icono nombre="flecha" tamano={18} />
                   </Enlace>

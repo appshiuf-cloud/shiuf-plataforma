@@ -27,7 +27,7 @@ export function Equipo() {
           filas={personas}
           clave={(p) => p.id}
           columnas={[
-            { titulo: t("Persona"), movil: "titulo", celda: (p) => <span className="con-marca"><Inicial nombre={p.nombre.split(" ")[0]} color="#0b5c6c" /><span><b>{p.nombre}</b><small>{p.mail}</small></span></span> },
+            { titulo: t("Persona"), movil: "titulo", celda: (p) => <span className="con-marca"><Inicial nombre={p.nombre.split(" ")[0]} /><span><b>{p.nombre}</b><small>{p.mail}</small></span></span> },
             {
               titulo: t("Rol"),
               celda: (p) => (

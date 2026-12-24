@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Enlace } from "@/base/diseno/enlace.tsx";
-import { Esmalte } from "@/base/diseno/icono.tsx";
 import { Buscador, BotonEnlace, Encabezado, Estado, Filtros, Tabla, Vacio } from "@/base/diseno/piezas.tsx";
 import { coincide } from "@/base/formato.ts";
 import { useTexto } from "@/base/idioma.tsx";
@@ -36,9 +35,9 @@ export function Pedidos() {
       ) : (
         <>
           <div className="cifras">
-            <div><Esmalte nombre="pedidos" color="violeta" grande /><span><b>{plata(nuevos.reduce((s, p) => s + totalDe(p), 0))}</b><small>{t("Por confirmar")}</small></span></div>
-            <div><Esmalte nombre="envio" color="azul" grande /><span><b>{plata(enCurso.reduce((s, p) => s + totalDe(p), 0))}</b><small>{t("En preparación")}</small></span></div>
-            <div><Esmalte nombre="pago" color="agua" grande /><span><b>{plata(deudaDe(pedidos))}</b><small>{t("Entregado sin cobrar")}</small></span></div>
+            <div><small>{t("Por confirmar")}</small><b>{plata(nuevos.reduce((s, p) => s + totalDe(p), 0))}</b></div>
+            <div><small>{t("En preparación")}</small><b>{plata(enCurso.reduce((s, p) => s + totalDe(p), 0))}</b></div>
+            <div><small>{t("Entregado sin cobrar")}</small><b>{plata(deudaDe(pedidos))}</b></div>
           </div>
           <div className="barra">
             <Filtros

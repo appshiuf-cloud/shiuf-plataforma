@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   icons: { icon: "/marca/estrella.svg" },
 };
 
-export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#c3d3ec" }, { media: "(prefers-color-scheme: dark)", color: "#070d2a" }] };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: light)", color: "#f4f2ee" }, { media: "(prefers-color-scheme: dark)", color: "#121215" }] };
 
 export default function Raiz({ children }: { children: ReactNode }) {
   return (

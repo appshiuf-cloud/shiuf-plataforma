@@ -17,7 +17,7 @@ export function Boton({
 }: { tipo?: "principal" | "suave" | "peligro"; icono?: NombreIcono } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button type="button" {...props} className={`boton ${tipo} ${className}`}>
-      {tipo === "principal" ? <Estrella /> : icono && <Icono nombre={icono} tamano={18} />}
+      {icono && <Icono nombre={icono} tamano={18} />}
       {children}
     </button>
   );
@@ -36,14 +36,10 @@ export function BotonEnlace({
 }) {
   return (
     <Enlace href={href} className={`boton ${tipo}`}>
-      {tipo === "principal" ? <Estrella /> : icono && <Icono nombre={icono} tamano={18} />}
+      {icono && <Icono nombre={icono} tamano={18} />}
       {children}
     </Enlace>
   );
-}
-
-function Estrella() {
-  return <i className="estrella" aria-hidden="true" />;
 }
 
 export function Encabezado({

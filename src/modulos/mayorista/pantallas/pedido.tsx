@@ -7,7 +7,7 @@ import { CampoNumero } from "@/base/diseno/numero.tsx";
 import { Boton, BotonEnlace, Campo, Dialogo, Encabezado, Ficha, Llave, Vacio } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
-import { FotoProducto } from "../envase.tsx";
+import { FotoProducto } from "../portada.tsx";
 import { useMayorista } from "../estado.tsx";
 import { CAMINO, ESTADOS, totales } from "../logica.ts";
 import type { Pedido } from "../tipos.ts";

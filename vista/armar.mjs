@@ -10,8 +10,9 @@ const datosDe = (carpeta) => readdirSync(`${raiz}/public/${carpeta}`)
   .map((n) => [`/${carpeta}/${n}`, `data:${TIPOS[extname(n)]};base64,${readFileSync(`${raiz}/public/${carpeta}/${n}`).toString("base64")}`]);
 const marca = datosDe("marca");
 // Las fotos van en una tabla aparte: las rutas quedan cortas en los datos guardados.
-const productos = existsSync(`${raiz}/public/productos`) ? Object.fromEntries(datosDe("productos")) : {};
-const conImagenes = (texto) => marca.reduce((t, [ruta, dato]) => t.replaceAll(ruta, dato), texto);
+const productos = Object.fromEntries(datosDe("productos"));
+const escenas = existsSync(`${raiz}/public/fotos`) ? datosDe("fotos") : [];
+const conImagenes = (texto) => [...marca, ...escenas].reduce((t, [ruta, dato]) => t.replaceAll(ruta, dato), texto);
 
 const { outputFiles } = await build({
   entryPoints: [`${raiz}/vista/entrada.tsx`],
@@ -35,7 +36,7 @@ writeFileSync(`${raiz}/vista/salida/index.html`, `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>SHIUF, vista navegable</title>
-<meta name="claude:search" content="Muestra navegable de la plataforma SHIUF con datos de ejemplo: panel de inicio, empresas, equipo y ajustes, pedidos, productos, clientes y tienda mayorista, y control de precios con alertas y vendedores. Fondo crema, letra Archivo y cielos con un cohete de cristal.">
+<meta name="claude:search" content="Muestra navegable de la plataforma SHIUF con datos de ejemplo: panel de inicio, empresas, equipo y ajustes, pedidos, productos, clientes y tienda mayorista, y control de precios con alertas y vendedores.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>${de(".css")}</style>
 </head>

@@ -1,18 +1,18 @@
 import { codigoPropio } from "./codigos.ts";
 import { productoVacio } from "./logica.ts";
-import type { Cliente, Envase, Movimiento, Pedido, Producto } from "./tipos.ts";
+import type { Cliente, Movimiento, Pedido, Producto } from "./tipos.ts";
 
 /** Productos, clientes y ventas inventados. Los códigos de barras son de uso interno: no son de ninguna marca. */
 let cuenta = 100;
-const p = (id: string, nombre: string, presentacion: string, rubro: string, precio: number, stock: number | null, envase: Envase, tinte: string, mas: Partial<Producto> = {}): Producto => {
+const p = (id: string, nombre: string, presentacion: string, rubro: string, precio: number, stock: number | null, mas: Partial<Producto> = {}): Producto => {
   cuenta += 1;
   return {
     ...productoVacio("anden"),
-    id, nombre, presentacion, rubro, precio, stock, envase, tinte,
+    id, nombre, presentacion, rubro, precio, stock,
     sku: `AND-${cuenta}`,
     codigo: codigoPropio(cuenta),
     marca: "Andén",
-    fotos: [],
+    fotos: [`/productos/${id}.webp`],
     precioPublico: Math.round((precio * 1.45) / 100) * 100,
     costo: Math.round((precio * 0.68) / 100) * 100,
     canales: ["mayorista", "web"],
@@ -23,21 +23,21 @@ const p = (id: string, nombre: string, presentacion: string, rubro: string, prec
 };
 
 export const PRODUCTOS: Producto[] = [
-  p("yerba", "Yerba mate con palo", "10 × 1 kg", "Infusiones", 38500, 64, "bolsa", "#3f7d4a", { destacado: true, canales: ["mayorista", "web", "ml"], peso: 10400, descripcion: "Estacionada doce meses. Molienda media, con palo." }),
-  p("cafe", "Café molido", "12 × 500 g", "Infusiones", 79200, 18, "bolsa", "#6b4430", { marca: "Loma Baja", descripcion: "Tueste medio, molienda para filtro." }),
-  p("te", "Té negro en hebras", "20 × 100 g", "Infusiones", 41800, 0, "lata", "#8c3b2e", { marca: "Loma Baja" }),
-  p("oliva", "Aceite de oliva", "6 × 500 ml", "Aceites", 61500, 22, "botella", "#8a8a2b", { marca: "Cerro Pardo", destacado: true, canales: ["mayorista", "web", "ml"], descripcion: "Extra virgen, primera prensada en frío." }),
-  p("girasol", "Aceite de girasol", "4 × 5 l", "Aceites", 52400, null, "bidon", "#d6a021", { peso: 19000 }),
-  p("arroz", "Arroz yamaní", "10 × 1 kg", "Almacén", 24900, 40, "bolsa", "#b98a4e"),
-  p("lentejas", "Lentejas", "12 × 500 g", "Almacén", 19800, 55, "caja", "#9c6a3c"),
-  p("garbanzos", "Garbanzos en lata", "24 × 350 g", "Almacén", 31200, 6, "lata", "#c98f3a", { avisoStock: 10 }),
-  p("harina", "Harina integral", "10 × 1 kg", "Almacén", 12700, 90, "bolsa", "#a9835a", { largo: 0, ancho: 0, alto: 0 }),
-  p("miel", "Miel pura", "12 × 500 g", "Dulces", 58900, 14, "frasco", "#d98c1f", { marca: "Cerro Pardo", nuevo: true, canales: ["mayorista", "web", "ml"] }),
-  p("dulce", "Dulce de leche", "12 × 400 g", "Dulces", 33600, 31, "frasco", "#a5622d", { destacado: true }),
-  p("frutilla", "Mermelada de frutilla", "12 × 390 g", "Dulces", 24, 27, "frasco", "#c2363f", { marca: "Cerro Pardo", moneda: "USD", precioPublico: 0, costo: 16, canales: [] }),
-  { ...p("tornillos", "Tornillos autoperforantes", "Caja × 500", "Fijaciones", 18900, 120, "caja", "#5f6b78", { marca: "Ombú" }), empresaId: "ombu", sku: "OMB-1" },
-  { ...p("pintura", "Látex interior", "20 l", "Pinturas", 74500, 9, "bidon", "#3a6ea5", { marca: "Ombú" }), empresaId: "ombu", sku: "OMB-2" },
-  { ...p("sellador", "Sellador acrílico", "12 × 280 ml", "Pinturas", 36200, 15, "botella", "#7a7f88", { marca: "Ombú" }), empresaId: "ombu", sku: "OMB-3" },
+  p("yerba", "Yerba mate con palo", "10 × 1 kg", "Infusiones", 38500, 64, { destacado: true, canales: ["mayorista", "web", "ml"], peso: 10400, descripcion: "Estacionada doce meses. Molienda media, con palo." }),
+  p("cafe", "Café molido", "12 × 500 g", "Infusiones", 79200, 18, { marca: "Loma Baja", descripcion: "Tueste medio, molienda para filtro." }),
+  p("te", "Té negro en hebras", "20 × 100 g", "Infusiones", 41800, 0, { marca: "Loma Baja" }),
+  p("oliva", "Aceite de oliva", "6 × 500 ml", "Aceites", 61500, 22, { marca: "Cerro Pardo", destacado: true, canales: ["mayorista", "web", "ml"], descripcion: "Extra virgen, primera prensada en frío." }),
+  p("girasol", "Aceite de girasol", "4 × 5 l", "Aceites", 52400, null, { peso: 19000 }),
+  p("arroz", "Arroz yamaní", "10 × 1 kg", "Almacén", 24900, 40),
+  p("lentejas", "Lentejas", "12 × 500 g", "Almacén", 19800, 55),
+  p("garbanzos", "Garbanzos en lata", "24 × 350 g", "Almacén", 31200, 6, { avisoStock: 10 }),
+  p("harina", "Harina integral", "10 × 1 kg", "Almacén", 12700, 90, { largo: 0, ancho: 0, alto: 0 }),
+  p("miel", "Miel pura", "12 × 500 g", "Dulces", 58900, 14, { marca: "Cerro Pardo", nuevo: true, canales: ["mayorista", "web", "ml"] }),
+  p("dulce", "Dulce de leche", "12 × 400 g", "Dulces", 33600, 31, { destacado: true }),
+  p("frutilla", "Mermelada de frutilla", "12 × 390 g", "Dulces", 24, 27, { marca: "Cerro Pardo", moneda: "USD", precioPublico: 0, costo: 16, canales: [] }),
+  { ...p("tornillos", "Tornillos autoperforantes", "Caja × 500", "Fijaciones", 18900, 120, { marca: "Ombú" }), empresaId: "ombu", sku: "OMB-1" },
+  { ...p("pintura", "Látex interior", "20 l", "Pinturas", 74500, 9, { marca: "Ombú" }), empresaId: "ombu", sku: "OMB-2" },
+  { ...p("sellador", "Sellador acrílico", "12 × 280 ml", "Pinturas", 36200, 15, { marca: "Ombú" }), empresaId: "ombu", sku: "OMB-3" },
 ];
 
 const c = (id: string, nombre: string, contacto: string, direccion: string, localidad: string, descuento: number, mas: Partial<Cliente> = {}): Cliente => ({

@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { Apariencia } from "@/base/diseno/apariencia.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
-import { Esmalte, Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
+import { Icono, type NombreIcono } from "@/base/diseno/icono.tsx";
 import { BotonEnlace, Inicial, Vacio } from "@/base/diseno/piezas.tsx";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
@@ -13,15 +13,15 @@ import { usePrecios } from "@/modulos/precios/estado.tsx";
 import { Busqueda } from "./busqueda.tsx";
 import { MODULOS, modulosDe } from "./modulos.ts";
 
-type Item = { texto: string; ruta: string; icono: NombreIcono; color: Color };
+type Item = { texto: string; ruta: string; icono: NombreIcono };
 
-const INICIO: Item = { texto: "Inicio", ruta: "/inicio", icono: "inicio", color: "azul" };
+const INICIO: Item = { texto: "Inicio", ruta: "/inicio", icono: "inicio" };
 const CUENTA: Item[] = [
-  { texto: "Conexiones", ruta: "/conexiones", icono: "conexiones", color: "agua" },
-  { texto: "Equipo", ruta: "/equipo", icono: "equipo", color: "agua" },
-  { texto: "Ajustes", ruta: "/ajustes", icono: "ajustes", color: "agua" },
+  { texto: "Conexiones", ruta: "/conexiones", icono: "conexiones" },
+  { texto: "Equipo", ruta: "/equipo", icono: "equipo" },
+  { texto: "Ajustes", ruta: "/ajustes", icono: "ajustes" },
 ];
-const EMPRESAS: Item = { texto: "Empresas", ruta: "/empresas", icono: "empresas", color: "tinta" };
+const EMPRESAS: Item = { texto: "Empresas", ruta: "/empresas", icono: "empresas" };
 
 export function Marco({ children }: { children: ReactNode }) {
   const ruta = usePathname();
@@ -41,7 +41,7 @@ export function Marco({ children }: { children: ReactNode }) {
   }, []);
 
   const activos = modulosDe(empresa);
-  const items = activos.map((m) => ({ ...m, items: m.menu.map((i): Item => ({ ...i, color: m.color })) }));
+  const items = activos.map((m) => ({ ...m, items: m.menu as Item[] }));
   const pendientes: Record<string, number> = {
     "/mayorista/pedidos": pedidos.filter((p) => p.estado === "nuevo").length,
     "/precios/alertas": alertas.filter((a) => !a.avisada).length,
@@ -51,10 +51,10 @@ export function Marco({ children }: { children: ReactNode }) {
   const actual = ruta === "/mayorista/importar" ? "/mayorista/productos" : todas.filter((r) => ruta === r || ruta.startsWith(`${r}/`)).sort((a, b) => b.length - a.length)[0];
   const apagado = MODULOS.find((m) => ruta.startsWith(`/${m.id}`) && !empresa.modulos.includes(m.id));
 
-  const enlace = ({ texto, ruta: destino, icono, color }: Item) => (
+  const enlace = ({ texto, ruta: destino, icono }: Item) => (
     <li key={destino}>
       <Enlace href={destino} aria-current={destino === actual ? "page" : undefined} onClick={() => setMenu(false)}>
-        <Esmalte nombre={icono} color={color} />{t(texto)}
+        <Icono nombre={icono} tamano={18} />{t(texto)}
         {pendientes[destino] > 0 && <span className="cuenta-nueva">{pendientes[destino]}</span>}
       </Enlace>
     </li>

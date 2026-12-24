@@ -1,6 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-padding: 90px 0; }
-body { margin: 0; min-height: 100dvh; background: light-dark(#dfe3ee, #0d1540); color: var(--ink); font: 400 16px/1.45 var(--font-archivo); -webkit-font-smoothing: antialiased; }
+body { margin: 0; min-height: 100dvh; background: var(--cal); color: var(--ink); font: 400 16px/1.45 var(--font-archivo); -webkit-font-smoothing: antialiased; }
 h1, h2, h3, p, ul, ol, dl, dt, dd, figure, fieldset, legend { margin: 0; padding: 0; }
 fieldset { border: 0; }
 ul, ol { list-style: none; }
@@ -9,13 +9,13 @@ a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
 button { padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; }
 button:disabled { cursor: not-allowed; }
-.icono { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icono { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 b { font-weight: 600; letter-spacing: -0.01em; }
 small { display: block; font-size: 14px; line-height: 1.35; color: var(--mut); }
 h1, h2 { text-wrap: balance; }
 p { text-wrap: pretty; }
-:focus-visible { outline: 2.5px solid var(--acento); outline-offset: 3px; }
-::selection { background: var(--azul); color: #fff; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+::selection { background: #1c45e4; color: #fff; }
 
 .suave { color: var(--mut); }
 .mal-texto { color: var(--mal); font-weight: 600; }

@@ -5,7 +5,7 @@ import { Icono } from "@/base/diseno/icono.tsx";
 import { coincide } from "@/base/formato.ts";
 import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
-import { FotoProducto } from "../envase.tsx";
+import { FotoProducto } from "../portada.tsx";
 import { useMayorista } from "../estado.tsx";
 import { enPesos } from "../logica.ts";
 import type { Renglon } from "../tipos.ts";

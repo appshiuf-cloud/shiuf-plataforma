@@ -12,7 +12,7 @@ import { useSesion } from "@/base/sesion.tsx";
 import type { Moneda } from "@/base/tipos.ts";
 import { CodigoDeBarras } from "../barras.tsx";
 import { codigoPropio, codigoValido } from "../codigos.ts";
-import { FotoProducto } from "../envase.tsx";
+import { FotoProducto } from "../portada.tsx";
 import { useMayorista } from "../estado.tsx";
 import { Lector } from "../lector.tsx";
 import { enPesos, leFalta, margen, productoVacio } from "../logica.ts";

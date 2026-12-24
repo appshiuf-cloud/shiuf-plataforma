@@ -4,7 +4,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useAviso } from "@/base/diseno/aviso.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
-import { Esmalte } from "@/base/diseno/icono.tsx";
 import { CampoNumero } from "@/base/diseno/numero.tsx";
 import { Boton, BotonEnlace, Buscador, Campo, Dialogo, Encabezado, Estado, Ficha, Filtros, Inicial, Llave, Tabla, Vacio } from "@/base/diseno/piezas.tsx";
 import { coincide } from "@/base/formato.ts";
@@ -46,7 +45,7 @@ export function Clientes() {
               filas={visibles}
               clave={(c) => c.id}
               columnas={[
-                { titulo: t("Cliente"), movil: "titulo", celda: (c) => <span className="con-marca"><Inicial nombre={c.nombre} color="#5b3ad8" /><span><Enlace href={`/mayorista/clientes/${c.id}`} className="fila-link">{c.nombre}</Enlace><small>{c.contacto}</small></span></span> },
+                { titulo: t("Cliente"), movil: "titulo", celda: (c) => <span className="con-marca"><Inicial nombre={c.nombre} /><span><Enlace href={`/mayorista/clientes/${c.id}`} className="fila-link">{c.nombre}</Enlace><small>{c.contacto}</small></span></span> },
                 { titulo: t("Localidad"), celda: (c) => c.localidad },
                 { titulo: t("Descuento"), numero: true, celda: (c) => (c.descuento ? `${c.descuento} %` : <span className="suave">{t("Sin descuento")}</span>) },
                 { titulo: t("Pedidos"), numero: true, movil: "oculta", celda: (c) => pedidos.filter((p) => p.clienteId === c.id && p.estado !== "cancelado").length },
@@ -79,9 +78,9 @@ export function FichaCliente({ id }: { id: string }) {
         {!cliente.aprobado && <Boton tipo="principal" onClick={() => { guardarCliente({ ...cliente, aprobado: true }); avisar(t("{nombre} ya puede ver tu lista", { nombre: cliente.nombre })); }}>{t("Dar acceso")}</Boton>}
       </Encabezado>
       <div className="cifras">
-        <div><Esmalte nombre="pedidos" color="violeta" grande /><span><b>{plata(comprado)}</b><small>{t("Compró en total")}</small></span></div>
-        <div><Esmalte nombre="pago" color={deuda ? "tinta" : "agua"} grande /><span><b>{deuda ? plata(deuda) : t("Al día")}</b><small>{t("Debe")}</small></span></div>
-        <div><Esmalte nombre="clientes" color="azul" grande /><span><b>{cliente.descuento} %</b><small>{t("Su descuento")}</small></span></div>
+        <div><small>{t("Compró en total")}</small><b>{plata(comprado)}</b></div>
+        <div><small>{t("Debe")}</small><b>{deuda ? plata(deuda) : t("Al día")}</b></div>
+        <div><small>{t("Su descuento")}</small><b>{cliente.descuento} %</b></div>
       </div>
       <div className="dos ancha-izquierda">
         <section>

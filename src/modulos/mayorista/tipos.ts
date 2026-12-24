@@ -1,7 +1,6 @@
 import type { Moneda } from "../../base/tipos.ts";
 
 export type EstadoPedido = "nuevo" | "confirmado" | "preparado" | "entregado" | "cancelado";
-export type Envase = "bolsa" | "botella" | "frasco" | "caja" | "lata" | "bidon";
 export type Canal = "mayorista" | "web" | "ml";
 
 export type Producto = {
@@ -37,8 +36,6 @@ export type Producto = {
   ancho: number;
   alto: number;
   /** Dibujo de respaldo para cuando no hay foto. */
-  envase: Envase;
-  tinte: string;
 };
 
 export type Movimiento = { id: string; empresaId: string; productoId: string; cuando: string; motivo: string; cambio: number; queda: number };
