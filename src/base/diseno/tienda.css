@@ -8,7 +8,7 @@
 .tienda-marca { display: flex; align-items: center; gap: 12px; font-size: 19px; font-weight: 600; letter-spacing: -0.025em; }
 .tienda-cabeza nav { display: flex; gap: 22px; }
 .tienda-cabeza nav a { display: flex; align-items: center; min-height: 44px; font-weight: 540; color: var(--mut); }
-.tienda-cabeza nav [aria-current] { color: var(--ink); box-shadow: inset 0 -1.5px 0 var(--ink); }
+.tienda-cabeza nav [aria-current] { color: var(--ink); box-shadow: inset 0 -3px 0 var(--marca-texto); }
 .tienda > main { flex: 1; padding-block: 22px 60px; }
 .tienda-pie > span { display: flex; align-items: center; gap: 9px; }
 .tienda-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-block: 22px; font-size: 14px; color: var(--mut); }
@@ -23,9 +23,9 @@
 .lista-productos li > :nth-last-child(2) { justify-self: end; }
 .lista-productos .marca-chica { display: none; }
 .lista-productos .agotado :is(.foto, .precio) { opacity: 0.5; }
-.sumar { min-width: 96px; min-height: 44px; border-radius: var(--radio-campo); font-weight: 520; box-shadow: var(--borde-campo); transition: box-shadow 0.2s var(--curva); }
+.sumar { min-width: 96px; min-height: 44px; border-radius: 99px; font-weight: 600; box-shadow: var(--borde-campo); transition: box-shadow 0.2s var(--curva); }
 .sumar:hover { box-shadow: inset 0 0 0 1px var(--ink); }
-.cantidad { display: grid; grid-template-columns: 44px 1fr 44px; width: 142px; border-radius: var(--radio-campo); color: #fff; background: var(--marca); }
+.cantidad { display: grid; grid-template-columns: 44px 1fr 44px; width: 142px; border-radius: 99px; color: #fff; background: var(--marca); }
 .cantidad button { display: grid; place-items: center; height: 44px; }
 .cantidad button:disabled { opacity: 0.45; }
 .cantidad input:not([type="checkbox"]) { height: 44px; padding: 0; text-align: center; font-weight: 600; background: none; box-shadow: none; }
@@ -34,10 +34,10 @@
 .carrito-tirador { display: none; }
 .carrito-cuerpo { display: grid; gap: 16px; }
 .carrito .renglones { max-height: 270px; overflow-y: auto; }
-.minimo > div { height: 3px; background: var(--linea); overflow: hidden; }
+.minimo > div { height: 6px; border-radius: 9px; background: var(--linea); overflow: hidden; }
 .minimo i { display: block; height: 100%; border-radius: 9px; background: var(--marca-texto); transition: width 0.45s var(--curva); }
 .minimo small { margin-top: 7px; }
-.enviar { display: grid; place-items: center; min-height: 50px; border-radius: var(--radio-campo); color: #fff; font-weight: 540; font-size: 16px; background: var(--marca); }
+.enviar { display: grid; place-items: center; min-height: 50px; border-radius: 99px; color: #fff; font-weight: 640; font-size: 17px; background: var(--marca); }
 .enviar:disabled { color: var(--mut); background: var(--suave); }
 .mis-pedidos { display: grid; gap: 16px; max-width: 760px; }
 
@@ -60,10 +60,10 @@
 .tarjetas-productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 34px 20px; }
 .tarjetas-productos li { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; gap: 10px; }
 .tarjetas-productos .elegido .foto { box-shadow: 0 0 0 2px var(--marca-texto); }
-.tarjetas-productos .foto { width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; }
+.tarjetas-productos .foto { width: 100%; height: auto; aspect-ratio: 1; border-radius: var(--radio-ficha); }
 .tarjetas-productos img { transition: scale 0.6s var(--curva); }
 @media (hover: hover) { .tarjetas-productos li:hover img { scale: 1.03; } }
-.tarjetas-productos .precio { font-size: 18px; font-weight: 480; letter-spacing: -0.02em; }
+.tarjetas-productos .precio { font-size: 20px; font-weight: 640; letter-spacing: -0.02em; }
 .tarjetas-productos :is(.sumar, .cantidad) { width: 100%; }
 .tarjetas-productos .estado { min-height: 44px; }
 .tarjetas-productos .agotado :is(.foto, .precio) { opacity: 0.55; }

@@ -152,7 +152,7 @@ function Preparar({ codigo }: { codigo?: string }) {
               <li key={r.productoId} data-listo={van >= r.cantidad || undefined}>
                 {producto && <FotoProducto producto={producto} />}
                 <span><b>{r.nombre}</b><i><i style={{ width: `${(van / r.cantidad) * 100}%` }} /></i></span>
-                {van >= r.cantidad ? <Signo nombre="listo" /> : <b className="num">{t("{van} de {total}", { van, total: r.cantidad })}</b>}
+                {van >= r.cantidad ? <Signo nombre="listo" color="agua" /> : <b className="num">{t("{van} de {total}", { van, total: r.cantidad })}</b>}
               </li>
             );
           })}

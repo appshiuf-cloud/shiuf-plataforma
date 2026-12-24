@@ -46,7 +46,7 @@ export function Conexiones() {
 }
 
 function Marca({ tipo }: { tipo: TipoConexion }) {
-  return <i className="signo" aria-hidden="true"><Icono nombre={tipo.icono} tamano={20} /></i>;
+  return <i className="signo agua" aria-hidden="true"><Icono nombre={tipo.icono} tamano={20} /></i>;
 }
 
 function Detalle({ tipo, alCerrar }: { tipo: TipoConexion; alCerrar: () => void }) {

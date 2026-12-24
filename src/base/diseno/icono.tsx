@@ -1,4 +1,4 @@
-/** Trazo fino con puntas redondas. */
+/** Trazo de 2 px con puntas redondas, como pide la marca. */
 const TRAZOS = {
   inicio: "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6",
   empresas: "M4 20V6l8-3v17M12 9h8v11M4 20h17M7.5 9h1M7.5 13h1M15.5 13h1M15.5 16.5h1",
@@ -55,7 +55,9 @@ export function Icono({ nombre, tamano = 20 }: { nombre: NombreIcono; tamano?: n
   );
 }
 
-/** Ícono en su cuadro. No lleva color: el color queda para los estados. */
-export function Signo({ nombre, tamano = 18 }: { nombre: NombreIcono; tamano?: number }) {
-  return <i className="signo" aria-hidden="true"><Icono nombre={nombre} tamano={tamano} /></i>;
+export type Color = "azul" | "violeta" | "agua" | "celeste" | "tinta";
+
+/** Ícono en su cuadro, con el color plano del servicio: violeta vender, celeste precios, agua la cuenta, azul lo general. */
+export function Signo({ nombre, color = "azul", grande }: { nombre: NombreIcono; color?: Color; grande?: boolean }) {
+  return <i className={`signo ${color}${grande ? " grande" : ""}`} aria-hidden="true"><Icono nombre={nombre} tamano={grande ? 24 : 18} /></i>;
 }

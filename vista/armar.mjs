@@ -1,5 +1,5 @@
 // Arma la app entera en un solo HTML navegable, para recorrerla sin publicarla.
-import { readFileSync, mkdirSync, writeFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, readdirSync } from "node:fs";
 import { extname, resolve } from "node:path";
 import { build } from "esbuild";
 
@@ -11,8 +11,8 @@ const datosDe = (carpeta) => readdirSync(`${raiz}/public/${carpeta}`)
 const marca = datosDe("marca");
 // Las fotos van en una tabla aparte: las rutas quedan cortas en los datos guardados.
 const productos = Object.fromEntries(datosDe("productos"));
-const escenas = existsSync(`${raiz}/public/fotos`) ? datosDe("fotos") : [];
-const conImagenes = (texto) => [...marca, ...escenas].reduce((t, [ruta, dato]) => t.replaceAll(ruta, dato), texto);
+
+const conImagenes = (texto) => marca.reduce((t, [ruta, dato]) => t.replaceAll(ruta, dato), texto);
 
 const { outputFiles } = await build({
   entryPoints: [`${raiz}/vista/entrada.tsx`],

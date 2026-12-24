@@ -1,37 +1,47 @@
 /* Día y noche. Cada color se escribe una vez con sus dos valores: light-dark(día, noche).
-   Neutros con temperatura, una sola tinta de acento y líneas finas. El color lo ponen las fotos. */
+   De día, el crema de SHIUF con su cielo asomando arriba; de noche, su azul. Colores planos: sin brillos ni relieves. */
 :root {
   color-scheme: light dark;
-  --cal: light-dark(#f4f2ee, #121215);
-  --cal2: light-dark(#ffffff, #1a1a1e);
-  --ink: light-dark(#17161c, #f1efeb);
-  --mut: light-dark(#5d5a65, #a5a3ad);
-  --linea: light-dark(rgb(23 22 28 / 0.11), rgb(255 255 255 / 0.11));
-  --suave: light-dark(rgb(23 22 28 / 0.05), rgb(255 255 255 / 0.06));
-  --acento: light-dark(#1c45e4, #9fb5ff);
-  --mal: light-dark(#a3271a, #f39a8c);
-  --bien: light-dark(#1d6340, #86cfa6);
-  --espera: light-dark(#7a4f0a, #e3bd7c);
-  --serie: light-dark(#1c45e4, #8fa8ff);
-  --serie-2: light-dark(#cfccc6, #46454e);
+  --cal: light-dark(#eee9e0, #0e1539);
+  --cal2: light-dark(#fffdfa, #182152);
+  --ink: light-dark(#14131c, #f7f5f2);
+  --mut: light-dark(#4b4754, #c0c7e6);
+  --linea: light-dark(rgb(40 36 60 / 0.14), rgb(200 212 255 / 0.17));
+  --suave: light-dark(rgb(40 36 60 / 0.06), rgb(200 212 255 / 0.09));
+  --acento: light-dark(#1c45e4, #a9c0ff);
+  --mal: light-dark(#a3271a, #ffa091);
+  --bien: light-dark(#17603a, #82e2ae);
+  --espera: light-dark(#7a4a00, #ffd083);
+  --serie: light-dark(#1c45e4, #86a5ff);
+  --serie-2: light-dark(#bdb7c6, #56639f);
   --curva: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --radio-campo: 10px;
-  --radio-ficha: 14px;
-  --radio-panel: 18px;
+  --radio-campo: 13px;
+  --radio-ficha: 20px;
+  --radio-panel: 26px;
 
-  /* Papel para lo que se lee; vidrio solo para lo que flota arriba de otra cosa. */
+  /* Papel para lo que se lee; cristal solo para lo que flota arriba de otra cosa. */
   --papel: var(--cal2);
-  --vidrio: light-dark(rgb(255 255 255 / 0.74), rgb(28 28 33 / 0.72));
-  --borde: 0 0 0 1px var(--linea);
-  --sombra-flota: 0 0 0 1px var(--linea), 0 24px 48px -24px light-dark(rgb(23 22 28 / 0.32), rgb(0 0 0 / 0.8));
-  --campo: light-dark(#ffffff, #141417);
-  --borde-campo: inset 0 0 0 1px light-dark(rgb(23 22 28 / 0.19), rgb(255 255 255 / 0.18));
+  --vidrio: light-dark(rgb(255 253 250 / 0.72), rgb(20 29 80 / 0.66));
+  --borde: 0 0 0 1px var(--linea), 0 14px 28px -24px light-dark(rgb(40 36 80 / 0.55), rgb(2 4 22 / 0.9));
+  --sombra-flota: 0 0 0 1px var(--linea), 0 26px 50px -24px light-dark(rgb(30 34 90 / 0.5), rgb(2 4 22 / 1));
+  --campo: light-dark(#ffffff, #101842);
+  --borde-campo: inset 0 0 0 1px light-dark(rgb(40 36 60 / 0.28), rgb(200 212 255 / 0.32));
 }
 [data-tema="claro"] { color-scheme: light; }
 [data-tema="oscuro"] { color-scheme: dark; }
 
-.vidrio { background: var(--vidrio); -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); box-shadow: var(--sombra-flota); }
+/* El cielo de SHIUF, apenas, arriba de todo. */
+body::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 460px; pointer-events: none; background: linear-gradient(180deg, light-dark(rgb(150 196 250 / 0.5), rgb(62 84 190 / 0.42)), transparent); }
 
-/* Ícono en su cuadro: trazo fino, sin color propio. */
-.signo { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 9px; color: var(--ink); background: var(--suave); }
+.vidrio { color: var(--ink); background: var(--vidrio); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: var(--sombra-flota); }
+
+/* Un color por servicio, plano. */
+.azul { --s: light-dark(#1c45e4, #a9c0ff); }
+.violeta { --s: light-dark(#5b3ad8, #c0adff); }
+.agua { --s: light-dark(#0b6576, #74d6e6); }
+.celeste { --s: light-dark(#1566b0, #8fd0ff); }
+.tinta { --s: var(--ink); }
+.del-servicio { display: grid; color: var(--s); }
+.signo { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: var(--s, var(--ink)); background: color-mix(in srgb, var(--s, var(--ink)) 13%, transparent); }
+.signo.grande { width: 50px; height: 50px; border-radius: 15px; }
