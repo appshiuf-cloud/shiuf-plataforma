@@ -23,6 +23,10 @@
   /* Papel para lo que se lee; cristal solo para lo que flota arriba de otra cosa. */
   --papel: var(--cal2);
   --vidrio: light-dark(rgb(255 253 250 / 0.72), rgb(20 29 80 / 0.66));
+  --cristal: linear-gradient(165deg, light-dark(rgb(255 255 255 / 0.62), rgb(74 96 190 / 0.42)), light-dark(rgb(255 250 242 / 0.5), rgb(20 29 84 / 0.5)));
+  --desenfoque: blur(22px) saturate(1.55);
+  /* El filo del vidrio: una línea de luz arriba y otra apenas alrededor. */
+  --canto: inset 0 1.5px 0 light-dark(rgb(255 255 255 / 0.95), rgb(210 222 255 / 0.4)), inset 0 0 0 1px light-dark(rgb(255 255 255 / 0.55), rgb(200 212 255 / 0.16));
   --borde: 0 0 0 1px var(--linea), 0 14px 28px -24px light-dark(rgb(40 36 80 / 0.55), rgb(2 4 22 / 0.9));
   --sombra-flota: 0 0 0 1px var(--linea), 0 26px 50px -24px light-dark(rgb(30 34 90 / 0.5), rgb(2 4 22 / 1));
   --campo: light-dark(#ffffff, #101842);
@@ -34,7 +38,7 @@
 /* El cielo de SHIUF, apenas, arriba de todo. */
 body::before { content: ""; position: absolute; z-index: -1; inset: 0 0 auto; height: 460px; pointer-events: none; background: linear-gradient(180deg, light-dark(rgb(150 196 250 / 0.5), rgb(62 84 190 / 0.42)), transparent); }
 
-.vidrio { color: var(--ink); background: var(--vidrio); -webkit-backdrop-filter: blur(20px) saturate(1.4); backdrop-filter: blur(20px) saturate(1.4); box-shadow: var(--sombra-flota); }
+.vidrio { color: var(--ink); background: var(--cristal); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); box-shadow: var(--canto), var(--sombra-flota); }
 
 /* Un color por servicio, plano. */
 .azul { --s: light-dark(#1c45e4, #a9c0ff); }

@@ -1,8 +1,9 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useSyncExternalStore, type PointerEvent } from "react";
 import { Barras } from "@/base/diseno/barras.tsx";
 import { Cohete } from "@/base/diseno/cohete.tsx";
+import { Contador } from "@/base/diseno/contador.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
 import { Signo, Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
 import { BotonEnlace, Ficha, Vacio } from "@/base/diseno/piezas.tsx";
@@ -15,6 +16,16 @@ import { deudaDe, masPedidos, quedaPoco, totalDe } from "@/modulos/mayorista/log
 import { usePrecios } from "@/modulos/precios/estado.tsx";
 
 const sinCambios = () => () => {};
+
+/** La luz del vidrio sigue al puntero. Va por CSS: no vuelve a dibujar la pantalla. */
+function moverLuz(e: PointerEvent<HTMLElement>) {
+  if (e.pointerType !== "mouse") return;
+  const vidrio = (e.target as HTMLElement).closest<HTMLElement>(".vidrio, .ficha");
+  if (!vidrio) return;
+  const caja = vidrio.getBoundingClientRect();
+  vidrio.style.setProperty("--luz-x", `${e.clientX - caja.left}px`);
+  vidrio.style.setProperty("--luz-y", `${e.clientY - caja.top}px`);
+}
 
 /** De día o al atardecer. En modo oscuro siempre es de noche. */
 const useAtardecer = () => useSyncExternalStore(sinCambios, () => new Date().getHours(), () => 12) >= 17;
@@ -48,13 +59,14 @@ export function Inicio() {
   const semana = VENTAS_SEMANA.reduce((s, d) => s + d.monto, 0);
   const anterior = VENTAS_SEMANA.reduce((s, d) => s + d.antes, 0);
   const top = masPedidos(pedidos);
-  const maximo = top[0]?.cantidad ?? 1;
 
   return (
-    <>
-      <section className={`cielo ${atardecer ? "c-atardecer" : "c-dia"}`}>
-        <span className="estrellas" aria-hidden="true" />
+    <div className="tablero" onPointerMove={moverLuz}>
+      <div className={`cielo-fondo ${atardecer ? "c-atardecer" : "c-dia"}`} aria-hidden="true">
+        <span className="estrellas" />
         <Cohete />
+      </div>
+      <section className="cielo">
         <div className="cielo-texto">
           <h1>
             {nuevaDelTodo ? <>{t("{empresa} ya tiene su lugar.", { empresa: empresa.nombre })} <span className="cristal">{t("Falta tu lista.")}</span></>
@@ -68,10 +80,10 @@ export function Inicio() {
           </div>
         </div>
         {vende && !nuevaDelTodo && (
-          <dl className="vidrio">
-            <div><dt>{t("Por confirmar")}</dt><dd>{plata(nuevos.reduce((s, p) => s + totalDe(p), 0))}</dd></div>
-            <div><dt>{t("Te deben")}</dt><dd>{plata(deudaDe(pedidos))}</dd></div>
-            {vigila ? <div><dt>{t("Precios por debajo")}</dt><dd>{alertas.length}</dd></div> : <div><dt>{t("Productos en lista")}</dt><dd>{productos.length}</dd></div>}
+          <dl>
+            <div className="vidrio"><dt>{t("Por confirmar")}</dt><dd><Contador valor={nuevos.reduce((s, p) => s + totalDe(p), 0)} formato={plata} /></dd></div>
+            <div className="vidrio"><dt>{t("Te deben")}</dt><dd><Contador valor={deudaDe(pedidos)} formato={plata} /></dd></div>
+            <div className="vidrio"><dt>{vigila ? t("Precios por debajo") : t("Productos en lista")}</dt><dd><Contador valor={vigila ? alertas.length : productos.length} formato={numero} /></dd></div>
           </dl>
         )}
       </section>
@@ -81,7 +93,7 @@ export function Inicio() {
           {tareas.length === 0 ? (
             <Vacio titulo={t("Nada pendiente")}>{t("Cuando algo necesite una decisión tuya, aparece acá.")}</Vacio>
           ) : (
-            <ul className="enlaces">
+            <ul className="enlaces pastillas">
               {tareas.map((x) => (
                 <li key={x.id}>
                   <Enlace href={x.ruta}>
@@ -96,20 +108,21 @@ export function Inicio() {
         </Ficha>
         {conVentas && (
           <Ficha titulo={t("Ventas de la semana")} accion={<small>{t("En miles de pesos")}</small>}>
-            <p className="cifra-chica"><b>{plata(semana * 1000)}</b> <span className="sube">{t("{n} % más que la anterior", { n: Math.round((semana / anterior - 1) * 100) })}</span></p>
+            <p className="cifra-chica"><b><Contador valor={semana * 1000} formato={plata} /></b> <span className="sube">{t("{n} % más que la anterior", { n: Math.round((semana / anterior - 1) * 100) })}</span></p>
             <Barras nombre={t("Ventas por día en miles de pesos, contra la semana anterior")} datos={VENTAS_SEMANA.map((d) => ({ etiqueta: t(d.dia), valor: d.monto, antes: d.antes, texto: numero(d.monto) }))} leyenda={[t("Esta semana"), t("La anterior")]} />
           </Ficha>
         )}
         {vende && top.length > 0 && (
           <Ficha titulo={t("Lo más pedido")} accion={<small>{t("En bultos")}</small>}>
-            <ul className="ranking">
+            <ul className="vidriera">
               {top.map((x) => {
                 const producto = productos.find((p) => p.id === x.productoId);
                 return (
                   <li key={x.productoId}>
-                    {producto && <FotoProducto producto={producto} />}
-                    <span><b>{x.nombre.split(",")[0]}</b><i style={{ width: `${(x.cantidad / maximo) * 100}%` }} /></span>
-                    <b className="num">{numero(x.cantidad)}</b>
+                    <Enlace href={`/mayorista/productos/${x.productoId}`}>
+                      {producto && <FotoProducto producto={producto} />}
+                      <span><b>{x.nombre.split(",")[0]}</b><b className="num">{numero(x.cantidad)}</b></span>
+                    </Enlace>
                   </li>
                 );
               })}
@@ -118,7 +131,7 @@ export function Inicio() {
         )}
         {reponer.length > 0 && (
           <Ficha titulo={t("Para reponer")}>
-            <ul className="enlaces">
+            <ul className="enlaces pastillas">
               {reponer.slice(0, 5).map((p) => (
                 <li key={p.id}>
                   <Enlace href={`/mayorista/productos/${p.id}`}>
@@ -132,6 +145,6 @@ export function Inicio() {
           </Ficha>
         )}
       </div>
-    </>
+    </div>
   );
 }

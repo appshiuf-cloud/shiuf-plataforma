@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Apariencia } from "@/base/diseno/apariencia.tsx";
 import { Enlace } from "@/base/diseno/enlace.tsx";
 import { Icono, type Color, type NombreIcono } from "@/base/diseno/icono.tsx";
@@ -12,6 +12,7 @@ import { useMayorista } from "@/modulos/mayorista/estado.tsx";
 import { usePrecios } from "@/modulos/precios/estado.tsx";
 import { Busqueda } from "./busqueda.tsx";
 import { MODULOS, modulosDe } from "./modulos.ts";
+import { Orbita } from "./orbita.tsx";
 
 type Item = { texto: string; ruta: string; icono: NombreIcono; color: Color };
 
@@ -54,7 +55,7 @@ export function Marco({ children }: { children: ReactNode }) {
   const enlace = ({ texto, ruta: destino, icono, color }: Item) => (
     <li key={destino}>
       <Enlace href={destino} aria-current={destino === actual ? "page" : undefined} onClick={() => setMenu(false)}>
-        <i className={`del-servicio ${color}`} aria-hidden="true"><Icono nombre={icono} tamano={20} /></i>{t(texto)}
+        <i className={`del-servicio ${color}`} aria-hidden="true"><Icono nombre={icono} tamano={20} /></i><span>{t(texto)}</span>
         {pendientes[destino] > 0 && <span className="cuenta-nueva">{pendientes[destino]}</span>}
       </Enlace>
     </li>
@@ -76,21 +77,23 @@ export function Marco({ children }: { children: ReactNode }) {
           <Icono nombre="buscar" tamano={18} />{t("Buscar")}<kbd>Ctrl K</kbd>
         </button>
         <nav aria-label={t("Principal")}>
-          <ul>{enlace(INICIO)}</ul>
-          {items.map((m) => (
-            <div key={m.id}>
-              <h2>{m.nombre}</h2>
-              <ul>{m.items.map(enlace)}</ul>
+          <Orbita actual={`${empresa.id}${actual}`}>
+            <ul>{enlace(INICIO)}</ul>
+            {items.map((m) => (
+              <div key={m.id}>
+                <h2>{m.nombre}</h2>
+                <ul>{m.items.map(enlace)}</ul>
+              </div>
+            ))}
+            <div>
+              <h2>{t("Tu cuenta")}</h2>
+              <ul>{CUENTA.map(enlace)}</ul>
             </div>
-          ))}
-          <div>
-            <h2>{t("Tu cuenta")}</h2>
-            <ul>{CUENTA.map(enlace)}</ul>
-          </div>
-          <div>
-            <h2>{t("Solo SHIUF")}</h2>
-            <ul>{enlace(EMPRESAS)}</ul>
-          </div>
+            <div>
+              <h2>{t("Solo SHIUF")}</h2>
+              <ul>{enlace(EMPRESAS)}</ul>
+            </div>
+          </Orbita>
         </nav>
         <Apariencia />
         <div className="lateral-pie">
@@ -106,11 +109,11 @@ export function Marco({ children }: { children: ReactNode }) {
           </Vacio>
         ) : children}
       </main>
-      <nav className="barra-celu" aria-label={t("Accesos rápidos")}>
+      <nav className="barra-celu" style={{ "--lugar": menu ? rapidos.length : rapidos.findIndex((i) => i.ruta === actual), "--cuantos": rapidos.length + 1 } as CSSProperties} data-nave={menu || rapidos.some((i) => i.ruta === actual) ? "si" : "no"} aria-label={t("Accesos rápidos")}>
         {rapidos.map((i) => (
-          <Enlace key={i.ruta} href={i.ruta} aria-current={i.ruta === actual ? "page" : undefined}><Icono nombre={i.icono} tamano={22} />{t(i.texto)}</Enlace>
+          <Enlace key={i.ruta} href={i.ruta} aria-current={i.ruta === actual ? "page" : undefined}><i><Icono nombre={i.icono} tamano={22} /></i>{t(i.texto)}</Enlace>
         ))}
-        <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}><Icono nombre="menu" tamano={22} />{t("Menú")}</button>
+        <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}><i><Icono nombre="menu" tamano={22} /></i>{t("Menú")}</button>
       </nav>
       {buscando && <Busqueda alCerrar={() => setBuscando(false)} />}
     </div>

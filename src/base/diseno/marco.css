@@ -1,30 +1,59 @@
-.marco { display: grid; grid-template-columns: 256px minmax(0, 1fr); min-height: 100dvh; }
-.marco > main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 44px clamp(18px, 3.4vw, 52px) 80px; }
-.lateral { position: sticky; z-index: 5; top: 0; display: flex; flex-direction: column; gap: 14px; height: 100dvh; padding: 18px 14px 14px; background: light-dark(rgb(255 253 250 / 0.5), rgb(24 33 82 / 0.5)); border-right: 1px solid var(--linea); }
-.lateral nav { flex: 1; display: grid; align-content: start; gap: 10px; overflow-y: auto; scrollbar-width: thin; -webkit-mask: linear-gradient(#000 calc(100% - 22px), transparent); mask: linear-gradient(#000 calc(100% - 22px), transparent); padding-bottom: 20px; }
-.lateral h2 { padding: 10px 10px 4px; font-size: 14px; font-weight: 600; color: var(--mut); }
-.lateral nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 10px; border-radius: 12px; font-size: 16px; font-weight: 500; color: var(--ink); transition: background 0.2s var(--curva); }
-.lateral nav a:hover { background: var(--suave); }
-.lateral nav a[aria-current] { color: var(--ink); font-weight: 640; background: var(--cal2); box-shadow: var(--borde); }
-.lateral nav .cuenta-nueva { margin-left: auto; min-width: 24px; padding: 2px 7px; border-radius: 99px; text-align: center; font-size: 14px; font-weight: 640; color: var(--cal2); background: var(--ink); font-variant-numeric: tabular-nums; }
-@media (min-width: 901px) { .lateral nav a { min-height: 40px; } }
-.lateral nav a:focus-visible { outline-offset: -3px; }
-.empresa-actual { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 8px; border-radius: 10px; }
+.marco { position: relative; isolation: isolate; display: grid; grid-template-columns: 290px minmax(0, 1fr); min-height: 100dvh; }
+.marco > main { width: 100%; max-width: 1240px; margin: 0 auto; padding: 44px clamp(18px, 3vw, 44px) 80px; }
+
+/* Panel de vidrio que flota sobre el cielo */
+.lateral { position: sticky; z-index: 5; top: 14px; display: flex; flex-direction: column; gap: 12px; height: calc(100dvh - 28px); margin: 14px 0 14px 14px; padding: 14px 12px 12px; border-radius: 30px; background: var(--cristal); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); box-shadow: var(--canto), var(--sombra-flota); }
+.lateral nav { flex: 1; overflow: hidden auto; scrollbar-width: none; -webkit-mask: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); mask: linear-gradient(transparent, #000 14px calc(100% - 26px), transparent); padding: 12px 0 24px; }
+
+/* La órbita: los renglones siguen la curva y la nave negra lleva la estrella hasta el actual. Las medidas las pone orbita.tsx */
+.orbita { position: relative; display: grid; gap: 8px; }
+.orbita > svg { position: absolute; inset: 0; width: 60px; height: 100%; overflow: visible; pointer-events: none; }
+.orbita > svg path { fill: none; stroke: light-dark(rgb(28 69 228 / 0.3), rgb(169 192 255 / 0.4)); stroke-width: 1.5; stroke-dasharray: 1 6; stroke-linecap: round; }
+.orbita h2 { padding: 9px 0 3px 52px; translate: var(--x, 0) 0; font-size: 14px; font-weight: 600; color: var(--mut); }
+.orbita a { position: relative; display: flex; align-items: center; gap: 12px; min-height: 46px; margin-right: 16px; padding: 0 8px 0 5px; border-radius: 99px; translate: var(--x, 0) 0; font-size: 16px; font-weight: 540; color: var(--ink); transition: color 0.12s; }
+.orbita .del-servicio { place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: light-dark(#fffdfa, #202b66); box-shadow: 0 0 0 1px var(--linea); transition: color 0.3s var(--curva), background 0.3s var(--curva), scale 0.45s var(--curva), opacity 0.2s var(--curva); }
+.orbita a > span:not([class]) { transition: translate 0.45s var(--curva); }
+.orbita a:hover:not([aria-current]) .del-servicio { color: light-dark(#fff, #0e1539); background: var(--s); scale: 1.1; }
+.orbita a:hover:not([aria-current]) > span:not([class]) { translate: 5px 0; }
+/* La letra se aclara recién cuando la nave llega. */
+.orbita a[aria-current] { color: #fff; font-weight: 640; transition: color 0.2s 0.2s; }
+.orbita a[aria-current] .del-servicio { opacity: 0; }
+.orbita a:focus-visible { outline-offset: -3px; }
+.nave { position: absolute; top: 0; left: 0; right: 16px; height: 46px; padding: 5px; border-radius: 99px; background: #14131c; box-shadow: 0 0 0 1px light-dark(transparent, rgb(200 212 255 / 0.34)), 0 14px 22px -12px rgb(16 14 40 / 0.75); translate: var(--nave-x, 0) var(--nave-y, 0); transition: translate 0.7s var(--curva), opacity 0.3s; opacity: 0; }
+[data-nave="si"] > .nave { opacity: 1; }
+.nave i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: #fff; }
+.nave i::after { width: 23px; height: 23px; }
+.cuenta-nueva { margin-left: auto; min-width: 26px; padding: 3px 8px; border-radius: 99px; text-align: center; font-size: 14px; font-weight: 660; color: #fff; background: #1c45e4; font-variant-numeric: tabular-nums; }
+@media (min-width: 1141px) {
+  .orbita a, .nave { min-height: 0; height: 42px; }
+  .orbita .del-servicio, .nave i { width: 34px; height: 34px; }
+  .nave { padding: 4px; }
+  .orbita a { padding-left: 4px; }
+}
+.empresa-actual { position: relative; display: flex; align-items: center; min-height: 48px; padding: 0 8px; border-radius: 18px; }
 .empresa-actual:hover { background: var(--suave); }
 .empresa-actual select { position: absolute; inset: 0; height: 100%; padding: 0 36px 0 52px; border-radius: 10px; background: none; box-shadow: none; font-weight: 600; cursor: pointer; }
 .empresa-actual > .icono { margin-left: auto; color: var(--mut); }
 .lateral-pie { display: flex; justify-content: space-between; align-items: center; padding: 8px 4px 0 12px; border-top: 1px solid var(--linea); }
 .barra-celu, .velo { display: none; }
-.abrir-busqueda { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 0 12px; border-radius: 13px; font-size: 16px; color: var(--mut); background: var(--campo); box-shadow: var(--borde-campo); }
+.abrir-busqueda { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 14px; border-radius: 99px; font-size: 16px; color: var(--mut); background: var(--campo); box-shadow: var(--borde-campo); }
 .abrir-busqueda kbd { margin-left: auto; font: 480 13px var(--font-archivo); }
 
-@media (max-width: 900px) {
+@media (max-width: 1140px) {
   .marco { display: block; }
   .marco > main { padding: 24px 18px 118px; }
-  .lateral { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; height: auto; width: min(310px, 86vw); padding-bottom: 92px; background: var(--cal2); visibility: hidden; translate: -110% 0; transition: translate 0.45s var(--curva), visibility 0.45s; }
+  .lateral { position: fixed; z-index: 30; background: light-dark(rgb(250 246 240 / 0.9), rgb(22 32 90 / 0.92)); inset: 10px auto 10px 10px; height: auto; width: min(320px, 88vw); margin: 0; padding-bottom: 92px; visibility: hidden; translate: calc(-100% - 20px) 0; transition: translate 0.55s var(--curva), visibility 0.55s; }
   .lateral.abierto { visibility: visible; translate: 0 0; }
   .velo { display: block; position: fixed; z-index: 20; inset: 0; width: 100%; background: rgb(10 10 14 / 0.45); }
-  .barra-celu { position: fixed; z-index: 40; inset: auto 12px max(12px, env(safe-area-inset-bottom)); display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px; border-radius: 22px; background: var(--vidrio); -webkit-backdrop-filter: blur(24px) saturate(1.2); backdrop-filter: blur(24px) saturate(1.2); box-shadow: var(--sombra-flota); }
-  .barra-celu :is(a, button) { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 52px; border-radius: 16px; font-size: 13px; font-weight: 500; color: var(--mut); }
-  .barra-celu [aria-current], .barra-celu [aria-expanded="true"] { color: var(--ink); background: var(--suave); font-weight: 560; }
+  .barra-celu { position: fixed; z-index: 40; inset: auto 12px max(12px, env(safe-area-inset-bottom)); max-width: 560px; margin-inline: auto; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; padding: 6px; border-radius: 28px; background: var(--cristal); -webkit-backdrop-filter: var(--desenfoque); backdrop-filter: var(--desenfoque); box-shadow: var(--canto), var(--sombra-flota); }
+  .barra-celu :is(a, button) { position: relative; display: grid; justify-items: center; align-content: end; gap: 3px; min-height: 56px; padding-bottom: 4px; font-size: 13px; font-weight: 560; color: var(--mut); }
+  .barra-celu i { display: grid; place-items: center; height: 30px; transition: translate 0.5s var(--curva), color 0.3s; }
+  /* El disco negro salta del vidrio y viaja de un acceso al otro */
+  .barra-celu::before { content: ""; position: absolute; top: -13px; left: calc(6px + (100% - 12px) / var(--cuantos) * (var(--lugar) + 0.5) - 25px); width: 50px; height: 50px; border-radius: 50%; background: #14131c; box-shadow: 0 0 0 4px light-dark(#fffdfa, #202b66), 0 14px 20px -8px rgb(16 14 40 / 0.6); transition: left 0.6s var(--curva), scale 0.4s var(--curva); }
+  .barra-celu[data-nave="no"]::before { scale: 0; }
+  .barra-celu [aria-current], .barra-celu [aria-expanded="true"] { color: var(--ink); font-weight: 660; }
+  .barra-celu :is([aria-current], [aria-expanded="true"]) i { translate: 0 -13px; color: #fff; }
+  /* Con el menú abierto manda el menú: los demás accesos vuelven a su lugar */
+  .barra-celu:has([aria-expanded="true"]) [aria-current] { color: var(--mut); font-weight: 560; }
+  .barra-celu:has([aria-expanded="true"]) [aria-current] i { translate: 0 0; color: inherit; }
 }
