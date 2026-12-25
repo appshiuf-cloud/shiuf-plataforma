@@ -7,7 +7,7 @@ import { COMBINACIONES, GRUPOS, GRUPOS_EN_ORDEN, INICIAL, completar, type Elecci
 import { Apariencia } from "./apariencia.tsx";
 import { Icono } from "./icono.tsx";
 
-const almacen = crearAlmacen<Partial<Eleccion>>("variantes-2", INICIAL);
+const almacen = crearAlmacen<Partial<Eleccion>>("variantes-3", INICIAL);
 
 /** Aplica las variantes elegidas a toda la app, también en el ingreso y la tienda. */
 export function Variantes() {

@@ -13,7 +13,7 @@ import type { EstadoPedido } from "../tipos.ts";
 type Filtro = "todos" | EstadoPedido;
 
 export function Pedidos() {
-  const { t, plata, cuantos, momento } = useTexto();
+  const { t, plata, numero, momento } = useTexto();
   const { pedidos, clientes } = useMayorista();
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [busqueda, setBusqueda] = useState("");
@@ -25,12 +25,12 @@ export function Pedidos() {
 
   return (
     <>
-      <Encabezado titulo={t("Pedidos")} bajada={pedidos.length ? (nuevos.length ? `${cuantos(nuevos.length, "pedido espera que lo confirmes", "pedidos esperan que los confirmes")}.` : t("No hay pedidos sin confirmar.")) : undefined}>
+      <Encabezado titulo={t("Pedidos.")} clave={pedidos.length ? (nuevos.length ? t("{n} por confirmar.", { n: numero(nuevos.length) }) : t("Todo confirmado.")) : undefined}>
         {pedidos.length > 0 && <BotonEnlace href="/mayorista/escanear" icono="escaner">{t("Preparar con escáner")}</BotonEnlace>}
         <BotonEnlace href="/mayorista/pedidos/nuevo" tipo="principal">{t("Cargar un pedido")}</BotonEnlace>
       </Encabezado>
       {pedidos.length === 0 ? (
-        <Vacio titulo={t("Todavía no entró ningún pedido")} accion={<BotonEnlace href="/tienda" icono="tienda">{t("Ver mi tienda")}</BotonEnlace>}>
+        <Vacio objeto="caja" titulo={t("Todavía no entró ningún pedido")} accion={<BotonEnlace href="/tienda" icono="tienda">{t("Ver mi tienda")}</BotonEnlace>}>
           {t("Cuando un cliente envíe el primero desde tu tienda, aparece acá. También podés cargarlo vos.")}
         </Vacio>
       ) : (
@@ -56,7 +56,7 @@ export function Pedidos() {
             <Buscador valor={busqueda} alCambiar={setBusqueda} texto={t("Buscar cliente o número")} />
           </div>
           {visibles.length === 0 ? (
-            <Vacio titulo={t("Nada con ese filtro")}>{t("Probá con otro estado o borrá la búsqueda.")}</Vacio>
+            <Vacio objeto="lupa" titulo={t("Nada con ese filtro")}>{t("Probá con otro estado o borrá la búsqueda.")}</Vacio>
           ) : (
             <Tabla
               nombre={t("Pedidos")}

@@ -8,6 +8,7 @@ import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
 import { useMayorista } from "@/modulos/mayorista/estado.tsx";
 import { usePrecios } from "@/modulos/precios/estado.tsx";
+import { useTurnos } from "@/modulos/turnos/estado.tsx";
 import { modulosDe } from "./modulos.ts";
 
 type Resultado = { ruta: string; texto: string; detalle: string; icono: NombreIcono; color: Color };
@@ -19,6 +20,7 @@ export function Busqueda({ alCerrar }: { alCerrar: () => void }) {
   const { empresa } = useSesion();
   const { productos, clientes, pedidos } = useMayorista();
   const { vendedores } = usePrecios();
+  const { fichas } = useTurnos();
   const [texto, setTexto] = useState("");
   const [marcado, setMarcado] = useState(0);
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -40,6 +42,7 @@ export function Busqueda({ alCerrar }: { alCerrar: () => void }) {
     ...(vende ? productos : []).filter((p) => coincide(`${p.nombre} ${p.sku} ${p.codigo} ${p.marca}`, texto)).map((p) => ({ ruta: `/mayorista/productos/${p.id}`, texto: p.nombre, detalle: `${p.presentacion}, ${p.sku}`, icono: "productos" as const, color: "violeta" as const })),
     ...(vende ? clientes : []).filter((c) => coincide(`${c.nombre} ${c.contacto}`, texto)).map((c) => ({ ruta: `/mayorista/clientes/${c.id}`, texto: c.nombre, detalle: c.localidad, icono: "clientes" as const, color: "violeta" as const })),
     ...(vende ? pedidos : []).filter((p) => p.codigo.startsWith(texto.trim())).map((p) => ({ ruta: `/mayorista/pedidos/${p.codigo}`, texto: t("Pedido {n}", { n: p.codigo }), detalle: clientes.find((c) => c.id === p.clienteId)?.nombre ?? "", icono: "pedidos" as const, color: "violeta" as const })),
+    ...(empresa.modulos.includes("turnos") ? fichas : []).filter((f) => coincide(`${f.nombre} ${f.detalle}`, texto)).map((f) => ({ ruta: `/turnos/fichas/${f.id}`, texto: f.nombre, detalle: f.detalle, icono: "nota" as const, color: "agua" as const })),
     ...(vigila ? vendedores : []).filter((v) => coincide(v.nombre, texto)).map((v) => ({ ruta: `/precios/vendedores/${v.id}`, texto: v.nombre, detalle: t("Vendedor"), icono: "vendedores" as const, color: "celeste" as const })),
   ];
   const resultados = [...datos, ...pantallas.filter((p) => coincide(p.texto, texto))].slice(0, 9);

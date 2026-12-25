@@ -13,6 +13,7 @@ import { useMayorista } from "@/modulos/mayorista/estado.tsx";
 import { VENTAS_SEMANA } from "@/modulos/mayorista/ejemplo.ts";
 import { deudaDe, masPedidos, quedaPoco, totalDe } from "@/modulos/mayorista/logica.ts";
 import { usePrecios } from "@/modulos/precios/estado.tsx";
+import { Hoy } from "@/modulos/turnos/pantallas/hoy.tsx";
 
 /** La luz del vidrio sigue al puntero. Va por CSS: no vuelve a dibujar la pantalla. */
 function moverLuz(e: PointerEvent<HTMLElement>) {
@@ -26,7 +27,13 @@ function moverLuz(e: PointerEvent<HTMLElement>) {
 
 type Tarea = { id: string; titulo: string; detalle: string; ruta: string; icono: NombreIcono; color: Color };
 
+/** Quien atiende con turno arranca por su día; quien vende, por sus pedidos. */
 export function Inicio() {
+  const { empresa } = useSesion();
+  return empresa.modulos.includes("turnos") && !empresa.modulos.includes("mayorista") ? <Hoy /> : <Ventas />;
+}
+
+function Ventas() {
   const { t, plata, cuantos, momento, numero } = useTexto();
   const { empresa } = useSesion();
   const { pedidos, productos, clientes } = useMayorista();
@@ -69,11 +76,14 @@ export function Inicio() {
           </div>
         </div>
         {vende && !nuevaDelTodo && (
+          <div className="con-vidrio">
+          <img src="/vidrio/caja.webp" alt="" width={250} height={250} />
           <dl>
             <div className="vidrio"><dt>{t("Por confirmar")}</dt><dd><Contador valor={nuevos.reduce((s, p) => s + totalDe(p), 0)} formato={plata} /></dd></div>
             <div className="vidrio"><dt>{t("Te deben")}</dt><dd><Contador valor={deudaDe(pedidos)} formato={plata} /></dd></div>
             <div className="vidrio"><dt>{vigila ? t("Precios por debajo") : t("Productos en lista")}</dt><dd><Contador valor={vigila ? alertas.length : productos.length} formato={numero} /></dd></div>
           </dl>
+          </div>
         )}
       </section>
 

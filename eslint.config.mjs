@@ -2,7 +2,7 @@ import next from "eslint-config-next/core-web-vitals";
 import typescript from "eslint-config-next/typescript";
 
 const enlace = { name: "next/link", message: "Usá Enlace: next/link precarga cada enlace visible y gasta pedidos." };
-const modulos = ["mayorista", "precios", "plataforma"];
+const modulos = ["mayorista", "precios", "turnos", "plataforma"];
 
 const config = [
   { ignores: [".next/**", "vista/salida/**", "next-env.d.ts"] },

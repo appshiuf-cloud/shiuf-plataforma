@@ -1,5 +1,5 @@
 /** Lo que se configura por empresa. Si algo cambia de un cliente a otro, va acá y no en el código. */
-export type ModuloId = "mayorista" | "precios";
+export type ModuloId = "mayorista" | "precios" | "turnos";
 export type Rol = "duenio" | "encargado" | "vendedor";
 export type Moneda = "ARS" | "USD";
 

@@ -3,13 +3,28 @@
 .cristal { color: transparent; -webkit-background-clip: text; background-clip: text; background-image: linear-gradient(180deg, light-dark(rgb(200 225 255 / 0.42), #fff) 16%, light-dark(rgb(200 225 255 / 0.1), rgb(255 255 255 / 0.3)) 40%, transparent 52%, light-dark(rgb(110 215 255 / 0.5), rgb(235 250 255 / 0.8)) 86%), linear-gradient(100deg, light-dark(#3f22a6, #6b95ff), light-dark(#5a25b8, #a57dff) 45%, light-dark(#1b49dd, #6b95ff)); background-size: 100% 1.02em, auto; padding-bottom: 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; filter: drop-shadow(0 0.014em 0 light-dark(#1a2c9c, #3a57c8)) drop-shadow(0 0.014em 0 light-dark(#14207a, #24358f)) drop-shadow(0 0.08em 0.07em light-dark(rgb(24 26 90 / 0.34), rgb(2 5 24 / 0.6))); }
 
 
-.ingreso { position: relative; isolation: isolate; overflow: hidden; background: linear-gradient(180deg, rgb(16 22 30 / 0.5), transparent 60%), url("/cielo/terraza.webp") 50% 60% / cover, #1c2633; min-height: 100dvh; padding: clamp(24px, 6vw, 84px); }
-.ingreso main { display: grid; align-content: space-between; gap: 40px; min-height: calc(100dvh - 2 * clamp(24px, 6vw, 84px)); max-width: 700px; }
-.ingreso h1 { font-size: clamp(42px, 6.4vw, 88px); line-height: 0.98; font-weight: 600; font-stretch: 104%; letter-spacing: -0.042em; }
-.ingreso form { display: grid; gap: 20px; justify-items: start; width: min(100%, 440px); padding: 24px; border-radius: var(--radio-panel); }
+/* Ingreso: una columna, el campo hundido y el botón. A la derecha, el cohete con las piezas de vidrio. */
+.ingreso { min-height: 100dvh; padding: 24px clamp(18px, 3vw, 44px) 60px; background: var(--cal); }
+.ingreso main { position: relative; display: grid; grid-template-columns: minmax(0, 560px) minmax(0, 1fr); gap: 0 40px; align-content: start; max-width: 1200px; margin: 0 auto; }
+.ingreso-arriba { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 16px; min-height: 66px; margin-bottom: clamp(36px, 9vh, 96px); padding: 8px 12px 8px 22px; border-radius: 99px; }
+.ingreso h1, .reserva h1 { font-size: clamp(44px, 6vw, 76px); line-height: 0.98; font-weight: 600; font-stretch: 104%; letter-spacing: -0.045em; outline: 0; }
+.ingreso main > form { grid-column: 1; margin-top: 34px; justify-items: start; }
+.ingreso main > h1 { grid-column: 1; }
 .ingreso .campo { width: 100%; }
-
-.ingreso-arriba { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+.ingreso .campo input, .reserva .campo :is(input, textarea) { min-height: 58px; padding-inline: 20px; font-size: 17px; }
+.ingreso .boton.principal, .reserva .boton.principal { min-height: 60px; padding: 0 28px 0 9px; margin: 4px 5px; font-size: 17.5px; }
+.ingreso .boton.principal .estrella, .reserva .boton.principal .estrella { width: 43px; height: 43px; margin-right: 6px; }
+.ingreso .boton.principal .estrella::after, .reserva .boton.principal .estrella::after { width: 31px; height: 31px; }
+.ingreso-objetos { position: relative; grid-area: 2 / 2 / span 2 / 3; min-height: 540px; margin-top: -40px; }
+.ingreso-objetos img { position: absolute; height: auto; animation: enfocar 0.9s var(--curva) calc(var(--n, 1) * 90ms) backwards; }
+.ingreso-objetos .cohete { left: 50%; top: 0; width: 300px; margin-left: -150px; --n: 0; }
+.ingreso-objetos .estrella-vidrio { left: 50%; top: 300px; width: 124px; margin-left: -62px; }
+.ingreso-objetos .o-caja { left: 4%; top: 330px; width: 136px; --n: 2; }
+.ingreso-objetos .o-globo { right: 2%; top: 110px; width: 142px; --n: 3; }
+.ingreso-objetos .o-calendario { right: 4%; top: 372px; width: 118px; --n: 4; }
+.ingreso-objetos .o-etiqueta { left: 12%; top: 84px; width: 76px; rotate: -8deg; --n: 5; }
+@media (max-width: 640px) { .ingreso-arriba { flex-wrap: nowrap; padding-left: 16px; } .ingreso-arriba .apariencia { flex-wrap: nowrap; } }
+@media (max-width: 1000px) { .ingreso main { grid-template-columns: 1fr; } .ingreso-objetos { display: none; } }
 
 /* Equipo y ajustes */
 .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
@@ -45,4 +60,3 @@
 .linea circle.mal { fill: var(--mal); }
 .grafico-precio figcaption { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--mut); }
 .leyenda-minimo::before { content: ""; display: inline-block; width: 22px; margin-right: 7px; border-top: 2px dashed var(--ink); vertical-align: middle; }
-@media (max-width: 760px) { .ingreso { background-image: linear-gradient(180deg, rgb(16 22 30 / 0.5), transparent 60%), url("/cielo/terraza-m.webp"); } }

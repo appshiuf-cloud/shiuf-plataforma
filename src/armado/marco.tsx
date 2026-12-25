@@ -11,6 +11,7 @@ import { useTexto } from "@/base/idioma.tsx";
 import { useSesion } from "@/base/sesion.tsx";
 import { useMayorista } from "@/modulos/mayorista/estado.tsx";
 import { usePrecios } from "@/modulos/precios/estado.tsx";
+import { useTurnos } from "@/modulos/turnos/estado.tsx";
 import { Busqueda } from "./busqueda.tsx";
 import { MODULOS, modulosDe } from "./modulos.ts";
 import { Orbita } from "./orbita.tsx";
@@ -32,6 +33,7 @@ export function Marco({ children }: { children: ReactNode }) {
   const { empresa, empresas, cambiarEmpresa } = useSesion();
   const { pedidos } = useMayorista();
   const { alertas } = usePrecios();
+  const { pedidos: turnosPedidos } = useTurnos();
   const [menu, setMenu] = useState(false);
   const [buscando, setBuscando] = useState(false);
 
@@ -48,6 +50,7 @@ export function Marco({ children }: { children: ReactNode }) {
   const pendientes: Record<string, number> = {
     "/mayorista/pedidos": pedidos.filter((p) => p.estado === "nuevo").length,
     "/precios/alertas": alertas.filter((a) => !a.avisada).length,
+    "/turnos": turnosPedidos.length,
   };
   const todas = [INICIO, EMPRESAS, ...CUENTA].map((i) => i.ruta).concat(MODULOS.flatMap((m) => m.menu.map((i) => i.ruta)));
   // Gana la ruta más larga: en /precios/alertas se marca Alertas y no Resumen.
@@ -62,7 +65,7 @@ export function Marco({ children }: { children: ReactNode }) {
       </Enlace>
     </li>
   );
-  const rapidos = [INICIO, ...items.flatMap((m) => m.items)].filter((i) => ["/inicio", "/mayorista/pedidos", "/mayorista/productos", "/mayorista/escanear"].includes(i.ruta) || (activos.length === 1 && i.ruta.startsWith("/precios/"))).slice(0, 4);
+  const rapidos = [INICIO, ...items.flatMap((m) => m.items)].filter((i) => ["/inicio", "/mayorista/pedidos", "/mayorista/productos", "/mayorista/escanear", "/turnos", "/turnos/fichas", "/reservar"].includes(i.ruta) || (activos.length === 1 && i.ruta.startsWith("/precios/"))).slice(0, 4);
 
   return (
     <div className="marco">

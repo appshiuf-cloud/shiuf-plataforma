@@ -1,0 +1,92 @@
+/* SHIUF Turnos: la semana, la ficha y la página donde la gente saca su turno */
+.con-vidrio { position: relative; }
+.con-vidrio > img { position: absolute; z-index: 0; right: 60%; top: 50%; width: 250px; height: auto; translate: 0 -50%; animation: enfocar 0.9s var(--curva) 0.15s backwards; }
+.con-vidrio dl { position: relative; z-index: 1; }
+@media (max-width: 1240px) { .con-vidrio > img { right: 62%; width: 190px; } }
+@media (max-width: 1080px) { .con-vidrio > img { right: 0; top: -150px; width: 150px; translate: none; } .cielo-texto { position: relative; z-index: 1; } }
+@media (max-width: 760px) { .con-vidrio > img { display: none; } .con-vidrio dl:has(> :last-child:nth-child(2)) > div:nth-child(n) { grid-column: auto; } .con-vidrio dl:has(> :last-child:nth-child(2)) > div:nth-child(n) dd { font-size: 30px; } }
+.vacio img { margin: 0 auto 18px; width: auto; height: 120px; }
+
+.enlaces.pastillas a > .hora { display: grid; place-items: center; flex: none; min-width: 66px; height: 48px; padding: 0 12px; border-radius: 99px; color: light-dark(#fff, #14131c); background: light-dark(#14131c, #f7f5f2); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.renglon-accion li { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 10px 0; }
+.renglon-accion li + li { border-top: 1px solid var(--linea); }
+.renglon-accion li > span { flex: 1; min-width: 0; }
+.renglon-accion b, .renglon-accion small { display: block; }
+.proximo { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 18px; padding: 18px 22px; border-radius: 22px; box-shadow: var(--borde-campo); background: var(--campo); }
+.proximo b { display: block; font-size: 21px; letter-spacing: -0.03em; }
+
+/* Semana */
+.semana { --alto: 74px; display: grid; grid-template-columns: 52px repeat(6, minmax(0, 1fr)); gap: 0 8px; padding: 18px; }
+.semana .horas { padding-top: 62px; }
+.semana .horas li { height: var(--alto); font-size: 14px; line-height: 1; color: var(--mut); font-variant-numeric: tabular-nums; }
+.dia h2 { display: grid; place-items: center; align-content: center; height: 54px; margin-bottom: 8px; border-radius: 18px; line-height: 1.1; font-size: 19px; letter-spacing: -0.02em; }
+.dia h2 small { font-size: 14px; font-weight: 540; letter-spacing: 0; }
+.dia[data-hoy] h2 { color: light-dark(#fff, #14131c); background: light-dark(#14131c, #f7f5f2); }
+.dia[data-hoy] h2 small { color: inherit; opacity: 0.8; }
+.columna { position: relative; height: calc(var(--alto) * var(--horas)); border-radius: 16px; background: repeating-linear-gradient(180deg, var(--linea) 0 1px, transparent 1px var(--alto)), var(--suave); }
+.turno, .hueco { position: absolute; inset: calc(var(--desde) * var(--alto) + 3px) 3px auto; height: calc(var(--dura) * var(--alto) - 5px); border-radius: 13px; }
+.turno { --tono: var(--acento); display: grid; align-content: start; gap: 1px; padding: 8px 10px 6px 14px; overflow: hidden; text-align: left; line-height: 1.2; background: var(--perla); box-shadow: inset 4px 0 0 var(--tono), var(--perla-canto); transition: transform 0.35s var(--curva); }
+.turno:hover { z-index: 2; transform: translateY(-2px); }
+.turno b { font-size: 15px; letter-spacing: -0.015em; }
+.turno small { font-size: 14px; }
+.turno.pedido { --tono: var(--espera); }
+.turno.atendido { --tono: light-dark(#8f8b97, #96a2ab); background: var(--cal2); box-shadow: inset 4px 0 0 var(--tono), inset 0 0 0 1px var(--linea); }
+.hueco { display: grid; place-items: center; color: var(--mut); opacity: 0; transition: opacity 0.2s var(--curva); }
+.hueco:is(:hover, :focus-visible) { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--ink); color: var(--ink); }
+.feriado { padding: 16px 12px; font-size: 15px; color: var(--mut); }
+.referencias { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.solo-celu { display: none; }
+@media (max-width: 860px) {
+  .solo-celu { display: block; margin-bottom: 14px; }
+  .solo-celu .filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 -18px; padding: 4px 18px 12px; scrollbar-width: none; }
+  .semana { grid-template-columns: 48px minmax(0, 1fr); padding: 16px 14px; }
+  .semana .horas { padding-top: 0; }
+  .dia:not([data-visto]), .dia h2 { display: none; }
+  .hueco { opacity: 0.45; }
+}
+@media (hover: none) { .hueco { opacity: 0.45; } }
+
+/* Ficha */
+.curva p { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 18px; }
+.curva figcaption { display: flex; justify-content: space-between; margin-top: 10px; font-size: 14px; color: var(--mut); }
+.notas li { display: grid; grid-template-columns: 64px 1fr; gap: 14px; padding: 13px 0; }
+.notas li + li, .tener li + li { border-top: 1px solid var(--linea); }
+.tener li { padding: 11px 0; }
+.tener b, .tener small { display: block; }
+
+/* La página para sacar turno */
+.reserva { min-height: 100dvh; padding-bottom: 60px; background: var(--cal); }
+.reserva-barra { position: sticky; z-index: 5; top: 12px; display: flex; align-items: center; gap: 18px 30px; width: min(1160px, calc(100% - 28px)); min-height: 66px; margin: 14px auto 0; padding: 8px 26px 8px 14px; border-radius: 99px; }
+.reserva-barra .tienda-marca { flex: none; line-height: 1.15; }
+.reserva-barra small { display: block; font-size: 14px; font-weight: 480; letter-spacing: 0; }
+.linea-viaje { position: relative; flex: 1; height: 34px; margin-inline: 12px; }
+.linea-viaje::before, .linea-viaje::after { content: ""; position: absolute; top: 15.5px; left: 0; height: 3px; border-radius: 9px; }
+.linea-viaje::before { right: 0; background: repeating-linear-gradient(90deg, light-dark(rgb(20 19 28 / 0.32), rgb(247 245 242 / 0.4)) 0 5px, transparent 5px 10px); height: 1.5px; top: 16px; }
+.linea-viaje::after { width: calc(var(--v) * 100%); background: linear-gradient(90deg, #1aa7bf, #1c45e4 55%, #6a2fc4); transition: width 1s var(--curva); }
+.linea-viaje i { position: absolute; z-index: 1; left: calc(var(--i) * 100%); top: 12px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--cal2); box-shadow: inset 0 0 0 1.8px var(--ink); transition: background 0.3s 0.5s, box-shadow 0.3s 0.5s; }
+.linea-viaje i[data-hecho] { background: #2d3fc4; box-shadow: none; }
+.linea-viaje img { position: absolute; z-index: 2; left: calc(var(--v) * 100%); top: 2px; width: 30px; height: 30px; margin-left: -15px; filter: drop-shadow(0 3px 5px rgb(40 40 140 / 0.4)); rotate: calc(var(--v) * 360deg); transition: left 1s var(--curva), rotate 1s var(--curva); }
+.reserva main { width: min(620px, calc(100% - 36px)); margin: clamp(34px, 7vh, 74px) auto 0; }
+.reserva main > * { animation: enfocar 0.7s var(--curva) backwards; }
+.reserva main > :nth-child(2) { animation-delay: 70ms; }
+.reserva main > :nth-child(3) { animation-delay: 140ms; }
+.reserva-bajada { margin: 14px 0 28px; font-size: 19px; color: var(--mut); }
+.reserva .formulario { gap: 24px; }
+.opciones { min-width: 0; margin: 0; padding: 0; border: 0; }
+.opciones legend { font-weight: 600; }
+.reserva-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; }
+.subrayado { min-height: 46px; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 5px; }
+.permiso { display: flex; gap: 14px; padding: 20px; border-radius: 22px; background: var(--papel); box-shadow: var(--borde); cursor: pointer; }
+.permiso small { display: block; margin-top: 6px; }
+.firma { display: flex; align-items: end; min-height: 120px; padding: 18px 24px; border-radius: 22px; background: var(--campo); box-shadow: var(--borde-campo); }
+.firma span { flex: 1; padding-bottom: 6px; border-bottom: 1.5px solid var(--linea); font: italic 500 34px/1 "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; overflow-wrap: anywhere; }
+.entrada { display: flex; align-items: center; gap: 24px; padding: 24px 28px; border-radius: 28px; background: var(--papel); box-shadow: var(--borde); }
+.entrada b { display: block; font-size: 25px; line-height: 1.15; letter-spacing: -0.035em; }
+.entrada img { height: auto; }
+@media (max-width: 640px) {
+  .reserva-barra { padding: 8px 20px 8px 10px; gap: 14px; }
+  .reserva-barra .tienda-marca > span:last-child { display: none; }
+  .reserva h1 { font-size: 46px; }
+  .cinta-muestra { font-size: 14px; }
+  .entrada { gap: 16px; padding: 20px; }
+}

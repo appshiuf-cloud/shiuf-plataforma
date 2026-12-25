@@ -17,15 +17,15 @@ type Grupos = typeof GRUPOS;
 export type Grupo = keyof Grupos;
 export type Eleccion = { [G in Grupo]: keyof Grupos[G]["opciones"] };
 
-/** El formato de shiuf-web/mayorista: cielo, cápsula de vidrio, campos hundidos y el botón negro que eligió Fede. */
-export const INICIAL: Eleccion = { fondo: "dia", menu: "capsula", boton: "esmalte", tono: "tinta", ficha: "cristal", campo: "hundido", etiqueta: "cristal", grafico: "tinta" };
+/** Lo que eligió Fede el 25/12/2026: fondo crema, campos hundidos, botón negro con la estrella y una sola frase de cristal. */
+export const INICIAL: Eleccion = { fondo: "crema", menu: "capsula", boton: "esmalte", tono: "tinta", ficha: "porcelana", campo: "hundido", etiqueta: "cristal", grafico: "tinta" };
 
 export const COMBINACIONES: { nombre: string; eleccion: Eleccion }[] = [
-  { nombre: "Como la web", eleccion: INICIAL },
+  { nombre: "Crema", eleccion: INICIAL },
+  { nombre: "Como la web", eleccion: { ...INICIAL, fondo: "dia", ficha: "cristal" } },
   { nombre: "Con botón violeta", eleccion: { ...INICIAL, tono: "violeta" } },
   { nombre: "Menú al costado", eleccion: { ...INICIAL, menu: "panel" } },
-  { nombre: "Atardecer", eleccion: { ...INICIAL, fondo: "atardecer", grafico: "violeta" } },
-  { nombre: "Crema", eleccion: { ...INICIAL, fondo: "crema", ficha: "porcelana" } },
+  { nombre: "Atardecer", eleccion: { ...INICIAL, fondo: "atardecer", ficha: "cristal", grafico: "violeta" } },
 ];
 
 export const GRUPOS_EN_ORDEN = Object.keys(GRUPOS) as Grupo[];

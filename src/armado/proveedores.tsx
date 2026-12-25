@@ -7,6 +7,7 @@ import { ProveedorTextos } from "@/base/idioma.tsx";
 import { ProveedorSesion } from "@/base/sesion.tsx";
 import { ProveedorMayorista } from "@/modulos/mayorista/estado.tsx";
 import { ProveedorPrecios } from "@/modulos/precios/estado.tsx";
+import { ProveedorTurnos } from "@/modulos/turnos/estado.tsx";
 import { INGLES } from "./ingles.ts";
 
 export function Proveedores({ children }: { children: ReactNode }) {
@@ -16,7 +17,9 @@ export function Proveedores({ children }: { children: ReactNode }) {
       <ProveedorAvisos>
         <ProveedorSesion>
           <ProveedorMayorista>
-            <ProveedorPrecios>{children}</ProveedorPrecios>
+            <ProveedorPrecios>
+              <ProveedorTurnos>{children}</ProveedorTurnos>
+            </ProveedorPrecios>
           </ProveedorMayorista>
         </ProveedorSesion>
       </ProveedorAvisos>

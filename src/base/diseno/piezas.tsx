@@ -5,6 +5,8 @@ import { useTexto } from "../idioma.tsx";
 import { Enlace } from "./enlace.tsx";
 import { Icono, type NombreIcono } from "./icono.tsx";
 
+const OBJETOS = { caja: "/vidrio/caja.webp", calendario: "/vidrio/calendario.webp", etiqueta: "/vidrio/etiqueta.webp", globo: "/vidrio/globo.webp", lupa: "/vidrio/lupa.webp" } as const;
+
 export type Tono = "neutro" | "espera" | "curso" | "bien" | "mal";
 
 /** principal: uno por pantalla. suave: el resto. */
@@ -46,13 +48,16 @@ function Estrella() {
   return <i className="estrella" aria-hidden="true" />;
 }
 
+/** clave: la frase de cristal, una sola por pantalla. */
 export function Encabezado({
   titulo,
+  clave,
   bajada,
   volver,
   children,
 }: {
   titulo: string;
+  clave?: string;
   bajada?: ReactNode;
   volver?: { ruta: string; texto: string };
   children?: ReactNode;
@@ -66,7 +71,7 @@ export function Encabezado({
             {volver.texto}
           </Enlace>
         )}
-        <h1>{titulo}</h1>
+        <h1>{titulo}{clave && <> <span className="cristal">{clave}</span></>}</h1>
         {bajada && <p>{bajada}</p>}
       </div>
       {children && <div className="acciones">{children}</div>}
@@ -181,9 +186,13 @@ export function Tabla<F>({ columnas, filas, clave, nombre, elegidas }: { columna
   );
 }
 
-export function Vacio({ titulo, children, accion }: { titulo: string; children: ReactNode; accion?: ReactNode }) {
+/** Los objetos de vidrio de la marca (public/vidrio). */
+export type Objeto = "caja" | "calendario" | "etiqueta" | "globo" | "lupa";
+
+export function Vacio({ titulo, children, accion, objeto }: { titulo: string; children: ReactNode; accion?: ReactNode; objeto?: Objeto }) {
   return (
     <div className="vacio">
+      {objeto && <img src={OBJETOS[objeto]} alt="" width={120} height={120} />}
       <h2>{titulo}</h2>
       <p>{children}</p>
       {accion}
