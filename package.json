@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "test": "node --test \"src/**/*.test.ts\" \"datos/**/*.test.ts\"",
     "verificar": "npm run typecheck && npm run lint && npm test",
-    "vista": "node vista/armar.mjs"
+    "vista": "node vista/armar.mjs",
+    "vista:turnos": "node vista/armar.mjs turnos"
   },
   "dependencies": {
     "@zxing/browser": "^0.2.1",

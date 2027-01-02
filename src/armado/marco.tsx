@@ -30,7 +30,7 @@ const EMPRESAS: Item = { texto: "Empresas", ruta: "/empresas", icono: "empresas"
 export function Marco({ children }: { children: ReactNode }) {
   const ruta = usePathname();
   const { t } = useTexto();
-  const { empresa, empresas, cambiarEmpresa } = useSesion();
+  const { empresa, empresas, cambiarEmpresa, prueba } = useSesion();
   const { pedidos } = useMayorista();
   const { alertas } = usePrecios();
   const { pedidos: turnosPedidos } = useTurnos();
@@ -74,10 +74,10 @@ export function Marco({ children }: { children: ReactNode }) {
       <div className={`lateral ${menu ? "abierto" : ""}`}>
         <label className="empresa-actual">
           <Inicial nombre={empresa.nombre} color={empresa.color} />
-          <select aria-label={t("Empresa")} value={empresa.id} onChange={(e) => cambiarEmpresa(e.target.value)}>
+          {prueba ? <b>{empresa.nombre}</b> : <select aria-label={t("Empresa")} value={empresa.id} onChange={(e) => cambiarEmpresa(e.target.value)}>
             {empresas.map((e) => <option key={e.id} value={e.id}>{e.nombre}</option>)}
-          </select>
-          <Icono nombre="cambiar" tamano={18} />
+          </select>}
+          {!prueba && <Icono nombre="cambiar" tamano={18} />}
         </label>
         <button type="button" className="abrir-busqueda" onClick={() => { setMenu(false); setBuscando(true); }}>
           <Icono nombre="buscar" tamano={18} />{t("Buscar")}<kbd>Ctrl K</kbd>
@@ -95,16 +95,16 @@ export function Marco({ children }: { children: ReactNode }) {
               <h2>{t("Tu cuenta")}</h2>
               <ul>{CUENTA.map(enlace)}</ul>
             </div>
-            <div>
+            {!prueba && <div>
               <h2>{t("Solo SHIUF")}</h2>
               <ul>{enlace(EMPRESAS)}</ul>
-            </div>
+            </div>}
           </Orbita>
         </nav>
         <Apariencia />
         <div className="lateral-pie">
           <span><i className="logo" role="img" aria-label="SHIUF" /><small>{t("Datos de ejemplo")}</small></span>
-          <Enlace href="/ingresar" aria-label={t("Salir")} className="redondo"><Icono nombre="salir" /></Enlace>
+          <Enlace href={prueba ? "/demo" : "/ingresar"} aria-label={t("Salir")} className="redondo"><Icono nombre="salir" /></Enlace>
         </div>
       </div>
       {menu && <button type="button" className="velo" aria-label={t("Cerrar menú")} onClick={() => setMenu(false)} />}
@@ -121,7 +121,7 @@ export function Marco({ children }: { children: ReactNode }) {
         ))}
         <button type="button" aria-expanded={menu} onClick={() => setMenu(!menu)}><i><Icono nombre="menu" tamano={22} /></i>{t("Menú")}</button>
       </nav>
-      <Probador />
+      {!prueba && <Probador />}
       {buscando && <Busqueda alCerrar={() => setBuscando(false)} />}
     </div>
   );

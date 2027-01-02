@@ -12,7 +12,9 @@ Una sola app (Next.js 16, React 19, TypeScript) para varias empresas. Cada produ
 | `src/armado/` | Une todo: lista de módulos, proveedores, menú, inicio, búsqueda y el diccionario en inglés |
 | `src/app/` | Rutas de una línea. Sin lógica |
 | `datos/` | La base Postgres (Supabase): tablas, permisos por empresa y funciones. Leer `datos/README.md` antes de tocarla |
-| `vista/` | Arma la app en un HTML para recorrerla sin publicar: `npm run vista` |
+| `vista/` | Arma la app en un HTML para recorrerla sin publicar: `npm run vista`. `npm run vista:turnos` arma solo la demo para puericultoras |
+
+**Demo de Turnos** (`/demo`): quien la prueba pone su nombre y ve una sola empresa, sin nada interno (`prueba` en la sesión). Las fechas son reales y la muestra se arma alrededor de hoy (`armarMuestra`). WhatsApp y calendario abren un enlace con el texto escrito: nada sale solo. La app muestra el peso y la cuenta por día, nunca dice si está bien o mal.
 
 ## Reglas
 
