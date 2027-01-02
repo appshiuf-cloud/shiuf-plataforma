@@ -8,6 +8,7 @@ export const turnos: Modulo = {
   menu: [
     { texto: "Agenda", ruta: "/turnos", icono: "agenda" },
     { texto: "Fichas", ruta: "/turnos/fichas", icono: "nota" },
+    { texto: "Cómo atiendo", ruta: "/turnos/atencion", icono: "ajustes" },
     { texto: "Mi página", ruta: "/reservar", icono: "pantalla" },
   ],
 };

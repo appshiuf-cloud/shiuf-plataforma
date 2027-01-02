@@ -25,11 +25,13 @@ import { PreciosMinimos } from "@/modulos/precios/pantallas/productos.tsx";
 import { Resumen } from "@/modulos/precios/pantallas/resumen.tsx";
 import { DetalleVendedor, Vendedores } from "@/modulos/precios/pantallas/vendedores.tsx";
 import { Agenda } from "@/modulos/turnos/pantallas/agenda.tsx";
+import { Atencion } from "@/modulos/turnos/pantallas/atencion.tsx";
+import { Demo } from "@/modulos/turnos/pantallas/demo.tsx";
 import { DetalleFicha, Fichas } from "@/modulos/turnos/pantallas/fichas.tsx";
 import { Reservar } from "@/modulos/turnos/pantallas/reservar.tsx";
 import { usePathname } from "./navegacion.ts";
 
-const SUELTAS: Record<string, () => React.ReactNode> = { "/ingresar": () => <Ingresar />, "/tienda": () => <Tienda />, "/tienda/pedidos": () => <MisPedidos />, "/reservar": () => <Reservar /> };
+const SUELTAS: Record<string, () => React.ReactNode> = { "/ingresar": () => <Ingresar />, "/tienda": () => <Tienda />, "/tienda/pedidos": () => <MisPedidos />, "/reservar": () => <Reservar />, "/demo": () => <Demo /> };
 const PANEL: Record<string, () => React.ReactNode> = {
   "/inicio": () => <Inicio />,
   "/empresas": () => <Empresas modulos={MODULOS} />,
@@ -44,6 +46,7 @@ const PANEL: Record<string, () => React.ReactNode> = {
   "/mayorista/clientes": () => <Clientes />,
   "/turnos": () => <Agenda />,
   "/turnos/fichas": () => <Fichas />,
+  "/turnos/atencion": () => <Atencion />,
   "/precios": () => <Resumen />,
   "/precios/alertas": () => <Alertas />,
   "/precios/vendedores": () => <Vendedores />,

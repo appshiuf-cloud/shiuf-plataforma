@@ -11,7 +11,7 @@ import { mayorista } from "../modulos/mayorista/modulo.ts";
 import { DESTINOS } from "../modulos/mayorista/planilla.ts";
 import { CONEXIONES } from "../modulos/plataforma/conexiones.ts";
 import { FICHAS, OFICIOS } from "../modulos/turnos/ejemplo.ts";
-import { DIAS, LUGARES } from "../modulos/turnos/logica.ts";
+import { LUGARES, SEMANA } from "../modulos/turnos/logica.ts";
 import { turnos } from "../modulos/turnos/modulo.ts";
 import { INGLES } from "./ingles.ts";
 
@@ -42,7 +42,7 @@ const enDatos = [
   ...["Cambio a mano", "Carga inicial", "Importación", "Cancelado {n}", "Pedido {n} editado", "Cambió lo pedido", "Ajuste con escáner", "Conteo con escáner", "Cargado desde el panel", "Marcado como pagado", "Marcado sin cobrar", "Factura de muestra"],
   ...Object.values(GRUPOS).flatMap((g) => [g.nombre, ...Object.values(g.opciones)]), ...COMBINACIONES.map((c) => c.nombre),
   ...OFICIOS.flatMap((o) => [o.que, ...o.motivos.map((m) => m.nombre), o.pregunta, o.ayuda, o.permiso]), ...Object.values(LUGARES).map((l) => l.nombre),
-  ...DIAS.flatMap((d) => [d.corto, d.nombre]), ...FICHAS.flatMap((x) => [x.firmo.split(", ")[0], ...(x.medida ? [x.medida.nombre] : [])]).filter(Boolean),
+  ...SEMANA.flatMap((d) => [d.corto, d.nombre]), ...FICHAS.flatMap((x) => [x.firmo.split(", ")[0], ...(x.medida ? [x.medida.nombre] : []), ...(x.bebe?.nombre === "Bebé en camino" ? [x.bebe.nombre] : [])]).filter(Boolean),
   ...VENTAS_SEMANA.map((d) => d.dia), ...ALERTAS_SEMANA.map((d) => d.dia), ...PUBLICACIONES.flatMap((p) => [p.cuotas, p.desde]),
 ];
 const todos = [...new Set([...enPantallas, ...enDatos])];

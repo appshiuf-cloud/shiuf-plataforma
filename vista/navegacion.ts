@@ -2,7 +2,8 @@ import { useMemo, useSyncExternalStore } from "react";
 
 /** Los artefactos solo aceptan #nombre: la ruta /precios/alertas viaja como #precios--alertas. */
 export const aHash = (ruta: string) => `#${ruta.replace(/^\//, "").replaceAll("/", "--")}`;
-const aRuta = () => `/${location.hash.slice(1).replaceAll("--", "/") || "ingresar"}`;
+declare const ENTRADA: string;
+const aRuta = () => `/${location.hash.slice(1).replaceAll("--", "/") || ENTRADA}`;
 
 function escuchar(avisar: () => void) {
   addEventListener("hashchange", avisar);
